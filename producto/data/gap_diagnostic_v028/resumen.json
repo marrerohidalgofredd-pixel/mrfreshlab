@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Tendencia",
+    "status": "INCOMPLETE_OPEN_POSITION",
+    "incidents": [
+      {
+        "kind": "PARTIAL_BAR",
+        "detected_time": 1679662800000,
+        "action": "RESET_WARMUP",
+        "open_quantity": 0.09063203802710958
+      },
+      {
+        "kind": "MISSING_OR_PARTIAL_INTERVAL",
+        "detected_time": 1679662800000,
+        "resume_time": 1679666400000,
+        "open_quantity": 0.09063203802710958,
+        "action": "STOP_UNRESOLVED_POSITION"
+      }
+    ],
+    "open_quantity": 0.09063203802710958,
+    "eligible_for_approval": false
+  },
+  {
+    "name": "Ruptura",
+    "status": "DIAGNOSTIC_ONLY",
+    "incidents": [
+      {
+        "kind": "PARTIAL_BAR",
+        "detected_time": 1679662800000,
+        "action": "RESET_WARMUP",
+        "open_quantity": 0.0
+      },
+      {
+        "kind": "MISSING_OR_PARTIAL_INTERVAL",
+        "detected_time": 1679662800000,
+        "resume_time": 1679666400000,
+        "open_quantity": 0.0,
+        "action": "RESET_WARMUP"
+      }
+    ],
+    "open_quantity": 0.0,
+    "eligible_for_approval": false
+  },
+  {
+    "name": "Reversión a la media",
+    "status": "DIAGNOSTIC_ONLY",
+    "incidents": [
+      {
+        "kind": "PARTIAL_BAR",
+        "detected_time": 1679662800000,
+        "action": "RESET_WARMUP",
+        "open_quantity": 0.0
+      },
+      {
+        "kind": "MISSING_OR_PARTIAL_INTERVAL",
+        "detected_time": 1679662800000,
+        "resume_time": 1679666400000,
+        "open_quantity": 0.0,
+        "action": "RESET_WARMUP"
+      }
+    ],
+    "open_quantity": 0.0,
+    "eligible_for_approval": false
+  },
+  {
+    "name": "Combinación 2 de 3",
+    "status": "DIAGNOSTIC_ONLY",
+    "incidents": [
+      {
+        "kind": "PARTIAL_BAR",
+        "detected_time": 1679662800000,
+        "action": "RESET_WARMUP",
+        "open_quantity": 0.0
+      },
+      {
+        "kind": "MISSING_OR_PARTIAL_INTERVAL",
+        "detected_time": 1679662800000,
+        "resume_time": 1679666400000,
+        "open_quantity": 0.0,
+        "action": "RESET_WARMUP"
+      }
+    ],
+    "open_quantity": 0.0,
+    "eligible_for_approval": false
+  }
+]

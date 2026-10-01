@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-01T10:39:26.479931+00:00",
+  "source": "https://widgets.dukascopy.com/en/historical-data-export",
+  "instrument": "XAU/USD",
+  "interval": "1h",
+  "timezone": "UTC",
+  "requested_inclusive": [
+    "2022-11-01",
+    "2022-11-30"
+  ],
+  "use": "development QA",
+  "plan_sha256": "3f21915544fcfb02c9e9751763242e3cd7e54c0b034ccfa7f1e286a3634a7ee7",
+  "dst_source": "https://www.dukascopy.com/swiss/sk/about/ournews/daylight-savings-time-ends-in-us-dbl202475",
+  "dst_effective_date": "2022-11-06",
+  "calendar_complete": false,
+  "final_accessed": false,
+  "cost_eur": 0
+}

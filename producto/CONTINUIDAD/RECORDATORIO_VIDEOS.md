@@ -1,0 +1,1 @@
+Cuando el usuario escriba «ya estoy en casa», recordarle pasar los vídeos originales del móvil al PC por USB o OneDrive, guardarlos en Escritorio/MRFRESH_VIDEOS y decirnos la ruta y cuál revisar primero. Revisarlos individualmente y reunir propuestas priorizadas. Recordatorio condicionado a su mensaje en este hilo; no notificación horaria.

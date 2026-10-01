@@ -1,0 +1,87 @@
+{
+  "seleccion": {
+    "status": "ok",
+    "signal": "LONG",
+    "confidence": 0.72,
+    "reason": "DEMO sintética: activo supera filtro inicial.",
+    "missing_data": [
+      {"key": "asset.sector", "description": "Sector principal del activo", "priority": "high"}
+    ]
+  },
+  "dcf": {
+    "status": "pending",
+    "reason": "DEMO: sin datos de valoración para este ciclo.",
+    "missing_data": [
+      {"key": "fundamentals.wacc", "description": "WACC necesario para completar la valoración DCF", "priority": "high"}
+    ],
+    "memory_reviews": [
+      {"key": "asset.sector", "vote": "ACCEPT", "confidence": 0.90, "reason": "La evidencia DEMO es coherente."}
+    ]
+  },
+  "riesgo": {
+    "status": "ok",
+    "signal": "HOLD",
+    "confidence": 0.92,
+    "allow_trade": true,
+    "max_risk_pct": 0.5,
+    "reason": "DEMO: riesgo dentro del límite configurado.",
+    "memory_reviews": [
+      {"key": "asset.sector", "vote": "ACCEPT", "confidence": 0.95, "reason": "Dato no incrementa riesgo operativo."}
+    ]
+  },
+  "resultados": {
+    "status": "ok",
+    "signal": "HOLD",
+    "confidence": 0.61,
+    "reason": "DEMO sintética."
+  },
+  "cartera": {
+    "status": "ok",
+    "signal": "LONG",
+    "confidence": 0.67,
+    "reason": "DEMO sintética: exposición disponible."
+  },
+  "tecnico": {
+    "status": "ok",
+    "signal": "LONG",
+    "confidence": 0.84,
+    "reason": "DEMO sintética: estructura técnica favorable.",
+    "memory_reviews": [
+      {"key": "asset.sector", "vote": "ACCEPT", "confidence": 0.88, "reason": "Validación cruzada DEMO."}
+    ]
+  },
+  "dividendos": {
+    "status": "pending",
+    "reason": "DEMO: no aplica / sin datos."
+  },
+  "competencia": {
+    "status": "ok",
+    "signal": "HOLD",
+    "confidence": 0.58,
+    "reason": "DEMO sintética.",
+    "memory_reviews": [
+      {"key": "asset.sector", "vote": "ACCEPT", "confidence": 0.91, "reason": "Sector consistente con comparables DEMO."}
+    ]
+  },
+  "patrones": {
+    "status": "ok",
+    "signal": "LONG",
+    "confidence": 0.76,
+    "reason": "DEMO sintética: patrón confirmado."
+  },
+  "macro": {
+    "status": "ok",
+    "signal": "HOLD",
+    "confidence": 0.63,
+    "reason": "DEMO sintética: contexto neutral.",
+    "memory_findings": [
+      {
+        "key": "asset.sector",
+        "value": "Tecnología",
+        "source": "DEMO_SYNTHETIC_DATASET",
+        "confidence": 0.93,
+        "evidence": {"note": "Ejemplo sintético para probar la reunión de memoria."}
+      }
+    ]
+  }
+}

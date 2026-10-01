@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mrfresh Trading Floor · Simulación</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b111c;--panel:#141f31;--line:#2a3b51;--ink:#eef5ff;--muted:#a5b5cc;--cyan:#60e0d4;--gold:#ffcd6c;--red:#ff8b91;--green:#9af2a1}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 60% -10%,#213954 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{max-width:1420px;margin:auto;padding:27px 24px 18px;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+    h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.045em;margin:0;line-height:1.1} h2{font-size:16px;margin:0 0 14px} h3{font-size:13px;margin:0 0 6px} p{margin:0}.overline{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:8px}
+    .badge{border:1px solid var(--gold);border-radius:50px;color:var(--gold);padding:7px 12px;font-weight:800;font-size:11px;letter-spacing:.05em;white-space:nowrap}
+    main{max-width:1420px;padding:0 24px 45px;margin:auto}.intro{color:var(--muted);margin:0 0 20px;max-width:860px}
+    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 30px #0002}
+    .metric{padding:16px}.metric span{color:var(--muted);display:block;font-size:12px}.metric strong{font-size:clamp(16px,2.1vw,24px);font-variant-numeric:tabular-nums}.metric small{display:block;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:16px}.card{padding:20px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sub{color:var(--muted);font-size:12px}.room{min-height:388px;background:linear-gradient(140deg,#1b3440 0,#153038 46%,#11242e 100%);position:relative;border-radius:13px;overflow:hidden;border:1px solid #3b5960;margin:14px 0}
+    .room:before{content:"";position:absolute;inset:0;opacity:.4;background:repeating-linear-gradient(0deg,transparent 0 51px,#86b1b33a 52px),repeating-linear-gradient(90deg,transparent 0 65px,#86b1b33a 66px);transform:skewY(-8deg) scale(1.15)}
+    .desk{position:absolute;width:120px;height:62px;background:#765b46;border:7px solid #a48161;border-radius:12px;box-shadow:8px 14px 0 #08202888;transform:skewY(-7deg)}.desk:after{content:"▣";display:block;color:#83e8dc;background:#17283b;text-align:center;width:54px;height:25px;margin:8px auto;border-radius:4px}
+    .d1{left:10%;top:21%}.d2{left:40%;top:12%}.d3{right:7%;top:24%}.d4{left:23%;bottom:17%}.d5{right:15%;bottom:17%}
+    .person{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;min-width:118px;cursor:default}.person .avatar{display:grid;place-items:center;margin:auto;width:49px;height:49px;border:3px solid #d4fff4;border-radius:50%;background:#122834;box-shadow:0 6px 0 #081921;font-size:24px}.person .label{margin-top:8px;padding:3px 8px;border-radius:7px;background:#091b28d9;font-size:11px;font-weight:800;white-space:nowrap}.p1{left:17%;top:20%}.p2{left:49%;top:13%}.p3{left:82%;top:25%}.p4{left:31%;top:69%}.p5{left:75%;top:69%}
+    .talk{outline:3px solid var(--gold);box-shadow:0 0 24px var(--gold)!important}.room-note{position:absolute;left:12px;bottom:10px;background:#07151fcc;padding:5px 9px;border-radius:6px;font-size:11px;color:#cfe7e8}
+    button,.btn{font:inherit;cursor:pointer;color:var(--ink);background:#263b53;border:1px solid #4a6480;padding:9px 12px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#365573}button:disabled{opacity:.45;cursor:default}.primary{background:#147e75;border-color:#2cc8b6}.primary:hover{background:#1a958a}.danger{background:#563c47}.actions{display:flex;flex-wrap:wrap;gap:8px}.progress{height:7px;background:#253a4c;border-radius:20px;overflow:hidden;margin:14px 0 7px}.progress i{display:block;background:var(--cyan);height:100%;width:0}
+    .committee{margin:12px 0 0;display:grid;gap:8px}.agent{display:grid;grid-template-columns:104px 79px 1fr;gap:8px;align-items:start;background:#1c2c40;border:1px solid #31465d;border-radius:10px;padding:11px;font-size:12px}.agent b{font-size:13px}.vote{font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--gold)}.reason{color:#c3d0e1}.empty{color:var(--muted);padding:30px 0;text-align:center}
+    .feed{margin:10px 0 0;padding:0;list-style:none;max-height:330px;overflow:auto}.feed li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:14px;justify-content:space-between}.feed time{color:var(--muted);font-size:11px;white-space:nowrap}.feed span{font-size:12px}.chart{width:100%;height:180px;border-radius:12px;background:#0b1929;margin:12px 0}.foot{color:var(--muted);font-size:12px;margin-top:16px}.stat{font-variant-numeric:tabular-nums}
+    @media(max-width:900px){.metrics{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:560px){header{padding:20px 15px} main{padding:0 15px 30px}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:15px}.agent{grid-template-columns:90px 65px 1fr}.desk{width:80px;height:45px}.person{min-width:80px}.person .avatar{width:40px;height:40px;font-size:19px}.person .label{font-size:9px}.room{min-height:315px}}
+  </style>
+</head>
+<body>
+<header><div><div class="overline">MRFRESH LAB / VERSIÓN 0.9</div><h1>Trading Floor</h1><a href="/departamentos" style="color:#85e1db">Abrir los diez departamentos de investigación →</a></div><span class="badge" id="badge">● PAPER TRADING · SPOT</span></header>
+<main>
+  <p class="intro" id="intro">Oficina de análisis para BTC/USDT. Avanza vela a vela y observa las decisiones, el límite de riesgo y el patrimonio ficticio. Las señales se calculan con velas ya cerradas y se ejecutan en la apertura siguiente.</p>
+  <div class="metrics">
+    <div class="metric"><span>Fuente de datos</span><strong id="source" style="font-size:14px">…</strong><small id="position">Sin posición</small></div>
+    <div class="metric"><span>Precio BTC</span><strong id="price">—</strong><small>USDT · velas 1h</small></div>
+    <div class="metric"><span>Patrimonio virtual</span><strong id="equity">—</strong><small>Inicial: 10.000 USDT</small></div>
+    <div class="metric"><span>Resultado neto</span><strong id="pnl">—</strong><small>Incluye comisiones simuladas</small></div>
+    <div class="metric"><span>Exposición / caída máxima</span><strong id="risk">—</strong><small id="stop">Stop: —</small></div>
+    <div class="metric"><span>Régimen estimado</span><strong id="regime" style="font-size:15px">—</strong><small>Clasificación por reglas</small></div>
+    <div class="metric"><span>Operaciones cerradas / aciertos</span><strong id="wins">—</strong><small id="streak">Racha de pérdidas: —</small></div>
+    <div class="metric"><span>Factor beneficio / esperanza</span><strong id="profitFactor">—</strong><small id="fees">Comisiones: —</small></div>
+  </div>
+  <div class="grid">
+    <section class="card"><div class="row"><h2>La sala</h2><span class="sub" id="moment">Esperando primera decisión</span></div>
+      <div class="room" aria-label="Ilustración de cinco agentes de análisis">
+        <div class="desk d1"></div><div class="desk d2"></div><div class="desk d3"></div><div class="desk d4"></div><div class="desk d5"></div>
+        <div class="person p1"><div class="avatar" id="av-Técnico">📈</div><div class="label">TÉCNICO</div></div>
+        <div class="person p2"><div class="avatar" id="av-Tendencia">🧭</div><div class="label">TENDENCIA</div></div>
+        <div class="person p3"><div class="avatar" id="av-Volumen">📊</div><div class="label">VOLUMEN</div></div>
+        <div class="person p4"><div class="avatar" id="av-Riesgo">🛡️</div><div class="label">RIESGO</div></div>
+        <div class="person p5"><div class="avatar" id="av-Director">🎯</div><div class="label">DIRECTOR</div></div>
+        <div class="room-note">CADA PERSONAJE REPRESENTA UNA REGLA EXPLICABLE</div>
+      </div>
+      <div class="actions"><button class="primary" id="step">▶ Siguiente vela</button><button id="day">+24 velas</button><button id="play">▷ Reproducir</button><button class="primary" id="runAll">⏭ Simular todo</button><button class="danger" id="reset">Reiniciar</button><button class="danger" id="pauseBuys" style="display:none">Pausar compras</button><a class="btn" href="/api/trades.csv" download="operaciones_simuladas.csv">↓ Exportar CSV</a></div>
+      <div class="progress"><i id="bar"></i></div><div class="sub" id="progress">0 / 0 velas</div>
+    </section>
+    <section class="card"><div class="row"><h2>Comité de inversión</h2><span class="sub" id="decisionTime">—</span></div>
+      <div id="summary" class="sub">Pulsa «Siguiente vela» para escuchar al comité.</div><div id="committee" class="committee"></div>
+      <p class="foot">Votos técnicos: +1 compra, −1 venta, 0 espera. El director pide al menos dos votos concordantes. Riesgo puede bloquear compras. Solo se compra y vende BTC al contado: no hay posiciones cortas.</p>
+    </section>
+    <section class="card"><div class="row"><h2>Patrimonio simulado</h2><span class="sub">USDT</span></div><canvas id="chart" class="chart" aria-label="Evolución del patrimonio"></canvas><p class="sub" id="memory">El histórico de decisiones y operaciones también se guarda en <code>historial.sqlite3</code> en tu ordenador.</p></section>
+    <section class="card"><div class="row"><h2>Registro reciente</h2><span class="sub" id="tradeCount">0 operaciones visibles</span></div><ul id="feed" class="feed"><li><span>Sin operaciones todavía</span></li></ul></section>
+    <section class="card"><div class="row"><h2>Señales por agente</h2><span class="sub">Horizonte: 3 velas cerradas</span></div><div class="committee" id="agentScores"></div><p class="foot">Acierto direccional histórico en señales BUY/SELL, incluidas las que no generaron operación. Una muestra pequeña no demuestra ventaja estadística.</p></section>
+  </div>
+  <p class="foot">Prototipo educativo. El modo DEMO usa datos inventados; BINANCE reproduce velas históricas; SEGUIMIENTO consulta mercado público cada 30 segundos mientras esté abierto. Comisión supuesta 0,10 % por lado. El stop solo se comprueba al recibir un precio, así que puede ejecutarse tarde. No hay conexión a tu cuenta ni promesa de rentabilidad.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2}).format(n);
+const stamp = ms => ms ? new Date(ms).toLocaleString('es-ES',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' UTC' : '—';
+let busy=false, timer=null, data=null;
+function draw(points){
+  const canvas=$('chart'), ratio=window.devicePixelRatio||1, width=canvas.clientWidth, height=canvas.clientHeight;
+  canvas.width=Math.max(1,Math.round(width*ratio));canvas.height=Math.max(1,Math.round(height*ratio));
+  const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.clearRect(0,0,width,height);
+  ctx.strokeStyle='#3c5368';ctx.lineWidth=1;
+  for(let y=1;y<4;y++){ctx.beginPath();ctx.moveTo(8,height*y/4);ctx.lineTo(width-8,height*y/4);ctx.stroke()}
+  if(!points.length)return;
+  const vals=points.map(p=>p.equity),lo=Math.min(10000,...vals)-10,hi=Math.max(10000,...vals)+10;
+  const x=i=>12+i*(width-24)/Math.max(1,points.length-1),y=v=>height-14-(v-lo)/(hi-lo)*(height-28);
+  ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.equity)):ctx.moveTo(x(i),y(p.equity)));
+  ctx.strokeStyle=vals.at(-1)>=10000?'#60e0d4':'#ff8b91';ctx.lineWidth=2.5;ctx.stroke();
+}
+function render(s){
+  data=s;
+  const live=s.mode==='live';
+  $('source').textContent=s.source;$('price').textContent=s.price?money(s.price):'—';$('equity').textContent=money(s.equity);
+  $('badge').textContent=live?'● SEGUIMIENTO VIRTUAL · SPOT':'● PAPER TRADING · SPOT';
+  $('intro').textContent=live?'Seguimiento automático con precios públicos. Cada 30 segundos consulta el precio BTC/USDT y, tras el cierre de una vela horaria nueva, el comité decide. Las compras y ventas son virtuales; el servidor debe seguir abierto.':s.source.includes('DÍAS ANTERIORES')?'Reproducción de varios meses anteriores, separada del histórico reciente que ya probamos. Pulsa «Simular todo» para evaluar de una vez las velas y operaciones ficticias.':'Oficina de análisis para BTC/USDT. Avanza vela a vela y observa las decisiones, el límite de riesgo y el patrimonio ficticio. Las señales usan velas cerradas y se ejecutan en la apertura siguiente.';
+  $('pnl').textContent=(s.pnl>=0?'+':'')+money(s.pnl)+' USDT';$('pnl').className=s.pnl>=0?'positive':'negative';
+  $('risk').textContent=money(s.exposure_pct)+' % / '+money(s.max_drawdown_pct)+' %';
+  $('stop').textContent='Caída actual: '+money(s.drawdown_pct)+' % · Stop: '+(s.stop?money(s.stop)+' USDT':'—')+(s.blocked?' · BLOQUEO ACTIVO':'');
+  $('regime').textContent=s.market_regime||'Esperando datos';
+  const a=s.analytics||{};
+  $('wins').textContent=(a.round_trips||0)+' / '+(a.win_rate_pct==null?'—':money(a.win_rate_pct)+' %');
+  $('streak').textContent='Racha de pérdidas: '+(a.current_loss_streak||0)+' · pico '+(a.equity_peak==null?'—':money(a.equity_peak)+' USDT');
+  $('profitFactor').textContent=a.profit_factor==null?'—':money(a.profit_factor)+' / '+money(a.expectancy_usdt)+' USDT';
+  $('fees').textContent='Comisiones: '+money(a.fees_usdt||0)+' USDT · retorno '+money(a.return_pct||0)+' %';
+  const scores=$('agentScores');scores.replaceChildren();
+  for(const [name,results] of Object.entries(s.agent_stats||{})){
+    const row=document.createElement('div');row.className='agent';
+    const title=document.createElement('b'),ratio=document.createElement('span'),detail=document.createElement('span');
+    title.textContent=name;const h=results['3'];ratio.textContent=h.accuracy_pct==null?'—':money(h.accuracy_pct)+' %';
+    detail.textContent=h.correct+' / '+h.signals+' señales evaluadas';detail.className='reason';row.append(title,ratio,detail);scores.append(row);
+  }
+  $('position').textContent=s.btc?money(s.btc)+' BTC · '+money(s.cash)+' USDT libres':'Sin BTC · '+money(s.cash)+' USDT libres';
+  $('moment').textContent=live?'Último dato: '+stamp(s.time):stamp(s.time);
+  $('progress').textContent=live?(s.status||'Conectando…')+(s.paused?' · COMPRAS PAUSADAS':''):`${s.cursor} / ${s.total} velas · ${s.finished?'FIN DEL HISTÓRICO':'simulación pausada'}`;
+  $('bar').style.width=live?'100%':(s.cursor/s.total*100)+'%';
+  for(const id of ['step','day','play','runAll','reset'])$(id).style.display=live?'none':'';
+  $('pauseBuys').style.display=live?'inline-block':'none';$('pauseBuys').textContent=s.paused?'Reanudar compras':'Pausar compras';
+  $('memory').textContent=live?'La sesión se guarda en seguimiento_virtual.sqlite3 y se recupera al volver a abrir el programa.':s.source.includes('DÍAS ANTERIORES')?'Esta simulación larga se mantiene en memoria: exporta el CSV antes de cerrar esta ventana negra.':'El histórico de decisiones y operaciones se guarda en historial.sqlite3 en tu ordenador.';
+  $('step').disabled=s.finished;$('day').disabled=s.finished;$('play').disabled=s.finished;$('runAll').disabled=s.finished;
+  $('tradeCount').textContent=s.trades.length+' operaciones visibles';
+  const latest=s.latest;
+  if(latest){
+    $('decisionTime').textContent=stamp(latest.signal_time);
+    $('summary').textContent=`${latest.action} · ${latest.reason} · ejecución evaluada ${stamp(latest.time)}`;
+    $('summary').className=latest.action==='COMPRA'?'positive':latest.action==='VENTA'?'negative':'sub';
+    const container=$('committee');container.replaceChildren();
+    latest.agents.forEach(a=>{
+      const row=document.createElement('div');row.className='agent';
+      const name=document.createElement('b'),vote=document.createElement('span'),reason=document.createElement('span');
+      name.textContent=a.name;vote.textContent=a.vote>0?'▲ COMPRA':a.vote<0?'▼ VENTA':'● ESPERA';
+      vote.className='vote '+(a.vote>0?'positive':a.vote<0?'negative':'neutral');reason.textContent=a.reason;reason.className='reason';
+      row.append(name,vote,reason);container.append(row);
+    });
+    latest.agents.forEach(a=>{$('av-'+a.name)?.classList.toggle('talk',a.vote!==0)});
+  } else {
+    $('summary').textContent=live?'Esperando la próxima vela horaria cerrada.':'Pulsa «Siguiente vela» para escuchar al comité.';$('summary').className='sub';$('committee').replaceChildren();$('decisionTime').textContent='—';
+    for(const a of ['Técnico','Tendencia','Volumen','Riesgo','Director'])$('av-'+a).classList.remove('talk');
+  }
+  const feed=$('feed');feed.replaceChildren();
+  if(!s.trades.length){const li=document.createElement('li');li.textContent='Sin operaciones todavía';feed.append(li)}
+  else s.trades.slice().reverse().forEach(t=>{
+    const li=document.createElement('li'),left=document.createElement('span'),right=document.createElement('time');
+    left.textContent=`${t.side} ${t.btc} BTC a ${money(t.price)} · ${t.reason}`;left.className=t.side==='COMPRA'?'positive':'negative';
+    right.textContent=stamp(t.time);li.append(left,right);feed.append(li);
+  });
+  draw(s.chart);
+}
+async function call(path){const res=await fetch('/api/'+path,{method:'POST'});if(!res.ok)throw Error('Error '+res.status);return res.json()}
+async function advance(n){if(busy)return;busy=true;try{for(let i=0;i<n;i++){const s=await call('step');render(s);if(s.finished)break}}catch(e){alert(e.message);pause()}finally{busy=false}}
+function pause(){if(timer){clearInterval(timer);timer=null}$('play').textContent='▷ Reproducir'}
+$('step').onclick=()=>advance(1);$('day').onclick=()=>advance(24);
+$('runAll').onclick=async()=>{pause();if(busy)return;busy=true;$('runAll').disabled=true;$('runAll').textContent='Calculando…';$('progress').textContent='Reproduciendo el histórico completo…';try{render(await call('run'))}catch(e){alert(e.message)}finally{busy=false;$('runAll').textContent='⏭ Simular todo';if(data)$('runAll').disabled=data.finished}};
+$('play').onclick=()=>{if(timer){pause();return}timer=setInterval(()=>{if(data?.finished){pause();return}advance(1)},350);$('play').textContent='Ⅱ Pausar'};
+$('reset').onclick=async()=>{pause();if(busy)return;busy=true;try{render(await call('reset'))}catch(e){alert(e.message)}finally{busy=false}};
+$('pauseBuys').onclick=async()=>{if(busy)return;busy=true;try{render(await call('pause'))}catch(e){alert(e.message)}finally{busy=false}};
+window.addEventListener('resize',()=>{if(data)draw(data.chart)});
+fetch('/api/state').then(r=>r.json()).then(render).catch(e=>$('summary').textContent='No se pudo cargar: '+e.message);
+setInterval(()=>{if(data?.mode==='live')fetch('/api/state').then(r=>r.json()).then(render).catch(()=>{})},5000);
+</script>
+</body></html>

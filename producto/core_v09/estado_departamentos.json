@@ -1,0 +1,87 @@
+{
+  "screener": {
+    "estado": "pendiente",
+    "detalle": "Falta screener.json",
+    "faltan": [
+      "Perfil de inversión",
+      "Diez o más empresas con P/E, P/E sector, ingresos 5 años, deuda y payout"
+    ]
+  },
+  "dcf": {
+    "estado": "pendiente",
+    "detalle": "Falta dcf.json",
+    "faltan": [
+      "Empresa y precio fechados",
+      "Ingresos, margen y tasas de FCF",
+      "Crecimientos 5 años, WACC, g, deuda, caja y acciones"
+    ]
+  },
+  "risk": {
+    "estado": "pendiente",
+    "detalle": "Falta risk.json",
+    "faltan": [
+      "Posiciones, valores, sectores, región y moneda",
+      "250 retornos diarios alineados por posición",
+      "Escenarios de estrés, si se desean"
+    ]
+  },
+  "earnings": {
+    "estado": "pendiente",
+    "detalle": "Falta earnings.json",
+    "faltan": [
+      "Últimos cuatro trimestres reales y consensos",
+      "Fecha y consenso próximo",
+      "Datos de opciones y guía para ampliar"
+    ]
+  },
+  "portfolio": {
+    "estado": "pendiente",
+    "detalle": "Falta portfolio.json",
+    "faltan": [
+      "Horizonte, tolerancia de pérdida, moneda y tipo de cuenta",
+      "Activos candidatos y pesos que sumen 100 %"
+    ]
+  },
+  "technical": {
+    "estado": "pendiente",
+    "detalle": "Faltan technical.csv y/o technical.meta.json",
+    "faltan": [
+      "Ticker y 260 velas diarias cerradas",
+      "Moneda y ajustes de datos verificados"
+    ]
+  },
+  "dividends": {
+    "estado": "pendiente",
+    "detalle": "Falta dividends.json",
+    "faltan": [
+      "Capital y 15–20 acciones",
+      "Pesos, yield, payout, años de crecimiento y sectores",
+      "Tipo de cuenta y jurisdicción para fiscalidad"
+    ]
+  },
+  "competitive": {
+    "estado": "pendiente",
+    "detalle": "Falta competitive.json",
+    "faltan": [
+      "Sector y competidores",
+      "Capitalización, ingresos, margen e I+D",
+      "Evidencia de moat y cuota de mercado para elegir ganadora"
+    ]
+  },
+  "patterns": {
+    "estado": "pendiente",
+    "detalle": "Faltan patterns.csv y/o patterns.meta.json",
+    "faltan": [
+      "Ticker y 500 velas diarias cerradas",
+      "Eventos, insiders, opciones y fondos para análisis ampliado"
+    ]
+  },
+  "macro": {
+    "estado": "pendiente",
+    "detalle": "Falta macro.json",
+    "faltan": [
+      "Indicadores con fuente y fecha",
+      "Cartera y sensibilidades para recomendar ajustes"
+    ]
+  }
+}

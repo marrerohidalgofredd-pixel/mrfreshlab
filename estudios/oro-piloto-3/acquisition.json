@@ -1,0 +1,18 @@
+{
+  "version": "oro-piloto-3",
+  "recorded_at": "2026-10-01T04:25:11.612051+00:00",
+  "source": "https://widgets.dukascopy.com/en/historical-data-export",
+  "method": "Official UI CSV export, separate BID/ASK",
+  "instrument": "XAU/USD",
+  "interval": "1h",
+  "timezone": "Etc/UTC",
+  "requested_inclusive_dates": [
+    "2022-09-01",
+    "2022-09-30"
+  ],
+  "use": "development acquisition and QA, no strategy metrics",
+  "data_plan_sha256": "3f21915544fcfb02c9e9751763242e3cd7e54c0b034ccfa7f1e286a3634a7ee7",
+  "calendar_certified": false,
+  "final_accessed": false,
+  "cost_eur": 0
+}

@@ -1,0 +1,91 @@
+{
+  "mode": "PAPER_ONLY",
+  "instruments": {
+    "NQ": {
+      "point_value": 20,
+      "tick_size": 0.25,
+      "slippage_ticks": 1,
+      "fee_per_contract": 2.5,
+      "price_family": "NASDAQ_INDEX"
+    },
+    "MNQ": {
+      "point_value": 2,
+      "tick_size": 0.25,
+      "slippage_ticks": 1,
+      "fee_per_contract": 0.5,
+      "price_family": "NASDAQ_INDEX"
+    }
+  },
+  "accounts": [
+    {
+      "id": "DEMO_LEADER",
+      "capital": 50000,
+      "daily_loss_limit": 1000,
+      "max_drawdown": 2000,
+      "max_risk_pct": 1,
+      "max_contracts": 5,
+      "route": "FUTURES",
+      "enabled": true,
+      "rules_complete": true,
+      "news_blocked": false,
+      "allowed_symbols": [
+        "NQ",
+        "MNQ"
+      ]
+    },
+    {
+      "id": "DEMO_MICRO_1",
+      "capital": 50000,
+      "daily_loss_limit": 1000,
+      "max_drawdown": 2000,
+      "max_risk_pct": 1,
+      "max_contracts": 5,
+      "route": "FUTURES",
+      "enabled": true,
+      "rules_complete": true,
+      "news_blocked": false,
+      "allowed_symbols": [
+        "NQ",
+        "MNQ"
+      ]
+    },
+    {
+      "id": "DEMO_MICRO_2",
+      "capital": 50000,
+      "daily_loss_limit": 1000,
+      "max_drawdown": 2000,
+      "max_risk_pct": 1,
+      "max_contracts": 5,
+      "route": "FUTURES",
+      "enabled": true,
+      "rules_complete": true,
+      "news_blocked": false,
+      "allowed_symbols": [
+        "NQ",
+        "MNQ"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "DEMO_GROUP",
+      "leader": "DEMO_LEADER",
+      "followers": [
+        {
+          "account": "DEMO_MICRO_1",
+          "ratio": 2,
+          "symbols": {
+            "NQ": "MNQ"
+          }
+        },
+        {
+          "account": "DEMO_MICRO_2",
+          "ratio": 1,
+          "symbols": {
+            "NQ": "MNQ"
+          }
+        }
+      ]
+    }
+  ]
+}

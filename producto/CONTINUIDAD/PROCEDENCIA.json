@@ -1,0 +1,32 @@
+{
+  "v011_identical_files": [
+    "ABRIR_MRFRESH_V011.bat",
+    "decision_council.py",
+    "demo_reports.json",
+    "demo_server.py",
+    "integration_v010_to_v011.py",
+    "integration_v09_to_v010.py",
+    "memory_network.py",
+    "office_state.py",
+    "oficina_v011.html",
+    "README_v0.11.md",
+    "tests\\test_decision_council.py",
+    "tests\\test_memory_network.py",
+    "tests\\test_office_state.py",
+    "tests\\test_v011_integration.py"
+  ],
+  "v09_changed_files": [
+    "app.py",
+    "live.py",
+    "test_analytics.py"
+  ],
+  "original_archives": {
+    "Mrfresh_Trading_Floor_v0.1.zip": "a505279a36a040454ff0b68eb878ca660b207cd331a859d656185244244ff200",
+    "Mrfresh_Trading_Floor_v0.11.zip": "f3745290253e95b2f1d32cdec898ee87b97ca8dece71dfd04fde73bb7fbca0b3",
+    "Mrfresh_Trading_Floor_v0.12.zip": "f5714b7dcce1a29151acc6ce6ec3cc4826558a80237303a756c9b2ec7c3d513a",
+    "Mrfresh_Trading_Floor_v0.2.zip": "f953ea4a60768d8b262fe3e2f4930c056dced09b90340bf2b6c6904e7cc8bc58",
+    "Mrfresh_Trading_Floor_v0.3_PC.zip": "a37fe5d81394d336fa06c613a8ddc9f34f4d9eef9d00057a4e244c6024338f1c",
+    "Mrfresh_Trading_Floor_v0.4.zip": "63596efc5e626cc7182f8adcf9e951106ac6201f0a6bc6dc304cb2fd3d73fbb1",
+    "Mrfresh_Trading_Floor_v0.9.zip": "b79a703bac616c39433c53c7eebe7d157597fc7deae36c6f9c092291a62e4e8d"
+  }
+}

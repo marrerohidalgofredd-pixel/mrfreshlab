@@ -1,0 +1,4 @@
+﻿periodo,inicio_utc,fin_utc,patrimonio_usdt,resultado_usdt,resultado_pct,caida_maxima_pct,operaciones_cerradas,aciertos_pct,comisiones_usdt,btc_abierto,referencia_15pct_usdt
+1,04/09/2025,01/01/2026,9897.48,-102.52,-1.03,-2.93,22,22.73,66.11,0.0,-308.25
+2,02/01/2026,01/05/2026,9836.18,-163.82,-1.64,-3.48,26,26.92,78.81,0.01887862,-180.43
+3,02/05/2026,29/08/2026,10001.98,1.98,0.02,-3.99,25,28.0,74.1,0.0,-1.52

@@ -1,0 +1,10 @@
+{"fecha_utc": "2026-09-28T17:44:49.866303+00:00", "puesto": "screener", "estado": "pendiente", "detalle": "Falta screener.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866328+00:00", "puesto": "dcf", "estado": "pendiente", "detalle": "Falta dcf.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866342+00:00", "puesto": "risk", "estado": "pendiente", "detalle": "Falta risk.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866353+00:00", "puesto": "earnings", "estado": "pendiente", "detalle": "Falta earnings.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866364+00:00", "puesto": "portfolio", "estado": "pendiente", "detalle": "Falta portfolio.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866379+00:00", "puesto": "technical", "estado": "pendiente", "detalle": "Faltan technical.csv y/o technical.meta.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866389+00:00", "puesto": "dividends", "estado": "pendiente", "detalle": "Falta dividends.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866400+00:00", "puesto": "competitive", "estado": "pendiente", "detalle": "Falta competitive.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866415+00:00", "puesto": "patterns", "estado": "pendiente", "detalle": "Faltan patterns.csv y/o patterns.meta.json"}
+{"fecha_utc": "2026-09-28T17:44:49.866425+00:00", "puesto": "macro", "estado": "pendiente", "detalle": "Falta macro.json"}

@@ -1,0 +1,4 @@
+﻿escenario,comision_pct,deslizamiento_pct,ventanas_positivas,ventanas_total,media_resultado_usdt,peor_caida_pct
+base,0.1,0.0,2,6,-9.35,-6.74
+deslizamiento_005,0.1,0.05,1,6,-43.6,-7.01
+coste_elevado,0.2,0.1,1,6,-155.2,-7.93

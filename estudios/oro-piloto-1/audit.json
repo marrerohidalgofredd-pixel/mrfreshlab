@@ -1,0 +1,57 @@
+{
+  "study_version": "oro-piloto-1",
+  "instrument": "Dukascopy XAU/USD research quotes",
+  "source_url": "https://widgets.dukascopy.com/en/historical-data-export",
+  "retrieved_date": "2026-10-01",
+  "files": [
+    {
+      "file": "raw\\XAU-USD_1Hour_BID_2026-09-21_to_2026-09-25_Etc_UTC.csv",
+      "sha256": "9f41092624c58ad77023089f29c03cba0998883dd9a413657c90aae111141694",
+      "bytes": 7898
+    },
+    {
+      "file": "raw\\XAU-USD_1Hour_ASK_2026-09-21_to_2026-09-25_Etc_UTC.csv",
+      "sha256": "cd6b3c7c31281190473764d8de7a46f2eb352d2463fd1b39d6afbd9f1e6412e3",
+      "bytes": 7899
+    }
+  ],
+  "structural_issues": [],
+  "rows": {
+    "BID": 113,
+    "ASK": 113
+  },
+  "zero_volume_rows": {
+    "BID": [],
+    "ASK": []
+  },
+  "absent_hours_unclassified": {
+    "BID": [
+      "2026-09-21T21:00:00+00:00",
+      "2026-09-22T21:00:00+00:00",
+      "2026-09-23T21:00:00+00:00",
+      "2026-09-24T21:00:00+00:00",
+      "2026-09-25T21:00:00+00:00",
+      "2026-09-25T22:00:00+00:00",
+      "2026-09-25T23:00:00+00:00"
+    ],
+    "ASK": [
+      "2026-09-21T21:00:00+00:00",
+      "2026-09-22T21:00:00+00:00",
+      "2026-09-23T21:00:00+00:00",
+      "2026-09-24T21:00:00+00:00",
+      "2026-09-25T21:00:00+00:00",
+      "2026-09-25T22:00:00+00:00",
+      "2026-09-25T23:00:00+00:00"
+    ]
+  },
+  "crossed_components": [],
+  "execution_eligible": false,
+  "paper_enabled": false,
+  "live_enabled": false,
+  "limitations": [
+    "Calendar and volume units not verified",
+    "OHLC side differences are not synchronized tick spreads",
+    "Sample already inspected: development/QA only, never an untouched final set",
+    "No cost, lot, financing or executable instrument model; no profitability test"
+  ]
+}

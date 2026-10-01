@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "updated_at": "2026-10-01T16:12:19.219844+00:00",
+  "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
+  "target_date": "2026-10-31",
+  "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
+  "product_baseline": "0.30",
+  "latest_research": "oro-piloto-5",
+  "live_orders_enabled": false,
+  "active_task": "OCT-01",
+  "next_action": "OCT-01: conciliar historiales y lectores antiguos; verificar coherencia antes de retirar servicios.",
+  "pause": [
+    "Configuración de proveedores OmniRoute",
+    "Nuevas animaciones decorativas",
+    "Expansión a índices/diez acciones",
+    "LLC y cuentas de fondeo",
+    "Tradesyncer multi-cuenta"
+  ],
+  "usage_snapshot": {
+    "observed_at": "2026-10-01T18:00:30+02:00",
+    "five_hour_remaining_percent": 97,
+    "weekly_remaining_percent": 84,
+    "extra_credit_balance": 0,
+    "exact_tokens_used": null,
+    "scope": "Cuenta compartida; no exclusiva de este proyecto"
+  },
+  "token_planning": {
+    "unit": "miles de tokens de trabajo estimados, no facturación ni saldo verificable",
+    "base_min_k": 80,
+    "base_max_k": 140,
+    "contingency_percent": 25,
+    "total_min_k": 100,
+    "total_max_k": 175,
+    "accuracy": "Estimación inicial de baja confianza; revisar tras dos bloques y registrar desviaciones"
+  },
+  "tasks": [
+    {
+      "id": "OCT-01",
+      "dates": "1–3 oct",
+      "title": "Consolidar la base y el arranque",
+      "master_ids": "S-01, S-04, P-02",
+      "depends_on": [],
+      "status": "in_progress",
+      "estimate_k": [
+        6,
+        10
+      ],
+      "acceptance": "Un lanzador identifica versión y origen de datos; inventario de puertos/bases, copia consistente y restauración probada. Mantener servicios anteriores hasta verificar migración.",
+      "evidence": [
+        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/PRUEBAS_v030.md",
+        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/INVENTARIO_v030.json"
+      ],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-02",
+      "dates": "3–6 oct",
+      "title": "Contratos, instrumento y captura actual",
+      "master_ids": "A-01, D-01, D-04, D-05, D-06",
+      "depends_on": [
+        "OCT-01"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        10,
+        18
+      ],
+      "acceptance": "Ficha BTC para investigación, reloj y eventos tipados; captura pública reproducible, deduplicación, reconexión y veto por datos caducados. Costes desconocidos quedan explícitos, sin declarar viabilidad real.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-03",
+      "dates": "6–10 oct",
+      "title": "PAPER técnico con datos actuales",
+      "master_ids": "P-01, P-02, P-03, V-07, E-04, E-05",
+      "depends_on": [
+        "OCT-02"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        12,
+        20
+      ],
+      "acceptance": "Recorrido datos→regla versionada→Council→riesgo→simulación→memoria. Persistencia y límites conectados. Solo diagnóstico técnico si no hay estrategia aprobada; no cuenta para P-04.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-04",
+      "dates": "10–16 oct",
+      "title": "Datos independientes y evaluación completa",
+      "master_ids": "D-03, V-02, V-03, V-04, V-06, ORO-02",
+      "depends_on": [
+        "OCT-02"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        16,
+        28
+      ],
+      "acceptance": "Inventario de uso previo y protocolo A-03 aplicado. Continuar oro desde piloto 5 sin tocar final reservado hasta cumplir requisitos. Dictamen reproducible: insuficiente/rechazada/lista para revisión PAPER. No forzar aprobación.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-05",
+      "dates": "16–20 oct",
+      "title": "Fallos, riesgo y recuperación",
+      "master_ids": "P-05, V-08, E-03, E-04, E-05, S-04, S-06",
+      "depends_on": [
+        "OCT-03"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        12,
+        22
+      ],
+      "acceptance": "Pruebas de duplicados, reinicio, feed caído, orden simulada incierta, recuperación y límites; ninguna exposición duplicada. Adaptador de prueba real solo si proveedor/cuenta están definidos; no bloquear pruebas internas por eso.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-06",
+      "dates": "20–24 oct",
+      "title": "Supervisión y oficina fiel al estado",
+      "master_ids": "S-02, S-03, S-05, S-07",
+      "depends_on": [
+        "OCT-03",
+        "OCT-05"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        10,
+        18
+      ],
+      "acceptance": "Panel con versión, fuente, estado de feed, riesgo, operaciones simuladas y errores. n8n lee servicio vigente. Alertas locales verificadas; canal externo solo si autorizado. Revisar exposición y autenticación.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-07",
+      "dates": "24–27 oct",
+      "title": "Candidata de entrega y expediente",
+      "master_ids": "V-01, S-01, S-04, S-06, R-01 parcial",
+      "depends_on": [
+        "OCT-04",
+        "OCT-05",
+        "OCT-06"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        8,
+        14
+      ],
+      "acceptance": "Instalación limpia, respaldo/restauración, pruebas de regresión y recorrido visual. Informe separa software operativo de evidencia de estrategia; conserva bloqueos y pendientes. Sin activar real.",
+      "evidence": [],
+      "actual_tokens": null
+    },
+    {
+      "id": "OCT-08",
+      "dates": "28–31 oct",
+      "title": "Reserva de correcciones y entrega",
+      "master_ids": "S-01, S-06",
+      "depends_on": [
+        "OCT-07"
+      ],
+      "status": "pending",
+      "estimate_k": [
+        6,
+        10
+      ],
+      "acceptance": "Congelar funciones; corregir fallos críticos, entregar ZIP/hashes/manual/relevo y decisión de alcance. Si falta evidencia, entregar herramienta PAPER/investigación con real bloqueado.",
+      "evidence": [],
+      "actual_tokens": null
+    }
+  ],
+  "gates": {
+    "paper_qualifying": "Requiere filtros históricos A-03 y revisión previa; los diagnósticos técnicos no inician el reloj de validación",
+    "live": "90 días naturales y 30 cierres, lo que tarde más, además de A/D/V/P/E/S aplicables y autorización R-03",
+    "deadline": "No rebajar criterios para cumplir el calendario"
+  },
+  "session_log": [
+    {
+      "date": "2026-10-01T18:00:30+02:00",
+      "work": "Plan creado; continuidad y protocolo revisados; no se ha implementado producto nuevo",
+      "evidence": [
+        "PLAN_OCTUBRE_2026.md"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-01T16:12:19.219844+00:00",
+      "work": "v0.30: arranque, identidad, preservación y restauración verificadas; consolidación semántica pendiente",
+      "tests_passed": 241,
+      "tokens_actual": null,
+      "evidence": [
+        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/PRUEBAS_v030.md",
+        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/INVENTARIO_v030.json"
+      ]
+    }
+  ]
+}

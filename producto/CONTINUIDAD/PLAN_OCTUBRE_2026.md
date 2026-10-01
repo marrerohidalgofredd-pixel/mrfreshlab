@@ -1,0 +1,124 @@
+# MRFRESHlab — plan de octubre de 2026
+
+Revisión 2 · 2026-10-01T18:00:30+02:00 · Meta: 31/10/2026. Fechas objetivo condicionadas a sesiones disponibles, cuotas, datos y decisiones; no ejecución autónoma programada ni garantía de entrega.
+
+## Resultado de octubre
+
+Entregar una versión Windows integrada que capture datos actuales, ejecute PAPER técnico, conserve memoria y evidencias, imponga riesgo, muestre estado real y pueda restaurarse. BTC es la primera línea de integración por prioridad ya expresada; oro conserva sus estudios y avanza en datos/validación. Elegir BTC para ingeniería no selecciona un bróker ni autoriza inversión.
+
+El ecosistema completo multiactivo, multi-cuenta y autónomo excede este alcance. Lo aplazado permanece en la lista maestra. Preferimos una cadena verificable de principio a fin a más pantallas desconectadas.
+
+## Situación y límite de la fecha
+
+Base v0.29: 236 pruebas documentadas, no repetidas al planificar. Último estudio: oro-piloto-5, septiembre–noviembre 2022; 1.487 filas BID y ASK por cara y siete ausencias pendientes de explicación. Servicios documentados: v0.29:8803, investigación v0.21:8787 y n8n:5678 leyendo v0.17:8780; disponibilidad actual aún por comprobar. La copia preparada para OpenCode no recibió avances del usuario: se retoma la carpeta original, no dos ramas activas.
+
+El protocolo congelado A-03 exige 48 meses utilizables, desarrollo/validación/final independientes, mínimos de operaciones y revisión antes de PAPER calificable. Después exige **90 días naturales y 30 operaciones cerradas**, lo que tarde más, antes de considerar real. Octubre no alcanza esos 90 días aunque se iniciara hoy. La captura y PAPER de ingeniería tempranos no se contabilizan retroactivamente como validación de una estrategia aún no aprobada.
+
+Por tanto, generar ingresos de trading antes del 31/10 no es un compromiso viable con el protocolo actual. No cambiaremos los filtros para perseguir esa fecha. La meta económica queda condicionada a evidencia y viabilidad; tampoco se presupone que 50 EUR puedan financiar la integración/proveedor elegido. No se autorizan pagos ni órdenes.
+
+## Calendario y presupuesto de contexto
+
+| Bloque | Objetivo de fechas | Entrega | Estimación de tokens |
+|---|---|---|---|
+| OCT-01 | 1–3 oct | Consolidar la base y el arranque | 6–10 mil |
+| OCT-02 | 3–6 oct | Contratos, instrumento y captura actual | 10–18 mil |
+| OCT-03 | 6–10 oct | PAPER técnico con datos actuales | 12–20 mil |
+| OCT-04 | 10–16 oct | Datos independientes y evaluación completa | 16–28 mil |
+| OCT-05 | 16–20 oct | Fallos, riesgo y recuperación | 12–22 mil |
+| OCT-06 | 20–24 oct | Supervisión y oficina fiel al estado | 10–18 mil |
+| OCT-07 | 24–27 oct | Candidata de entrega y expediente | 8–14 mil |
+| OCT-08 | 28–31 oct | Reserva de correcciones y entrega | 6–10 mil |
+
+Estimación total inicial: **80–140 mil**, más **25% de reserva: 100–175 mil tokens**. Son cifras de planificación de baja confianza, no tokens ya gastados, límites garantizados ni conversión del plan Plus. Incluyen lectura focalizada, razonamiento, cambios y verificación; herramientas y relecturas pueden elevarlas. Reestimar tras OCT-02 y ante un cambio de alcance. El tiempo natural de observación no se acorta usando más tokens.
+
+Cuota observada al planificar: **97% restante en cinco horas; 84% semanal; 0 créditos extra**. Compartida con otras tareas y variable. La herramienta no da un contador exacto de tokens de este proyecto: registrar `null/no disponible` cuando no exista medición. Nunca deducir tokens a partir de porcentajes. Conservar porcentajes, hora de consulta y reinicio en próximas mediciones si se necesitan.
+
+## Aceptación por bloque
+
+### OCT-01 · Consolidar la base y el arranque
+
+Dependencias: ninguna. Lista maestra: S-01, S-04, P-02.
+
+Aceptación: Un lanzador identifica versión y origen de datos; inventario de puertos/bases, copia consistente y restauración probada. Mantener servicios anteriores hasta verificar migración.
+
+### OCT-02 · Contratos, instrumento y captura actual
+
+Dependencias: OCT-01. Lista maestra: A-01, D-01, D-04, D-05, D-06.
+
+Aceptación: Ficha BTC para investigación, reloj y eventos tipados; captura pública reproducible, deduplicación, reconexión y veto por datos caducados. Costes desconocidos quedan explícitos, sin declarar viabilidad real.
+
+### OCT-03 · PAPER técnico con datos actuales
+
+Dependencias: OCT-02. Lista maestra: P-01, P-02, P-03, V-07, E-04, E-05.
+
+Aceptación: Recorrido datos→regla versionada→Council→riesgo→simulación→memoria. Persistencia y límites conectados. Solo diagnóstico técnico si no hay estrategia aprobada; no cuenta para P-04.
+
+### OCT-04 · Datos independientes y evaluación completa
+
+Dependencias: OCT-02. Lista maestra: D-03, V-02, V-03, V-04, V-06, ORO-02.
+
+Aceptación: Inventario de uso previo y protocolo A-03 aplicado. Continuar oro desde piloto 5 sin tocar final reservado hasta cumplir requisitos. Dictamen reproducible: insuficiente/rechazada/lista para revisión PAPER. No forzar aprobación.
+
+### OCT-05 · Fallos, riesgo y recuperación
+
+Dependencias: OCT-03. Lista maestra: P-05, V-08, E-03, E-04, E-05, S-04, S-06.
+
+Aceptación: Pruebas de duplicados, reinicio, feed caído, orden simulada incierta, recuperación y límites; ninguna exposición duplicada. Adaptador de prueba real solo si proveedor/cuenta están definidos; no bloquear pruebas internas por eso.
+
+### OCT-06 · Supervisión y oficina fiel al estado
+
+Dependencias: OCT-03, OCT-05. Lista maestra: S-02, S-03, S-05, S-07.
+
+Aceptación: Panel con versión, fuente, estado de feed, riesgo, operaciones simuladas y errores. n8n lee servicio vigente. Alertas locales verificadas; canal externo solo si autorizado. Revisar exposición y autenticación.
+
+### OCT-07 · Candidata de entrega y expediente
+
+Dependencias: OCT-04, OCT-05, OCT-06. Lista maestra: V-01, S-01, S-04, S-06, R-01 parcial.
+
+Aceptación: Instalación limpia, respaldo/restauración, pruebas de regresión y recorrido visual. Informe separa software operativo de evidencia de estrategia; conserva bloqueos y pendientes. Sin activar real.
+
+### OCT-08 · Reserva de correcciones y entrega
+
+Dependencias: OCT-07. Lista maestra: S-01, S-06.
+
+Aceptación: Congelar funciones; corregir fallos críticos, entregar ZIP/hashes/manual/relevo y decisión de alcance. Si falta evidencia, entregar herramienta PAPER/investigación con real bloqueado.
+
+## Cómo ahorrar tiempo y tokens
+
+1. Comenzar por `ESTADO_OCTUBRE_2026.json`, esta hoja y las entradas pertinentes de la lista maestra. Leer código del bloque activo; no releer toda la historia ni los ZIP en cada sesión.
+2. Mantener un solo bloque de implementación activo y entregas pequeñas que se puedan probar. Agrupar lecturas/búsquedas independientes; reutilizar módulos existentes. No crear agentes adicionales sin petición del usuario.
+3. Primer bloque: consolidar servicios y contratos. Evita seguir copiando bases separadas y repetir soluciones. Mantener las versiones publicadas; hacer cambios de producto en una nueva copia.
+4. Ejecutar pruebas focalizadas tras cambios y regresión completa al preparar entrega. No repetir suites que ya pasaron sin cambio o sospecha nueva. Limitar salidas y adjuntar archivos largos en vez de volcarlos al chat.
+5. Registrar todo ensayo; máximo 12 configuraciones por campaña según A-03. No gastar sesiones buscando rentabilidad por ensayo ilimitado ni abrir repetidamente el final reservado.
+6. Una actualización breve al cerrar: entregado, evidencia, bloqueo y siguiente acción. Relevo de máximo una página. La cuota no es un motivo para omitir pruebas de riesgo; partir el bloque si hace falta.
+7. Si se observa menos del 15% de cuota semanal disponible, priorizar guardar estado y cerrar una unidad verificable; replanificar tras renovación. Es una regla de trabajo, no un monitor automático.
+8. No gastar octubre en rotación de proveedores, mejoras cosméticas, más mercados ni servidores nuevos salvo que desbloqueen la entrega. La ruta gratuita de OmniRoute queda pausada por el cambio de prioridad del usuario.
+
+## Dependencias que sí requieren al usuario
+
+- Antes de un adaptador real: instrumento/proveedor/cuenta, condiciones y costes verificables; no pedir claves por chat. Mientras tanto se puede implementar captura pública y simulación.
+- Antes de alertas externas: canal y destinatario. Hasta entonces alertas locales.
+- Antes de real: límites completos y autorización específica. Se mantienen las referencias anteriores: 50 EUR, 5 EUR de pérdida acumulada y hasta 1% por operación; no reiniciarlos ni ampliarlos.
+- La PC debe estar encendida y el servicio activo para capturar/observar. Esta hoja no crea una tarea recurrente ni mantiene al asistente trabajando entre mensajes.
+
+## Revisiones y desvíos
+
+Revisar al cerrar cada bloque y en la primera sesión disponible a partir del 7, 14, 21 y 28 de octubre. Si hay retraso, reducir funciones aplazables; no integridad de datos, conciliación, bloqueos de riesgo ni pruebas. Si OCT-04 concluye evidencia insuficiente, continuar entregando infraestructura PAPER técnica sin marcar P-04 ni real como terminados. El 24/10 se congela alcance; 28–31 reservado para defectos y empaquetado.
+
+## Actualización persistente
+
+Fuente de trabajo: `C:/Users/marre/Documents/Codex/2026-09-29/vale-ahora-que-tenemos-acceso-a`. `PENDIENTES_PARA_OPERAR_EN_REAL.md` conserva los IDs y es la fuente de requisitos; este plan añade calendario. `ESTADO_OCTUBRE_2026.json` conserva estados, dependencias, estimaciones, evidencia y registro de sesiones. No interpretar fechas como casillas completadas.
+
+Al cerrar sesión: actualizar estado y siguiente acción en JSON; registrar versión y evidencia; tachar en la lista maestra solo requisitos realmente cumplidos; añadir nota al contexto. Si cambia calendario/alcance, aumentar revisión de JSON y Markdown juntos. Guardar copia fechada de ambos en la siguiente entrega. Registrar tokens reales solo cuando la plataforma los proporcione; estimaciones siempre separadas. No crear tareas duplicadas con los mismos IDs.
+
+**Siguiente acción concreta:** OCT-01, inventario de servicios/bases y diseño de migración en nueva copia desde v0.29. Ningún bloque de producto se da por terminado al crear este plan.
+
+
+## Primera entrega OCT-01 — v0.30 — 2026-10-01
+Base de desarrollo vigente: Mrfresh_Trading_Floor_v0.30. Servicio local http://127.0.0.1:8805/; identidad y rutas en /sistema. Lanzador ABRIR_MRFRESH.bat con bloqueo de instancia, reserva previa de puerto y respaldo verificado. Los alias BAT de esta copia conducen a la misma versión. No repite tests ni recalcula laboratorio en cada apertura. Trabajadores históricos y RSS deshabilitados por defecto.
+
+241 pruebas superadas (211 tests/ +30 core_v09). Cinco nuevas prueban bloqueo/liberación, puerto ocupado sin crear bases, identidad/HTTP/cola, restauración con preservación de filas y rechazo de corrupción/destino existente/rutas inseguras. Logs pruebas_v030.log y pruebas_core_v030.log. Respaldo completo restaurado en ../verificacion_v030_20261001; hashes y SQLite verificados; servidor restaurado inicializado en puerto efímero y cerrado. Instancia final 8805 responde; intento duplicado 8806 rechazado. Oficina y /sistema inspeccionados en navegador.
+
+Inventario: CONTINUIDAD/INVENTARIO_v030.json; 24 snapshots de bases anteriores preservados por SQLite. Orígenes v0.17:8780, v0.21:8787, v0.29:8803 conservados. Copia consistente por base, no instantánea transaccional global; no se mezclan saldos/historiales. n8n y búsqueda social siguen pendientes de reconciliación. OCT-01 EN CURSO; S-01/S-04/P-02 no se dan por completos.
+
+Siguiente acción: comparar registros pendientes/activos entre versiones, definir qué historial se conserva como archivo y qué se importa con procedencia; probar coherencia y cambio de lectores antes de retirar servidores anteriores. Después OCT-02, captura BTC actual. Mantener oro-piloto-5 y final reservado. PAPER_ONLY; sin bróker ni órdenes reales. Tokens exactos de sesión: no disponibles; no estimarlos desde cuota.

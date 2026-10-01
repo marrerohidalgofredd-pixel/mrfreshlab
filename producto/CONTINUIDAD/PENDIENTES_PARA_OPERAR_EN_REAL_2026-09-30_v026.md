@@ -1,0 +1,218 @@
+# MRFRESHlab — lista maestra para llegar a operación real
+
+Actualizada: 30 de septiembre de 2026. Base revisada: v0.26. Estado: **PAPER_ONLY; operación real NO habilitada**.
+
+Este es el registro canónico de pendientes entre sesiones, recargas de contexto y versiones. Es una hoja de trabajo del proyecto, no una declaración de rentabilidad ni una autorización para operar. La documentación de versiones antiguas es histórica; esta lista prevalece para ordenar los próximos pasos, sin borrar esa historia.
+
+## Cómo retomar y tachar el progreso
+
+1. Leer este archivo, `CONTEXTO_MRFRESHLAB.md` y `CONTINUIDAD/PROGRESO_ACTUAL.json` de la última entrega. Comprobar cuál es la entrega vigente; no confundir varios servidores abiertos.
+2. Elegir un pendiente con sus dependencias resueltas. Trabajar en una copia/version nueva cuando se cambie el producto; conservar datos y versiones anteriores.
+3. Mantener `[ ]` mientras falte alguna condición. Añadir `EN CURSO`, `BLOQUEADO: motivo` o `PARCIAL: alcance` al texto si procede. No tachar por haber hecho un diseño, una pantalla o una prueba simulada.
+4. Cambiar a `[x]` solo cuando se cumpla el criterio indicado. Añadir en la misma entrada: `Completado: fecha · versión · evidencia: archivo/informe/prueba`. Los IDs son estables: no renumerarlos ni reutilizarlos.
+5. Registrar decisiones, resultados negativos, bloqueos y siguiente acción en la bitácora del final. Un resultado negativo puede completar un estudio; no aprueba una estrategia.
+6. Si algo terminado deja de funcionar, reabrirlo y conservar el motivo y la evidencia anterior. No borrar tareas descartadas: anotar `NO APLICA`, alcance y decisión que lo justifica; no presentarlas como implementadas.
+7. Actualizar este archivo y el contexto al cerrar cada avance; incluir una copia fechada en el respaldo de la siguiente entrega. Este archivo del espacio de trabajo sigue siendo la fuente principal.
+8. Antes de una activación real, revisar todos los requisitos aplicables al alcance elegido y obtener la autorización concreta del usuario. Las autorizaciones anteriores para desarrollar no sustituyen esa activación.
+
+**Leyenda:** `P0` requisito del primer piloto real cuando aplique a su alcance; `P1` ampliación/estudio solicitado; `P2` mejora posterior. No hace falta terminar todos los mercados ni toda la decoración para un piloto acotado, pero ningún mercado puede activarse heredando la aprobación de otro.
+
+## Base ya disponible — no volver a construirla desde cero
+
+- [x] BASE-01 — Laboratorio histórico BTC con cuatro plantillas, costes y separación temporal. Evidencia: v0.14, `research_lab.py`; histórico reutilizado, no muestra virgen.
+- [x] BASE-02 — Cuentas, grupos y registros PAPER separados de demo, controles e idempotencia interna. Evidencia: v0.15, `execution/` y `CONTINUIDAD/API_EXECUTION.md`. No prueba conexión a un bróker.
+- [x] BASE-03 — Oficina 3D y visualización de eventos del histórico. Evidencia: v0.16–v0.18; animaciones ilustrativas identificadas.
+- [x] BASE-04 — Circuito histórico de decisiones, riesgo, simulación y memoria de experiencias. Evidencia: v0.17, `paper_cycle.py`. Separado del mercado actual.
+- [x] BASE-05 — Catálogo versionado, estados, evaluación e historial. Evidencia: v0.18 y v0.20, `strategy_catalog_v020.py`.
+- [x] BASE-06 — Cola persistente de variantes acotadas con pausa y cancelación. Evidencia: v0.19, `experiment_queue.py`.
+- [x] BASE-07 — Robustez exploratoria: subventanas, costes adversos y bootstrap diagnóstico. Evidencia: v0.20, `robustness.py`. No es walk-forward completo ni validación de rentabilidad.
+- [x] BASE-08 — Cubículo de investigación, bandeja de tres mercados, filtro y comité por reglas con revisión humana. Evidencia: v0.21, `research_desk.py`. El expediente final permanece bloqueado para real.
+- [x] BASE-09 — RSS de tres fuentes y búsqueda social programada en Codex. Evidencia: `CONTINUIDAD/PRUEBAS_v021.md`; 75 titulares en la comprobación y automatización `investigaci-n-social-mrfreshlab`. Sin APIs sociales ni garantía de acceso a vídeos.
+- [x] BASE-10 — n8n local instalado y flujo de lectura ejecutado. Evidencia: `n8n-local/LEEME.md`; flujo original lee v0.17:8780. No supervisa todavía todo el proyecto.
+- [x] BASE-11 — Revisión del material de vídeo disponible. Evidencia: `video-review/REVISION_Y_PLAN.md`; NPEM1481 revisado mediante transcripción y muestreo visual. Otros dos archivos son miniaturas.
+- [x] BASE-12 — v0.21 verificada y respaldada. Evidencia: `CONTINUIDAD/PRUEBAS_v021.md`, 137 pruebas de integración/unidad + 30 del core, revisión de navegador; ZIP y SHA256 en `outputs/`. Estas pruebas del software no acreditan rentabilidad.
+
+## 1. Definir el primer alcance y los criterios de aceptación
+
+- [ ] A-01 · P0 — Acordar el primer piloto: mercado, instrumento exacto, modalidad, estrategia, cuenta, plataforma y horario. Terminado cuando exista una ficha aprobada; no elegir implícitamente entre oro spot/CFD, futuros o ETF. PARCIAL 2026-09-30: usuario prioriza BTC y mantiene oro/índices; reside en España y no tiene cuenta. Faltan producto/proveedor, cuenta, estrategia y horario. Ver estudios/PERFIL_Y_VIABILIDAD_INICIAL.md.
+- [ ] A-02 · P0 — Acordar capital máximo autorizado y límites por operación, día, semana, pérdida acumulada, exposición, posiciones y apalancamiento si aplica. Terminado con configuración versionada y aceptada por el usuario; no fijar importes por su cuenta. PARCIAL 2026-09-30: capital disponible 50 EUR, sin afectar gastos esenciales; pérdida total indicada 5 EUR (10%, no 1%). Usuario fija hasta 1% por operación, interpretado como pérdida con costes (0,50 EUR sobre 50 EUR); impuesto en simulador v0.24 con base conservadora min(capital inicial, actual); no conectado a ejecución real. Falta base del porcentaje al cambiar capital, límites diarios/semanales, definición completa del control y comprobar viabilidad de mínimos/costes; sin activación real. Objetivo 250 EUR registrado como aspiración, no rentabilidad prometida.
+- [x] A-03 · P0 — Definir antes de seleccionar estrategias los criterios de aceptación: periodos, muestra mínima justificada, costes, riesgo, estabilidad y causas de descarte. Terminado con protocolo congelado y tratamiento explícito de evidencia insuficiente. Completado: 2026-09-30 · documentación research-docs-1 (aplicación v0.21 sin cambios) · evidencia: `estudios/PROTOCOLO_EVALUACION_v1.md` y su hash en `estudios/MANIFIESTO_ESTUDIOS_2026-09-30.json`. Protocolo definido y congelado; implementación y validación siguen en V/P, sin aprobación de estrategia.
+- [ ] A-04 · P0 — Elegir bróker/proveedor compatible y verificar sus condiciones vigentes, disponibilidad para el usuario, datos, automatización y restricciones del producto. Terminado con documentación oficial fechada y comprobación de la cuenta; no guardar claves en el informe.
+- [ ] A-05 · P0 — Establecer quién revisa, quién autoriza, quién puede parar y cuándo se exige nueva aprobación. Terminado con procedimiento y alcance de permisos documentados; el comité actual son reglas, no revisores independientes.
+
+## 2. Datos y motor para varios mercados
+
+- [ ] D-01 · P0 — Crear una ficha de instrumento: símbolo/proveedor, divisa, calendario/zona horaria, tamaño, tick, redondeo, volumen mínimo y restricciones. Terminado cuando el motor rechace unidades y órdenes incompatibles. Depende de A-01/A-04. PARCIAL 2026-09-30: `estudios/FICHA_INSTRUMENTO_PLANTILLA.json` creada con campos desconocidos y ejecución deshabilitada; falta completar instrumento y validar rechazo de órdenes en motor.
+- [ ] D-02 · P0 — Incorporar datos históricos del instrumento elegido con origen, permiso de uso, fechas, hash y versiones. Terminado con dataset reproducible y auditoría de huecos, duplicados, fechas y valores inválidos.
+- [ ] D-03 · P0 — Reservar datos independientes no usados para elegir reglas o parámetros. Terminado con separación de desarrollo/selección/evaluación final y registro de cada acceso; el BTC actual no cumple por sí solo esta condición.
+- [ ] D-04 · P0 — Adaptar PnL, dimensionamiento y costes al producto: spreads, comisiones, deslizamiento y financiación/rollover cuando correspondan. Terminado con ejemplos contrastados con la especificación del proveedor y pruebas de unidades; no reutilizar sin cambios el modelo BTC.
+- [ ] D-05 · P0 — Definir política de huecos, datos retrasados, sesiones cerradas y correcciones. Terminado cuando datos incompletos o caducados impidan nuevas entradas y el motivo quede registrado.
+- [ ] D-06 · P0 — Conectar datos actuales con marcas de tiempo y detección de desconexiones. Terminado con prueba de captura/reconexión y reproducción del mismo flujo sin duplicar eventos.
+- [ ] D-07 · P1 — Ampliar el motor más allá de las cuatro plantillas y sus supuestos actuales: temporalidades, posiciones cortas y mecánicas específicas solo cuando una estrategia lo necesite. Terminado por capacidad, con reglas explícitas y pruebas; no habilitar productos solo añadiendo su nombre a la interfaz.
+
+## 3. Estudio específico del oro
+
+El oro es una línea de estudio nueva solicitada. No hay todavía dataset ni estrategia de oro aprobada en la entrega. Los parámetros concretos del instrumento deberán verificarse con fuentes oficiales al elegir proveedor; aquí no se presuponen especificaciones ni rentabilidad.
+
+- [ ] ORO-01 · P1/P0 si entra en el piloto — Comparar las vías de acceso que interesen al usuario: XAUUSD según proveedor, futuros de oro/contratos de menor tamaño si están disponibles y ETF vinculados al oro. Terminado con diferencias de exposición, datos, costes, sesiones y ejecución, y elección registrada. PARCIAL 2026-09-30: comparación con fuentes oficiales en `estudios/ORO_COMPARATIVA_v1.md`; falta elección registrada, por lo que no se tacha.
+- [ ] ORO-02 · P1/P0 — Obtener histórico y datos actuales del instrumento elegido; revisar bid/ask cuando sea necesario. Terminado con D-01 a D-06 aplicados al oro y procedencia comprobable.
+- [ ] ORO-03 · P1/P0 — Resolver mecánicas del vehículo: financiación y especificaciones si es CFD; vencimientos, roll y precios negociables si es futuro; ajustes/eventos del fondo si es ETF. Terminado con simulaciones que distingan series de análisis y precios ejecutables, según corresponda.
+- [ ] ORO-04 · P1 — Estudiar hipótesis sobre sesiones, volatilidad, liquidez, noticias macro y relación con otras variables. Terminado con datos alineados por fecha de disponibilidad, resultados y limitaciones; una correlación observada no se convertirá automáticamente en señal.
+- [ ] ORO-05 · P1 — Formular y comparar reglas candidatas para oro con una referencia simple, sin seleccionar solo el mejor resultado. Terminado con todas las pruebas registradas, costes realistas y parámetros congelados antes de la evaluación final.
+- [ ] ORO-06 · P1/P0 — Validar candidatos de oro en periodos independientes, escenarios adversos y PAPER con datos actuales. Terminado con informe de aceptación/rechazo contra A-03. Aprobar BTC no aprueba oro.
+- [ ] ORO-07 · P1/P0 — Evaluar la exposición conjunta del oro con las posiciones ya autorizadas. Terminado con límites y veto de cartera antes de habilitar entradas simultáneas.
+
+## 4. Estudios pendientes de los otros mercados
+
+- [ ] M-01 · P1/P0 si es el piloto — BTC: ampliar historia/regímenes y evaluar las plantillas sobre datos independientes; documentar la diferencia entre spot y derivados antes de elegir. Terminado con informe nuevo, no reaprovechando la evaluación ya vista como prueba final.
+- [ ] M-02 · P1 — Otras criptomonedas: seleccionar universo, calidad/liquidez y datos; añadir financiación y reglas de derivados solo si aplica. Terminado por símbolo con evaluación independiente y costes propios.
+- [ ] M-03 · P1/P0 si es el piloto — Índices y futuros: elegir contratos/proveedor, incorporar sesiones, vencimientos, roll, ticks, márgenes y costes verificados. Terminado con backtest y PAPER específicos del contrato; una serie continua no basta para demostrar fills ejecutables.
+- [ ] M-04 · P1 — Completar la comparación pendiente de diez acciones y estrategias complementarias. Terminado con universo y fechas fijados, ajustes corporativos, datos disponibles en cada fecha, tratamiento del sesgo de supervivencia y tabla comparable de resultados/costes/riesgo.
+- [ ] M-05 · P1 — Alimentar los diez departamentos según su función: selección, DCF, riesgo, resultados, cartera, técnico, dividendos, competencia, patrones y macro. Terminado por departamento con fuentes, fecha de disponibilidad, validación y estado de datos insuficientes; no fabricar informes para ocupar puestos.
+- [ ] M-06 · P1/P0 para una cartera multiactivo — Evaluar correlaciones, concentración, divisas y riesgo agregado entre estrategias/mercados. Terminado con límites de cartera y pruebas de episodios adversos; varios símbolos no garantizan diversificación.
+
+## 5. Investigación, noticias, reels y propuestas
+
+- [ ] I-01 · P1 — Completar el acceso utilizable a contenido social: búsqueda pública, enlaces aportados o conectores autorizados. Terminado por plataforma con prueba documentada de qué se puede leer/ver; conservar estados de acceso bloqueado.
+- [ ] I-02 · P1 — Guardar evidencia de revisión de cada vídeo: URL/archivo, fecha, transcripción con incertidumbres, tiempos relevantes, qué se observa y qué solo afirma el autor. Terminado cuando la propuesta sea trazable y no dependa de un título o miniatura. PARCIAL 2026-09-30 · video-review-2: lote de seis MP4 revisado con transcripción completa automática y muestreo visual; cuatro imágenes son miniaturas. Evidencia: video-review/update-2026-09-30/REVISION_Y_PLAN.md. Implementación de propuestas pendiente.
+- [ ] I-03 · P1 — Convertir las ideas aceptadas en especificaciones y código revisado con pruebas. Terminado cuando haya correspondencia verificable entre la fuente, las reglas y el experimento; no ejecutar código de contenido externo automáticamente.
+- [ ] I-04 · P1/P0 si influye en señales — Ampliar noticias a fuentes pertinentes para oro y demás instrumentos, calendario de eventos, deduplicación y disponibilidad temporal. Terminado con fuentes y cobertura verificadas; la consulta cada cinco minutos no equivale a tiempo real garantizado.
+- [ ] I-05 · P1/P0 si influye en señales — Evaluar un modelo de contexto/sentimiento antes de incorporarlo a decisiones. Terminado con conjunto de evaluación, idiomas, incertidumbre, comparación con referencia y prevención de información futura; el recuento léxico de titulares actual no cumple esto.
+- [ ] I-06 · P1 — Verificar varias ejecuciones reales de la automatización social y completar importación de `research-inbox` si la oficina estuvo apagada. Terminado sin duplicados, con reanudación y bloqueos visibles; crear el horario no acredita que las búsquedas hayan funcionado.
+- [ ] I-07 · P2 — Recuperar los originales de SYEQ2299 y TKKD8594 si el usuario los conserva. Terminado con revisión documentada; las miniaturas actuales no contienen audio/vídeo. No bloquea las demás tareas.
+
+## 6. Validación de estrategias y comité
+
+- [x] V-01 · P0 — Reproducir cada experimento desde versión de código, datos, reglas, costes y configuración. Terminado con informe exportable que incluya operaciones, curva y decisiones; completar lo que no expone aún cada variante. Completado: 2026-09-30 · v0.22 · evidencia: `Mrfresh_Trading_Floor_v0.22/CONTINUIDAD/PRUEBAS_v022.md`; ZIP autónomo, seis pruebas nuevas y reproducción independiente de cuatro escenarios. Alcance: variantes del motor histórico actual; revisiones existentes conservadas, no recalculadas.
+- [ ] V-02 · P0 — Implementar evaluación temporal independiente y walk-forward cuando el protocolo lo requiera. Terminado con recalibración solo en datos pasados y tratamiento de operaciones que cruzan ventanas; las tres subventanas actuales no son ese proceso. PARCIAL 2026-09-30 · v0.25: selección causal en desarrollo, cierre entre ventanas y diagnóstico 48 meses; 202 pruebas. Faltan campañas persistentes, datos independientes y aplicación completa de A-03. Evidencia: Mrfresh_Trading_Floor_v0.25/CONTINUIDAD/PRUEBAS_v025.md. AVANCE 2026-09-30 · v0.26: nuevo registro persistente de campañas/ensayos/errores y acceso final único transaccional. Falta independencia documentada, criterios A-03 completos y unificación con flujos heredados; ver CONTINUIDAD/PRUEBAS_v026.md.
+- [ ] V-03 · P0 — Controlar selección múltiple y sobreajuste: registrar todos los ensayos, presupuesto de búsqueda y sensibilidad de parámetros. Terminado con aceptación definida antes de ver el resultado final y justificación de estabilidad. PARCIAL 2026-09-30 · v0.25: selección causal en desarrollo, cierre entre ventanas y diagnóstico 48 meses; 202 pruebas. Faltan campañas persistentes, datos independientes y aplicación completa de A-03. Evidencia: Mrfresh_Trading_Floor_v0.25/CONTINUIDAD/PRUEBAS_v025.md. AVANCE 2026-09-30 · v0.26: nuevo registro persistente de campañas/ensayos/errores y acceso final único transaccional. Falta independencia documentada, criterios A-03 completos y unificación con flujos heredados; ver CONTINUIDAD/PRUEBAS_v026.md.
+- [ ] V-04 · P0 — Someter el modelo a spreads/deslizamientos adversos, gaps, latencia y ausencia de liquidez según el mercado. Terminado con rechazo si incumple límites y análisis de supuestos no observables en barras.
+- [ ] V-05 · P1 — Mejorar el remuestreo de robustez cuando corresponda, incluyendo dependencia temporal y dimensionamiento. Terminado con método, límites y reproducción documentados; el bootstrap de PnL fijo actual sigue siendo solo diagnóstico.
+- [ ] V-06 · P0 — Calibrar y justificar los criterios del comité para el alcance elegido. Terminado con suficientes evidencias, razones de rechazo y revisión humana del informe; beneficio positivo y 167 tests del software no bastan.
+- [ ] V-07 · P0 — Enlazar una versión aprobada para PAPER con el ejecutor y bloquear versiones no aprobadas/retiradas. Terminado con trazabilidad propuesta → versión → decisión → riesgo → orden → resultado; la aprobación del catálogo actual es metadato.
+- [ ] V-08 · P0 — Definir suspensión y reevaluación por deterioro, cambio de datos, reglas, costes o proveedor. Terminado con pruebas que retiren permisos y exijan evidencia nueva sin borrar resultados anteriores.
+
+## 7. Decisiones y PAPER con datos actuales
+
+- [ ] P-01 · P0 — Definir y validar research → señal/voto → Council → Riesgo → intención de orden. Terminado con política versionada, abstención ante datos insuficientes y confianza justificada si se usa; `research_bridge.py` sigue en `NOT_CONFIGURED`.
+- [ ] P-02 · P0 — Unificar contratos de estrategia, reloj, instrumento y cuentas entre catálogo, replay y ejecución PAPER sin mezclar saldos. Terminado con pruebas de extremo a extremo y separación histórica/demo/actual.
+- [ ] P-03 · P0 — Implementar PAPER continuo con datos actuales y simulación de fills/costes apropiada. Terminado con posiciones, órdenes, cierres, PnL y estado persistentes; no con precios introducidos manualmente ni solo replay.
+- [ ] P-04 · P0 — Ejecutar la observación PAPER prevista en A-03 y contrastar señales, fills y costes esperados/observados. Terminado con informe y muestra suficiente conforme al protocolo; no marcar por alcanzar una fecha sin evidencia.
+- [ ] P-05 · P0 — Probar interrupciones, reinicios, rechazos, órdenes parciales, eventos duplicados y órdenes de resultado incierto. Terminado sin duplicar exposición ni perder conciliación, y con bloqueo ante estados desconocidos.
+- [ ] P-06 · P1 — Extender la memoria existente para comparar utilidad de señales/versiones y resultados por mercado. Terminado con atribución y propuestas de mejora revisables; no autoaprendizaje que cambie estrategias en real sin validación.
+
+## 8. Bróker, protección operativa y Tradesyncer
+
+- [ ] E-01 · P0 — Implementar adaptador del proveedor elegido y probarlo en entorno de prueba cuando exista. Terminado con autenticación, consulta de cuenta/instrumentos y ciclo de órdenes, cancelación y consulta de estado documentados.
+- [ ] E-02 · P0 — Gestionar credenciales fuera del código, informes, registros y ZIP, con permisos mínimos y procedimiento de rotación. Terminado con verificación de ausencia de secretos en artefactos y sin permisos de retirada innecesarios.
+- [ ] E-03 · P0 — Conciliar saldo, posiciones, órdenes y ejecuciones con el proveedor al arrancar y durante operación. Terminado con detección de discrepancias/órdenes manuales y bloqueo hasta resolución; el registro interno no sustituye al del bróker.
+- [ ] E-04 · P0 — Aplicar límites antes de enviar órdenes: tamaño, exposición agregada, pérdidas, margen, frecuencia, spread, datos obsoletos y horario. Terminado con pruebas de veto y validación de redondeo/lotes del instrumento.
+- [ ] E-05 · P0 — Completar parada de emergencia y política ante pérdida de conexión, órdenes sin confirmación o falta de protección. Terminado con pruebas de bloqueo de entradas, tratamiento de pendientes y protección/cierre según política aprobada; distinguir parar de liquidar.
+- [ ] E-06 · P1/P0 si se usa copia — Verificar soporte oficial vigente y forma de integración de Tradesyncer con las cuentas elegidas. Terminado con configuración documentada y pruebas; la exportación actual es una referencia manual, no un conector importable.
+- [ ] E-07 · P1/P0 si se usa copia — Probar líder/seguidoras, ratios, contratos micro/estándar cuando aplique, deslizamientos, duplicados, desconexiones y cierre sincronizado. Terminado con límites y conciliación independientes por cuenta, incluida desincronización parcial.
+- [ ] E-08 · P1/P0 si se usan cuentas de fondeo — Registrar y comprobar las reglas actuales de cada cuenta/firma y su compatibilidad con automatización/copia. Terminado con veto por regla y registro de cambios; las reglas hipotéticas de la demo no valen como verificación. PARCIAL 2026-09-30 · video-review-2: For Traders prohíbe operación autónoma/copia entrante externa; FTMO Futures permite automatización condicionada. Estudio preliminar oficial en nuevo informe de vídeos, sin reglas implementadas ni cuenta comprobada.
+- [ ] E-09 · P1 — Diseñar tesorería y seguimiento de capital/comisiones/resultados entre cuentas. Terminado con conciliación e informes; no automatizar depósitos o retiradas como parte implícita de este plan.
+
+## 9. Operación mantenible y oficina fiel al estado
+
+- [ ] S-01 · P0 — Definir arranque, apagado y recuperación del servicio previsto, disponibilidad del equipo y reloj correcto. Terminado con reinicio probado y versión/puerto únicos identificables para producción.
+- [ ] S-02 · P1/P0 si n8n supervisa producción — Actualizar el flujo n8n desde v0.17 al servicio vigente y añadir comprobaciones de salud, reintentos limitados e idempotencia. Terminado con fallos inducidos y recuperación registrada; el motor conserva decisiones y límites.
+- [ ] S-03 · P0 — Añadir supervisión y avisos de datos detenidos, órdenes inciertas, límites y discrepancias. Terminado con canal/destinatario autorizado, prueba de entrega y control de duplicados; no asumir que un panel abierto sustituye una alerta.
+- [ ] S-04 · P0 — Probar restauración y recuperación de estado operativo desde respaldo, con protección de información de cuentas. Terminado con simulacro y conciliación posterior; conservar el respaldo verificado existente.
+- [ ] S-05 · P0 — Revisar exposición de red, autenticación, permisos y dependencias de la instalación prevista. Terminado con pruebas acordes al despliegue; el servidor local no debe publicarse sin controles adicionales.
+- [ ] S-06 · P0 — Preparar procedimiento de incidencias y vuelta a la versión anterior, con trazabilidad completa de decisiones y cambios. Terminado con simulacro y sin duplicar órdenes al recuperar.
+- [ ] S-07 · P1 — Conectar las salas a estados verificables de investigación, cola, comité, PAPER actual y cuentas, con origen/fecha/error visibles. Terminado cuando cada personaje/indicador explique qué representa y no sugiera operativa inexistente.
+- [ ] S-08 · P2 — Mejorar realismo, animaciones, distribución y accesibilidad sin afectar al motor. Terminado con revisión visual y controles para reducir movimiento. No es requisito de rentabilidad ni del primer piloto.
+
+## 10. Puerta final de activación real
+
+- [ ] R-01 · P0 — Reunir expediente del alcance elegido con A, D, V, P, E y S aplicables completados, y ORO/M si corresponde. Terminado con evidencia y explicación de cada exclusión; ninguna tarea aplicable se omite por presión de tiempo.
+- [ ] R-02 · P0 — Revisar riesgos/limitaciones, resultados PAPER, condiciones actuales del proveedor y procedimiento de emergencia. Terminado con decisión humana registrada: aprobar, aplazar o rechazar; el comité no certifica fiabilidad futura.
+- [ ] R-03 · P0 — Obtener autorización concreta del usuario para activar: cuenta, versión de estrategia, instrumento, capital/límites y alcance temporal. Terminado cuando quede registrada. No solicitar claves por chat ni interpretar permisos generales como esta autorización.
+- [ ] R-04 · P0 — Habilitar únicamente el piloto autorizado con supervisión y conciliación. Terminado con verificación de ejecución y protección reales según el procedimiento; esta lista NO ordena enviar una operación ahora.
+- [ ] R-05 · P0 para ampliar — Evaluar el piloto contra los criterios previos y decidir mantener, parar o ampliar. Terminado con informe; cualquier aumento de capital, nuevo instrumento/estrategia o cuenta requiere evaluación y autorización de su nuevo alcance.
+
+## Fiscalidad y viabilidad económica añadidas por el usuario
+
+- [ ] F-01 · P0 antes de constituir entidad — Comparar operativa personal y eventual LLC con asesor fiscal España/EEUU: clasificación, dirección efectiva, tributación, declaraciones y costes. Terminado con análisis aplicable al caso y ahorro neto justificado; no abrir LLC por una promesa de ahorro.
+- [ ] F-02 · P0 antes de arriesgar los 50 EUR — Validar dimensionamiento con costes y mínimos reales, capital prescindible y límites expresos; simular también reglas/coste total de la firma de fondeo identificada. Terminado con informe de viable/no viable y sin usar el objetivo 50→250 como supuesto de rentabilidad. PARCIAL 2026-09-30 · v0.23: simulador aislado de tamaño/costes/mínimos, reserva y bloqueo en historial; evidencia CONTINUIDAD/PRUEBAS_v023.md (185 pruebas). No conectado al ejecutor ni tarifas reales, no prueba estrategia/fondeo; sigue abierto. PARCIAL adicional 2026-09-30 · video-review-2: coste posterior de For Traders y suscripciones FTMO Futures fuera del presupuesto actual según condiciones publicadas; no comprar para este alcance. Falta proveedor viable y tarifas de operativa propias.
+
+## Orden de trabajo recomendado al retomar
+
+1. A-01/A-03: definir alcance y protocolo. Preparar ORO-01 como estudio comparativo y D-01 como ficha de instrumento; no es necesario elegir capital para avanzar en investigación.
+2. D-02 a D-05 y estudios del mercado elegido: datos y simulación fiel. Conservar otras líneas en investigación.
+3. V-01 a V-08 y P-01/P-02: validar reglas y conectar la estrategia aprobada al circuito.
+4. D-06 y P-03 a P-05: PAPER con datos actuales y pruebas de fallos.
+5. E y S aplicables: proveedor, conciliación, límites y operación. Se puede desarrollar su infraestructura en paralelo con PAPER, manteniendo real bloqueado.
+6. R-01 a R-04: expediente, revisión y activación concreta. R-05 antes de ampliar.
+
+Las líneas I, M, n8n y oficina pueden avanzar sin bloquear este camino salvo que el piloto dependa de ellas. No declarar terminado el proyecto completo por completar solo el primer piloto.
+
+## Decisiones aún no tomadas
+
+- Primer instrumento y vehículo, incluido qué forma de exposición al oro estudiar primero.
+- Bróker/proveedor, cuenta propia o de fondeo y necesidad real de Tradesyncer en el primer piloto.
+- Capital, límites, temporalidad, horario y criterios de muestra/aceptación.
+- Fuentes de datos autorizadas, costes de servicios si fueran necesarios y canal de avisos.
+- Un comité con agentes IA independientes, si se desea más adelante: no está implementado y no sustituiría validación ni revisión humana.
+
+No hace falta preguntar todo de golpe: resolver cada decisión cuando bloquee el trabajo correspondiente, explicando alternativas y evidencia.
+
+## Bitácora de continuidad
+
+| Fecha | IDs | Cambio y evidencia | Siguiente acción |
+|---|---|---|---|
+| 2026-09-30 | BASE-01 a BASE-12 | Lista creada a partir de continuidad v0.21, revisión de vídeos, contrato PAPER y estado de Tradesyncer. No se ejecutaron nuevas pruebas ni se activó real para redactar este informe. | A-01/A-03 y ORO-01: delimitar primer piloto y estudio del oro; preparar ficha D-01. |
+
+| 2026-09-30 | A-03 completado; A-01, ORO-01 y D-01 parciales | Protocolo previo v1 congelado, comparación oficial de vehículos de oro y plantilla no ejecutable. Aplicación v0.21 sin modificar; no se realizaron backtests nuevos. | Recoger prioridad de mercado; concretar vehículo/proveedor y fechas de estudio antes de D-02. |
+
+| 2026-09-30 | V-01 completado | v0.22: evidencia autónoma por variante, métricas contrastadas, reproducción offline y descarga verificada; 173 pruebas. | A-01/A-04 y D-02/D-03 o implementar V-02; no activar real. |
+
+| 2026-09-30 | A-01/A-02 parciales; F-01/F-02 nuevos | España, BTC primero, objetivo multiactivo, 50 EUR disponibles y aspiración de fondeo. Fiscalidad consultada en fuentes oficiales; ninguna cuenta o pérdida autorizada. | Identificar firma y pérdida máxima aceptada; evaluar mínimos/costes con 50 EUR en simulación. |
+
+| 2026-09-30 | A-02 parcial actualizado | Usuario confirma 50 EUR como presupuesto completo disponible y 5 EUR de pérdida total; corregida equivalencia a 10%. No es límite por operación ni permiso de operar. | Esperar aviso de nuevos vídeos; estudiar firma y completar límites/viabilidad antes de real. |
+
+| 2026-09-30 | A-02/F-02 parciales | v0.23 simulador aislado 50 EUR/5 EUR con costes y mínimos; 185 pruebas y navegador. Sin órdenes ni verificación de proveedor. | Vídeos/firma, elegir proveedor, acordar límites restantes y consolidar servicios. |
+
+| 2026-09-30 | A-02 parcial | Usuario indica hasta 1% por operación: interpretación de riesgo de pérdida con costes, 0,50 EUR sobre 50 EUR; total 5 EUR conservado. Registro documental, sin cambio de motor. | Acordar base variable/fija e implementar límite individual y agregado en nueva copia. |
+
+| 2026-09-30 | A-02/F-02 parciales, subtarea 1% implementada | v0.24 impone límite individual con costes, sin superar 0,50 EUR y decreciente con capital; 190 pruebas y navegador. No cierra todos los controles pendientes. | Proveedor/fondeo, restantes límites e integración; consolidación de servicios. |
+
+## Referencias internas
+
+- `Mrfresh_Trading_Floor_v0.21/CONTINUIDAD/PRUEBAS_v021.md`: alcance real y límites actuales.
+- `Mrfresh_Trading_Floor_v0.21/CONTINUIDAD/PROGRESO_ACTUAL.json`: estado publicado de la entrega.
+- `Mrfresh_Trading_Floor_v0.21/CONTINUIDAD/ESTADO_PROYECTO.md`: historia acumulada de entregas.
+- `Mrfresh_Trading_Floor_v0.21/CONTINUIDAD/API_EXECUTION.md`: contrato interno PAPER original.
+- `Mrfresh_Trading_Floor_v0.21/CONTINUIDAD/TRADESYNCER_FUENTES.md`: alcance de la revisión anterior; verificar vigencia al integrar.
+- `video-review/REVISION_Y_PLAN.md`: material disponible, limitaciones e ideas.
+- `n8n-local/LEEME.md`: instalación separada; secretos y estado privado fuera de los ZIP del proyecto.
+
+Todos estos caminos parten del mismo espacio de trabajo que este archivo. Si el proyecto se traslada, mantener juntos el informe y el contexto, y actualizar las rutas. No tomar las notas históricas de «pendiente» como actuales si este registro y su evidencia ya acreditan su resolución.
+
+## Nuevo lote de vídeos — 2026-09-30
+
+- [x] VID-REV-01 · P1 — Revisión documental de seis vídeos completos del nuevo lote. Completado: 2026-09-30 · video-review-2, producto v0.24 sin cambios · evidencia: `video-review/update-2026-09-30/REVISION_Y_PLAN.md`, inventario, seis transcripciones y nueve hojas de contacto. Muestreo visual; cuatro miniaturas no equivalen a sus contenidos completos.
+- [ ] VID-VAL-01 · P0 — Aplicar separación causal y tratamiento de eventos solapados al evaluar estrategias; completar V-02/V-03, sin confundir pruebas del método con validación de rentabilidad. PARCIAL 2026-09-30 · v0.25: selección causal en desarrollo, cierre entre ventanas y diagnóstico 48 meses; 202 pruebas. Faltan campañas persistentes, datos independientes y aplicación completa de A-03. Evidencia: Mrfresh_Trading_Floor_v0.25/CONTINUIDAD/PRUEBAS_v025.md. AVANCE 2026-09-30 · v0.26: nuevo registro persistente de campañas/ensayos/errores y acceso final único transaccional. Falta independencia documentada, criterios A-03 completos y unificación con flujos heredados; ver CONTINUIDAD/PRUEBAS_v026.md.
+- [ ] VID-NAS-01 · P1 — Especificación congelada y datos propios para la hipótesis Nasdaq del vídeo V01; completar dependencias D/M/I antes de probarla.
+- [ ] VID-SPEC-01 · P1 — Fichas de reglas y trazabilidad fuente/código/pruebas; enlaza I-03.
+- [ ] VID-RISK-01 · P0 — Enlace aprobación PAPER, veto independiente de riesgo y estado verificable en oficina; enlaza V-07/P-02/E/S-07.
+- [ ] VID-EXT-01 · P2 — Auditar un componente concreto útil de Vibe-Trading antes de incorporar dependencias.
+- [ ] VID-CALC-01 · P2 — Revisar fórmulas de calculadora Fase 1; acceso actual fallido (timeout/403).
+- [ ] VID-IMG-01 · P2 — Revisar contenidos completos de las cuatro miniaturas cuando estén disponibles; no bloquea avances.
+
+| Fecha | IDs | Cambio y evidencia | Siguiente acción |
+|---|---|---|---|
+| 2026-09-30 | VID-REV-01 completado; I-02/E-08/F-02 parciales | Informe video-review-2, seis vídeos y condiciones oficiales de fondeo; sin cambios de producto ni compras. | V-02/V-03: evaluación causal; conservar Nasdaq como hipótesis pendiente de reglas y datos. |
+
+- [x] V-02A · P0 — Infraestructura de comprobación expansiva en desarrollo, con selección solo sobre prefijo pasado, límites de ventanas y diagnóstico de calendario insuficiente. Completado: 2026-09-30 · v0.25 · evidencia: `Mrfresh_Trading_Floor_v0.25/CONTINUIDAD/PRUEBAS_v025.md`, doce pruebas nuevas y navegador. No cierra V-02 ni valida una estrategia.
+
+| Fecha | IDs | Cambio y evidencia | Siguiente acción |
+|---|---|---|---|
+| 2026-09-30 | V-02A completado; V-02/V-03/VID-VAL-01 parciales | v0.25: motor auxiliar causal y pantalla de insuficiencia, 202 pruebas, respaldo verificado. | Campañas persistentes con control de acceso y presupuesto; datos independientes, validación/final y comité A-03. |
+
+- [x] V-03A · P0 — Registro persistente del nuevo flujo de campañas, máximo12 configuraciones fijadas, ensayos y fallos conservados, finalista congelada y acceso final único ante concurrencia/fallo/reinicio. Completado:2026-09-30 · v0.26 · evidencia:`Mrfresh_Trading_Floor_v0.26/CONTINUIDAD/PRUEBAS_v026.md`,14 pruebas nuevas y navegador. Alcance dentro de esta base; no certifica independencia ni cierra V-03.
+
+| Fecha | IDs | Cambio y evidencia | Siguiente acción |
+|---|---|---|---|
+| 2026-09-30 | V-03A completado; V-02/V-03/VID-VAL-01 parciales | v0.26 campañas persistentes,216 pruebas, campaña BTC insuficiente sin ensayos, respaldo verificado. | Procedencia/uso previo de datos, instrumento y costes; completar criterios A-03 antes de aprobar estrategias. |

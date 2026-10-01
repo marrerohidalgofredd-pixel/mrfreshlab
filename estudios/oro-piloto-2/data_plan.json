@@ -1,0 +1,39 @@
+{
+  "id": "XAU-DATA-PLAN-1",
+  "frozen_on": "2026-10-01",
+  "status": "ACQUISITION_PLAN_NOT_CAMPAIGN",
+  "instrument": "DUKASCOPY_XAUUSD_RESEARCH",
+  "interval": "1h",
+  "timezone": "UTC",
+  "boundaries": "start inclusive, end exclusive",
+  "development": [
+    "2022-09-01",
+    "2024-09-01"
+  ],
+  "validation": [
+    "2024-09-01",
+    "2025-09-01"
+  ],
+  "final_reserved": [
+    "2025-09-01",
+    "2026-09-01"
+  ],
+  "qa_excluded": [
+    "2026-09-21",
+    "2026-09-26"
+  ],
+  "coverage_confirmed": false,
+  "prior_use_of_reserved_final": "No access recorded by this gold pilot; external prior use unknown, independence not certified",
+  "final_download_allowed_now": false,
+  "next_download_scope": "development only",
+  "protocol_sha256": "27e0154b862f7c6341b2d5248add47f6ced4d8d0593cdd30fab97b6b88a06add",
+  "rules": [
+    "Log every acquisition and inspection with hashes",
+    "No performance inspection on final before finalist freeze",
+    "No shortening periods if coverage fails",
+    "Calendar, costs and instrument required before backtest",
+    "QA sample must not select final parameters"
+  ],
+  "paper_enabled": false,
+  "live_enabled": false
+}

@@ -1,0 +1,15 @@
+# v0.20 — Robustez y candidatos revisados
+
+30 septiembre 2026. Informe persistente por variante completada: tres subventanas contiguas del tramo de evaluación, escenario adverso con comisión 0,20% y deslizamiento 0,25% por lado y 200 remuestreos Monte Carlo con semilla derivada del ID del experimento. Se conservan hashes de datos, motor y protocolo, configuración, métricas y limitaciones.
+
+Las tres ventanas reinician saldo y posición y liquidan al final: son sensibilidad temporal, no walk-forward con optimización. El histórico ya se utilizó anteriormente; no holdout virgen. Monte Carlo remuestrea con reemplazo PnL netos fijos sobre 10000 USDT, sin recomponer precios/fills/capitalización ni preservar dependencia temporal. Se muestran percentiles diagnósticos, no probabilidades de éxito. Sin operaciones, Monte Carlo queda insuficiente. No participa en aprobación automática.
+
+Controles exploratorios adicionales: 2/3 ventanas con retorno positivo, al menos 5 cierres por ventana, caída máxima ≤10% y sin bloqueo en todas, retorno positivo bajo costes adversos sin bloqueo. Estos umbrales no están validados como selección rentable. Se suman a los 8 controles anteriores cuando una ficha proviene de estos experimentos. Las cuatro fichas históricas originales mantienen su política previa.
+
+Flujo explícito: completar variante → calcular robustez → revisar informe → escribir motivo → incorporar CANDIDATA al catálogo → evaluar. Puede incorporarse una variante con controles fallidos para conservar/revisar evidencia; esa incorporación no equivale a aprobación. La evaluación muestra todos los fallos y bloquea aprobación si alguno falla. Duplicados conservan la ficha y su estado actual. No se cambian órdenes, política del replay ni cuentas. Fuente/motor cambiados bloquean la incorporación. Informes de protocolos previos se conservan en la base, pero solo el protocolo actual se usa para nuevas incorporaciones.
+
+156 pruebas: 126 tests/ y 30 core. Nueve nuevas: bloqueo de variante pendiente, informe determinista/cache, ventanas contiguas, informe y motivo obligatorios, procedencia/deduplicación, evaluación sin saltar robustez, cambio de fuente, semilla/ausencia de operaciones y caso Monte Carlo constante conocido. Edge: lote, informe, incorporación, repetición sin duplicados, 12 controles en catálogo, móvil sin desbordamiento y sin errores JS. Capturas revisadas. Bases temporales para pruebas.
+
+Puerto 8785, lanzador ABRIR_MRFRESH_V020.bat. Versiones anteriores conservadas. n8n continúa como instalación separada con flujo original a v0.17:8780; esta entrega no cambia sus credenciales ni ese flujo. Copia ZIP verificada con CRC/SHA256 y restauración SQLite.
+
+Pendientes: más datos independientes; Monte Carlo por bloques u otros modelos de estrés; detalle de operaciones exportable por experimento; promoción controlada de una estrategia al ejecutor PAPER; visualización de la cola en la oficina. No trading real. Los dos vídeos originales que ahora solo son miniaturas siguen pendientes sin bloquear trabajo.

@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-30",
+  "version": "research-docs-1",
+  "runtime_version": "0.21 unchanged",
+  "files": {
+    "estudios/PROTOCOLO_EVALUACION_v1.md": "27e0154b862f7c6341b2d5248add47f6ced4d8d0593cdd30fab97b6b88a06add",
+    "estudios/ORO_COMPARATIVA_v1.md": "066442e527c8cb9fbdebc01b55879c487e69fef83a32f2c4ede125f7fb15a284",
+    "estudios/FICHA_INSTRUMENTO_PLANTILLA.json": "93db5e19d78375fefc7652f6d721d52773411184ff29150dd7e0c14c009acf8b"
+  }
+}

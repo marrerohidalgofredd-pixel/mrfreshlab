@@ -1,0 +1,6 @@
+# Continuidad MRFRESHlab para OpenCode
+Esta es la carpeta canónica de desarrollo. La entrega vigente es v0.30, servicio localhost:8805. No retomar desde la exportación vieja v0.29.
+Antes de desarrollar leer AGENTS.md, ESTADO_OCTUBRE_2026.json, PLAN_OCTUBRE_2026.md y CONTEXTO_MRFRESHLAB.md; después las secciones relevantes de PENDIENTES_PARA_OPERAR_EN_REAL.md y la continuidad de la entrega vigente.
+OCT-01 sigue en curso: v0.30 tiene arranque exclusivo, identidad, 241 pruebas superadas, respaldo/restauración y snapshots anteriores. Falta conciliar historiales y lectores antes de retirar servicios antiguos. Trabajar en nueva versión; preservar publicadas. PAPER_ONLY, sin operaciones reales.
+Cada nuevo ZIP debe copiarse y verificarse en C:/Users/marre/OneDrive/Desktop/mrfreshlab con guardar_versiones_escritorio.py y actualizar registro/continuidad. El usuario confirma que v0.11 cubre las versiones anteriores no descargadas.
+No editar simultáneamente con Codex. Leer el estado actualizado en cada sesión. No afirmar gratuidad ilimitada ni fallback configurado: hay modelos gratuitos de OpenCode Zen, sujetos a disponibilidad. La conexión GitHub no es necesaria para usar los archivos locales.

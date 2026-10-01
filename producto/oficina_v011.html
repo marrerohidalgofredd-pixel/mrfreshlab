@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mrfresh Trading Floor v0.11</title>
+<style>
+:root{
+  --bg:#07111f; --panel:#0d1b2a; --panel2:#112338; --line:#24415e;
+  --text:#eaf4ff; --muted:#86a4bf; --green:#38e59a; --red:#ff5f6d;
+  --yellow:#ffc857; --blue:#55b7ff; --purple:#a98bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#102c47 0,#07111f 48%);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:20px 24px 10px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand h1{font-size:22px;margin:0}.brand p{margin:4px 0 0;color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{border:1px solid var(--line);background:#0b1927;padding:7px 10px;border-radius:999px;color:#bcd0e3}.badge.paper{color:var(--yellow)}
+main{padding:12px 24px 28px;max-width:1500px;margin:auto}
+.topbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+.metric{background:linear-gradient(180deg,#0e2033,#0a1725);border:1px solid var(--line);border-radius:14px;padding:12px}.metric .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric .v{font-size:22px;font-weight:800;margin-top:5px}
+.office-wrap{position:relative;background:rgba(7,17,31,.58);border:1px solid var(--line);border-radius:20px;padding:16px;overflow:hidden}
+.office{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:14px;position:relative;z-index:2}
+.desk{position:relative;min-height:148px;background:linear-gradient(145deg,#10263c,#0a1928);border:1px solid #294966;border-radius:16px;padding:12px;transition:.25s;overflow:hidden}.desk.active{box-shadow:0 0 0 1px rgba(85,183,255,.28),0 0 24px rgba(85,183,255,.10)}.desk.risk{border-color:#765b36}.desk.pending{opacity:.78}.desk.error{border-color:#70333a}.desk h3{font-size:13px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}.desk .meta{color:var(--muted);font-size:12px}.desk .signal{font-size:18px;font-weight:850;margin:10px 0 6px}.LONG{color:var(--green)}.SHORT{color:var(--red)}.HOLD,.NO_TRADE{color:var(--yellow)}
+.agent{position:absolute;right:9px;bottom:8px;font-size:26px;filter:drop-shadow(0 0 8px rgba(85,183,255,.3));animation:pace 2.6s ease-in-out infinite alternate}.pending .agent{animation-play-state:paused;opacity:.45}.error .agent{animation:shake .7s infinite}
+@keyframes pace{from{transform:translateX(-22px)}to{transform:translateX(0)}}@keyframes shake{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+.center{grid-column:2/5;grid-row:2;background:linear-gradient(145deg,#18233e,#11192f);border:1px solid #6254a3;border-radius:20px;padding:16px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;position:relative}.center h2{margin:0 0 4px}.decision{font-size:38px;font-weight:900;letter-spacing:.04em;margin:6px 0}.center .small{color:var(--muted)}
+.pulse{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--purple);display:grid;place-items:center;box-shadow:0 0 30px rgba(169,139,255,.22);animation:pulse 1.7s infinite}@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 45px rgba(169,139,255,.34)}}
+.section-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.panel{background:linear-gradient(180deg,#0e2033,#0a1725);border:1px solid var(--line);border-radius:16px;padding:14px}.panel h3{margin:0 0 12px}.timeline{max-height:330px;overflow:auto}.event{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid rgba(36,65,94,.5)}.seq{width:28px;height:28px;border-radius:50%;background:#142c42;display:grid;place-items:center;color:#9fc5e5;font-size:11px}.event:last-child{border-bottom:0}
+.vote-row{display:grid;grid-template-columns:1fr 82px 78px;gap:8px;padding:8px 0;border-bottom:1px solid rgba(36,65,94,.5);align-items:center}.vote-row:last-child{border-bottom:0}.bar{height:6px;border-radius:999px;background:#1e354a;overflow:hidden}.fill{height:100%;background:#6faee0}
+.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.memory-item{padding:10px 0;border-bottom:1px solid rgba(36,65,94,.5)}.memory-item:last-child{border-bottom:0}.memory-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.memory-key{font-weight:800}.mini-badge{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:#bcd0e3}.mini-badge.OPEN,.mini-badge.IN_REVIEW{color:var(--yellow)}.mini-badge.RESOLVED,.mini-badge.ACCEPTED{color:var(--green)}.mini-badge.CONFLICT,.mini-badge.REJECTED{color:var(--red)}.memory-meta{color:var(--muted);font-size:12px;margin-top:3px}.memory-value{font-size:13px;margin-top:5px;word-break:break-word}.agent-memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.agent-memory{background:#0a1928;border:1px solid rgba(36,65,94,.7);border-radius:10px;padding:9px}.agent-memory strong{display:block;font-size:12px}.agent-memory span{color:var(--muted);font-size:11px}.memory-events{max-height:290px;overflow:auto}.footer-note{color:var(--muted);font-size:12px;margin-top:14px;text-align:center}.loading{opacity:.55}.danger{color:var(--red)}.ok{color:var(--green)}
+@media(max-width:980px){.office{grid-template-columns:repeat(2,1fr)}.center{grid-column:1/3;grid-row:auto}.section-grid,.memory-grid{grid-template-columns:1fr}}
+@media(max-width:580px){main,header{padding-left:12px;padding-right:12px}.office{grid-template-columns:1fr}.center{grid-column:1}.topbar{grid-template-columns:1fr 1fr}.decision{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>MRFRESH TRADING FLOOR <span style="color:#86a4bf">v0.11</span></h1><p>Oficina de agentes · Decision Council · Risk Gate · Red de Memoria Colectiva</p></div>
+  <div class="badges"><span class="badge paper">PAPER ONLY</span><span class="badge" id="hashBadge">sin estado</span><span class="badge" id="refreshBadge">esperando API</span></div>
+</header>
+<main>
+  <section class="topbar">
+    <div class="metric"><div class="k">Fase</div><div class="v" id="phase">—</div></div>
+    <div class="metric"><div class="k">Quórum</div><div class="v" id="quorum">—</div></div>
+    <div class="metric"><div class="k">Consenso</div><div class="v" id="consensus">—</div></div>
+    <div class="metric"><div class="k">Risk Gate</div><div class="v" id="risk">—</div></div>
+    <div class="metric"><div class="k">Vacíos memoria</div><div class="v" id="memoryGaps">—</div></div>
+    <div class="metric"><div class="k">Datos compartidos</div><div class="v" id="memoryFacts">—</div></div>
+    <div class="metric"><div class="k">Reuniones activas</div><div class="v" id="memoryMeetings">—</div></div>
+  </section>
+
+  <section class="office-wrap">
+    <div class="office" id="office"></div>
+  </section>
+
+  <section class="section-grid">
+    <div class="panel"><h3>Flujo de decisión</h3><div class="timeline" id="timeline"></div></div>
+    <div class="panel"><h3>Votos válidos</h3><div id="votes"></div></div>
+  </section>
+
+  <section class="memory-grid">
+    <div class="panel"><h3>🧠 Vacíos de memoria</h3><div id="memoryGapsList"></div></div>
+    <div class="panel"><h3>🤝 Reuniones de validación</h3><div id="memoryMeetingsList"></div></div>
+    <div class="panel"><h3>🌐 Memoria compartida</h3><div id="sharedMemoryList"></div></div>
+    <div class="panel"><h3>🕸️ Estado de memoria por agente</h3><div class="agent-memory-grid" id="agentMemoryGrid"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>📜 Actividad de la Red de Recuerdos</h3><div class="memory-events" id="memoryEvents"></div></div>
+  </section>
+  <div class="footer-note">v0.11 mantiene PAPER_ONLY. La memoria colectiva valida hallazgos antes de propagarlos y no sobrescribe conflictos silenciosamente.</div>
+</main>
+<script>
+const office = document.getElementById('office');
+let lastHash = null;
+
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function signalClass(s){return ['LONG','SHORT','HOLD','NO_TRADE'].includes(s)?s:''}
+function centerCard(state){
+  const c=state.council; const decision=esc(c.decision);
+  return `<div class="center">
+    <div class="pulse">🧠</div><h2>Decision Council</h2>
+    <div class="decision ${signalClass(c.decision)}">${decision}</div>
+    <div class="small">Confianza ${(c.confidence*100).toFixed(0)}% · consenso ${c.consensus_score>=0?'+':''}${c.consensus_score.toFixed(3)}</div>
+    <div class="small">Riesgo máx.: ${c.max_risk_pct==null?'—':esc(c.max_risk_pct)+'%'} · ejecución real: DESACTIVADA</div>
+  </div>`
+}
+function deskCard(d, mem){
+  const st=d.status||'pending'; const sig=d.signal||'—'; const conf=d.confidence==null?'—':Math.round(d.confidence*100)+'%';
+  const memoryLine = mem ? ` · 🧠 ${mem.memory_count} · vacíos ${mem.open_gaps_known}` : '';
+  return `<article class="desk ${st} ${d.is_risk_authority?'risk':''} ${st==='ok'?'active':''}">
+    <h3><span>${esc(d.label)}</span><span>${d.is_risk_authority?'🛡️':'●'}</span></h3>
+    <div class="meta">${esc(d.activity)} · ${conf}${memoryLine}</div>
+    <div class="signal ${signalClass(sig)}">${esc(sig)}</div>
+    <div class="meta">${esc(d.reason||'Sin motivo informado.')}</div>
+    <div class="agent">${d.is_risk_authority?'👮':'🧑‍💻'}</div>
+  </article>`
+}
+function renderMemory(memory){
+  const counts=memory?.counts||{};
+  document.getElementById('memoryGaps').textContent=counts.open_gaps??0;
+  document.getElementById('memoryFacts').textContent=counts.shared_facts??0;
+  document.getElementById('memoryMeetings').textContent=counts.active_meetings??0;
+  const gaps=memory?.gaps||[];
+  document.getElementById('memoryGapsList').innerHTML=gaps.length?gaps.map(g=>`<div class="memory-item"><div class="memory-head"><span class="memory-key">${esc(g.fact_key)}</span><span class="mini-badge ${esc(g.status)}">${esc(g.status)}</span></div><div class="memory-meta">Creado por ${esc(g.created_by)} · prioridad ${esc(g.priority)} · agentes atentos ${g.watchers}</div><div class="memory-value">${esc(g.description)}</div></div>`).join(''):'<div class="meta">No hay vacíos registrados.</div>';
+  const meetings=memory?.meetings||[];
+  document.getElementById('memoryMeetingsList').innerHTML=meetings.length?meetings.map(m=>`<div class="memory-item"><div class="memory-head"><span class="memory-key">${esc(m.fact_key)}</span><span class="mini-badge ${esc(m.status)}">${esc(m.status)}</span></div><div class="memory-value">Candidato: ${esc(JSON.stringify(m.candidate))}</div><div class="memory-meta">Propone ${esc(m.proposed_by)} · quórum ${m.quorum}/${m.quorum_required} · ✅ ${m.accepts} · ❌ ${m.rejects}</div></div>`).join(''):'<div class="meta">Sin reuniones todavía.</div>';
+  const shared=memory?.shared_memory||[];
+  document.getElementById('sharedMemoryList').innerHTML=shared.length?shared.map(f=>`<div class="memory-item"><div class="memory-head"><span class="memory-key">${esc(f.fact_key)}</span><span class="mini-badge ACCEPTED">v${f.version}</span></div><div class="memory-value">${esc(JSON.stringify(f.value))}</div><div class="memory-meta">Confianza ${Math.round((f.confidence||0)*100)}% · fuente ${esc(f.source)} · validan ${(f.verified_by||[]).map(esc).join(', ')}</div></div>`).join(''):'<div class="meta">La memoria común aún está vacía.</div>';
+  const agents=memory?.agents||[];
+  document.getElementById('agentMemoryGrid').innerHTML=agents.map(a=>`<div class="agent-memory"><strong>${esc(a.label)}</strong><span>${a.memory_count} recuerdos · ${a.open_gaps_known} vacíos abiertos</span></div>`).join('');
+  const events=memory?.events||[];
+  document.getElementById('memoryEvents').innerHTML=events.length?events.map(e=>`<div class="event"><div class="seq">${e.event_id}</div><div><strong>${esc(e.type)}</strong><br>${esc(e.message)}</div></div>`).join(''):'<div class="meta">Sin actividad de memoria.</div>';
+}
+function render(state){
+  const deps=state.departments||[]; const memAgents=new Map((state.memory_network?.agents||[]).map(a=>[a.key,a]));
+  const first=deps.slice(0,5), second=deps.slice(5);
+  office.innerHTML = first.map(d=>deskCard(d,memAgents.get(d.key))).join('') + centerCard(state) + second.map(d=>deskCard(d,memAgents.get(d.key))).join('');
+  document.getElementById('phase').textContent=state.phase;
+  document.getElementById('quorum').textContent=`${state.council.quorum}/${state.council.quorum_required}`;
+  document.getElementById('consensus').textContent=`${state.council.consensus_score>=0?'+':''}${state.council.consensus_score.toFixed(3)}`;
+  const rg=state.risk_gate; const risk=document.getElementById('risk'); risk.textContent=rg.veto?'VETO':'ABIERTO'; risk.className='v '+(rg.veto?'danger':'ok');
+  document.getElementById('timeline').innerHTML=(state.timeline||[]).map(e=>`<div class="event"><div class="seq">${e.seq}</div><div>${esc(e.message)}</div></div>`).join('');
+  const votes=state.council.votes||[];
+  document.getElementById('votes').innerHTML = votes.length ? votes.map(v=>`<div class="vote-row"><div><strong>${esc(v.department)}</strong><div class="bar"><div class="fill" style="width:${Math.round(v.confidence*100)}%"></div></div></div><div class="${signalClass(v.signal)}"><strong>${esc(v.signal)}</strong></div><div>${Math.round(v.confidence*100)}%</div></div>`).join('') : '<div class="meta">Sin votos válidos todavía.</div>';
+  const hash=state.council.input_hash||''; document.getElementById('hashBadge').textContent=hash?`hash ${hash.slice(0,8)}`:'sin hash';
+  document.getElementById('refreshBadge').textContent=state.recalculated?'nuevo ciclo':'sin cambios';
+  if(lastHash && lastHash!==hash){document.body.animate([{filter:'brightness(1)'},{filter:'brightness(1.12)'},{filter:'brightness(1)'}],{duration:420})}
+  lastHash=hash;
+  renderMemory(state.memory_network||{});
+}
+async function refresh(){
+  try{const r=await fetch('/api/state',{cache:'no-store'}); if(!r.ok) throw new Error(r.status); render(await r.json());}
+  catch(e){document.getElementById('refreshBadge').textContent='API no disponible';}
+}
+refresh(); setInterval(refresh,1500);
+</script>
+</body>
+</html>

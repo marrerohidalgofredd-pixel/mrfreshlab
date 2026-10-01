@@ -1,0 +1,41 @@
+{
+  "version": "0.28",
+  "scope": "GAP_POLICY_DIAGNOSTIC_DEVELOPMENT_ONLY",
+  "final_evaluated": false,
+  "source_sha256": "d35a83e30f38788973f0d1dd5ccb94a49ada3ee55c85a6f7cc0ad8a10f91d8d8",
+  "engine_sha256": "ab92f6d92760815c71992242ebe0dc15276f1efc01f879e8fd5f809398bfe099",
+  "start": 1661990400000,
+  "end_exclusive": 1725148800000,
+  "config": {
+    "initial_cash": 10000,
+    "fee": 0.001,
+    "slippage": 0.0005,
+    "max_exposure": 0.25,
+    "risk_per_trade": 0.01,
+    "stop_atr": 2,
+    "max_loss": 0.1,
+    "max_holding_bars": 72
+  },
+  "attempts": [
+    {
+      "strategy": "trend",
+      "status": "COMPLETED",
+      "diagnostic_status": "INCOMPLETE_OPEN_POSITION"
+    },
+    {
+      "strategy": "breakout",
+      "status": "COMPLETED",
+      "diagnostic_status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "strategy": "reversion",
+      "status": "COMPLETED",
+      "diagnostic_status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "strategy": "ensemble",
+      "status": "COMPLETED",
+      "diagnostic_status": "DIAGNOSTIC_ONLY"
+    }
+  ]
+}

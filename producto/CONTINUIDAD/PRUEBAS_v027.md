@@ -1,0 +1,13 @@
+# v0.27 — Histórico BTC ampliado y auditado
+
+2026-09-30. PAPER_ONLY. Adquisición de 48 meses oficiales BTCUSDT spot/1h/UTC, septiembre2022 a agosto2026 inclusive.35.063 velas,48 ZIP originales y48 CHECKSUM SHA256 verificados, normalización ms/us según formato oficial. Archivo original de363 días preservado sin sustituirlo. Nuevo conjunto separado en data/history/BTCUSDT_1h_2022-09_2026-08/, con manifest.json, candles.json, originales y evidencia API. Informe detallado INFORME.md en esa carpeta.
+
+Cero duplicados y cero OHLCV inválidos. Una hora ausente:2023-03-24 13:00–14:00 UTC; vela previa con cierre anticipado. REST oficial y mensual coinciden. No se rellenó ni se infirió precio/volumen. Importación terminada con incidencia conservada. El motor estricto rechaza huecos y la política D-05 está pendiente; no se registra campaña nueva ni se activa el conjunto como fuente por defecto de backtests. Las8.712 velas antiguas se solapan y coinciden sin diferencias. Muestra final reutilizada, no independiente. No se ejecutó nueva estrategia ni evaluación final.
+
+history_import.py descarga/cachea archivos públicos y verifica checksum/esquema/fechas/OHLCV/cobertura mensual; rechaza duplicados y datos inválidos, conserva huecos en auditoría sin rellenarlos. Impide sobrescribir una entrega con manifest.json. Las descargas se reanudaron tras un fallo transitorio de conexión. A la auditoría se adjuntó respuesta de contraste REST, su URL/hash y detalle del cierre anticipado. No implica alimentación en directo ni septiembre2026 parcial.
+
+Pantalla /historico puerto8799 con enlace desde oficina; ABRIR_MRFRESH_V027.bat. /campanas y /validacion conservan el conjunto anterior: fuente heredada claramente separada del nuevo archivo auditado. campaign ledger anterior conservado, sin mutar manifiestos ni ampliar finalistas. Datos y versiones anteriores preservados; social v21:8787/n8n v17:8780 sin cambios.
+
+222 pruebas superadas:192 tests/ +30 core. Seis nuevas para normalización de milisegundos/microsegundos, huecos sin relleno, cierre inválido, duplicados/no finitos/OHLCV, checksum alterado y comparación de uso anterior. Auditoría de los48 archivos reales adicional a los fixtures de tests. Navegador Edge: navegación, cifras, móvil sin desbordamiento y sin errores JS; captura revisada. ZIP por respaldo.py con hashes verificados y restauración SQLite.
+
+D-02-BTC-01 completado para adquisición/auditoría del periodo. D-02 general, D-03 y D-05 siguen abiertos: instrumento/proveedor operativo, independencia y política de discontinuidades. Siguiente: resolver D-05 en una versión nueva y después estudio del siguiente mercado, oro, concretando vehículo/fuente; no mezclar XAUUSD, futuros GC/MGC o ETC. Documento ORO_COMPARATIVA_v1.md ya disponible.

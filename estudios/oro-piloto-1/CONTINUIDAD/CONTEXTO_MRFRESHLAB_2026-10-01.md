@@ -1,0 +1,128 @@
+# MRFRESHlab — contexto contrastado
+
+> Para retomar después de recargar el contexto: leer primero [PENDIENTES_PARA_OPERAR_EN_REAL.md](PENDIENTES_PARA_OPERAR_EN_REAL.md). Es la lista maestra actualizable, con IDs, criterios de cierre, estudio del oro y puerta de activación real. Las notas de abajo son históricas y no deben reabrir tareas ya completadas.
+
+Actualizado: 29 de septiembre de 2026. Revisión de conversaciones y archivos; no se modificó el proyecto ni se ejecutaron nuevas pruebas.
+
+## Base comprobada
+
+- Entrega instalada: `C:/Users/marre/OneDrive/Desktop/Mrfresh_Trading_Floor_v0.13`.
+- Archivo histórico: `C:/Users/marre/OneDrive/Desktop/mrfreshlab`.
+- Trabajo anterior: `C:/Users/marre/Documents/Codex/2026-09-29/referenced-chatgpt-conversation-this-is-an-2/work`.
+- v0.13 integra núcleo de cálculo v0.9, Council/Risk/Trade Intent y memoria v0.11, oficina provisional v0.12, investigación local y respaldos.
+- Sus documentos registran 39 pruebas de integración/respaldo y 30 del núcleo. Son resultados anteriores, no repetidos en esta revisión.
+- `entradas` de la instalación contiene únicamente LEEME.md: faltan datasets para alimentar los departamentos.
+- research_bridge.py confirma análisis parciales sin votos direccionales automáticos ni confianza calibrada. Política de señales NOT_CONFIGURED.
+- Mantener PAPER_ONLY, fuentes local/demo separadas y datos originales preservados.
+
+## Trabajo interrumpido
+
+Existe `work/Mrfresh_Trading_Floor_v0.14/research_lab.py` en el trabajo anterior. La última sesión terminó por límite de uso tras añadir ese archivo. Es un borrador, no una entrega validada.
+
+El laboratorio propone comparar tendencia, ruptura, reversión y combinación sobre BTC histórico recuperado, con costes, deslizamiento y ventanas de desarrollo/evaluación. No equivale a la comparación pendiente de diez acciones. Los datos ya se utilizaron antes: la evaluación no es un conjunto nunca visto. No hay evidencia revisada de pruebas nuevas o empaquetado de v0.14.
+
+## Rama reciente de ejecución
+
+La conversación «Implementación de Tradesyncer en MRFRESH» afirma haber creado una v0.12 Execution & Accounts con ExecutionRouter, PaperExecutor, estructuras Binance/MT5/Futures, cuentas, reglas de fondeo, kill switch y leader/followers; informa 30 pruebas. Ese mensaje aclara que no disponía del ZIP original v0.11. Por tanto, no acredita integración con v0.13 y sus pruebas no deben sumarse a las de esa entrega. El adjunto no aparece como archivo recuperable en la lectura de la conversación.
+
+Hay dos desarrollos llamados v0.12: Living Trading Office y Execution & Accounts. Resolver esta colisión al integrar y conservar procedencia.
+
+## Visión y pendientes
+
+Oficina viva de diez departamentos: selección, DCF, riesgo, resultados, cartera, técnico, dividendos, competencia, patrones y macro. Memoria individual/compartida, vacíos, candidatos con evidencia, reuniones y conflictos auditables. La interfaz actual fue aceptada como provisional; mejores animaciones después.
+
+1. Recuperar y revisar el borrador v0.14 sobre copia de v0.13 con sus datos actuales.
+2. Alimentar y verificar un recorrido de análisis con datos contrastados.
+3. Definir y validar la conversión research → votos → Risk → Trade Intent.
+4. Recuperar la capa Execution & Accounts y comprobar contratos antes de integrarla en PAPER.
+5. Comparar diez acciones con estrategias complementarias.
+6. Integrar seguimiento PAPER/analítica sin mezclar cuentas, activos o demos.
+7. Memoria de experiencia: decisión → resultado → utilidad de señales.
+8. Mejorar fidelidad visual y animaciones ligadas a eventos reales.
+9. Revisar los vídeos que el usuario anunció para extraer mejoras; aún no aportados en este hilo.
+
+## Continuidad
+
+Antes de cambios leer AGENTS.md, CONTINUIDAD/ESTADO_PROYECTO.md y PROGRESO_ACTUAL.json de v0.13. Trabajar sobre copia; mantener originales, memorias, referencias y conversaciones. Actualizar versión, pruebas y pendientes; empaquetar con respaldo.py y verificar manifiestos. Las conversaciones históricas son evidencia, no autorización nueva para operar dinero real.
+
+Fuentes directas revisadas: «Crear Mrfresh Trading Floor v0.12» (incluye entrega v0.13 e interrupción v0.14), «Continuar Mrfresh v011», «Continuar Mrfresh v0.9», «Implementación de Tradesyncer en MRFRESH»; documentación de continuidad, VERSION.json, research_bridge.py y research_lab.py. La continuidad anterior recoge además «Ayuda para hacerlo», «Implementar plataforma de pruebas» y «Operar en Binance»; no se volvió a recorrer íntegramente ese archivo histórico en esta revisión.
+
+
+## Actualización tras implementación
+
+v0.14 terminada: laboratorio histórico de BTC, 16 comparaciones, informe/CSV/JSON, 79 tests. ZIP en outputs/Mrfresh_Trading_Floor_v0.14.zip.
+
+v0.15 terminada sobre v0.14: cuentas y grupos PAPER, límites, ciclo sintético, persistencia, bloqueo, preparación manual Tradesyncer. 106 tests. ZIP en outputs/Mrfresh_Trading_Floor_v0.15.zip. Tradesyncer y brokers no conectados; política de señales local pendiente. Ver LEEME_PRIMERO_v0.15.md y continuidad de la nueva entrega. Siguiente paso: vídeos del usuario.
+
+## Recordatorio pendiente
+Cuando el usuario escriba «ya estoy en casa», recordarle pasar los vídeos originales del móvil al PC por USB o OneDrive, guardarlos en Escritorio/MRFRESH_VIDEOS y decirnos la ruta y cuál revisar primero. Revisarlos individualmente y reunir propuestas priorizadas. Recordatorio condicionado a su mensaje en este hilo; no notificación horaria.
+
+## v0.16 terminada
+Oficina 3D con Three.js local; diez salas (incluidas futuras) y diez puestos con ocupación por datos. Preview visual separado del estado real. 113 tests, validación navegador y ZIP verificado. Entrega outputs/Mrfresh_Trading_Floor_v0.16.zip. Recordar vídeos cuando el usuario escriba «ya estoy en casa».
+
+## v0.17 — circuito PAPER histórico terminado
+Panel /ciclo con reglas técnicas, Council, Riesgo, ejecución histórica y experiencias persistentes, separado de cuentas y datos actuales. 124 pruebas y navegador comprobados; ZIP outputs/Mrfresh_Trading_Floor_v0.17.zip verificado. n8n preparado en n8n/, NO instalado por restricción de descarga y falta de Docker; flujo NO probado. Animación del ciclo en oficina pendiente. Vídeos cuando diga «ya estoy en casa».
+Sesión v0.17 abierta en http://127.0.0.1:8780/ciclo (PID 13588 al arrancar); 8765 responde versión 0.16, conservada. El flujo n8n preparado apunta por defecto a 8765: ajustar a 8780 si se mantiene esta convivencia.
+2026-09-29: acceso de descarga autorizado para este turno. Descarga oficial n8n 2.41.3 completada mediante ejecución escalada; hash SHA1 comparado con npm. Archivo downloads/n8n-2.41.3.tgz. n8n aún NO instalado; faltan dependencias. La concesión de red no es un desbloqueo global permanente.
+n8n terminado: 2.41.3 instalado en n8n-local mediante npm local, Node24.19.0. sqlite3/isolated-vm preparados. Flujo mrfreshPaperStatus importado y ejecutado con status success contra 127.0.0.1:8780/api/cycle. Servidor localhost:5678 healthz ok; cuenta propietario pendiente de completar por usuario. PID al arrancar 23456. No Docker, no autoarranque, sin órdenes ni mensajes. Material encontrado: OneDrive/Desktop/videos para implementar a mrfreshlab, un vídeo de 93.37s y dos JPEG 90x160 con extensión MP4. Revisión en video-review.
+Revision completada del material disponible: video-review/REVISION_Y_PLAN.md; transcripcion local y capturas con tiempos. NPEM1481 revisado; SYEQ2299 y TKKD8594 son miniaturas JPEG 90x160 y faltan sus originales si eran videos. Prioridad propuesta V01-V04: catalogo, estados de evaluacion, ficha de evidencia, eventos en oficina. No implementados por esta revision. n8n cuenta propietario ya configurada segun registro; UI muestra login, no se tocaron credenciales.
+
+## v0.18 terminada — 30 septiembre
+Catálogo de estrategias, evaluación de evidencia, estados e historial persistentes. Oficina con contexto histórico PAPER separado y selección de salas por eventos. 136 tests y navegador comprobados. outputs/Mrfresh_Trading_Floor_v0.18.zip verificado. Puerto8781. n8n permanece conectado a v17:8780. Próximo: cola y generación acotada/robustez. Otros dos vídeos son miniaturas y siguen pendientes sin bloquear trabajo.
+
+## v0.19 terminada
+Cola SQLite, lote acotado 12 variantes/48 simulaciones, pausa/reanudación/cancelación y resultados reproducibles. 147 pruebas y navegador. ZIP verificado outputs/Mrfresh_Trading_Floor_v0.19.zip. Puerto8783. No promoción automática ni órdenes; n8n sigue leyendo v17. Próximo: robustez y promoción explícita al catálogo.
+
+## v0.20 terminada
+Robustez: 3 ventanas, costes adversos, bootstrap diagnóstico 200 muestras; incorporación explícita al catálogo como candidata con motivo y sin duplicados. Controles adicionales bloquean aprobación ante fallos. 156 pruebas y navegador, ZIP verificado. Puerto8785. Pendiente evidencia exportable y conexión controlada a ejecución PAPER; datos independientes. n8n sin cambios.
+
+## v0.21 terminada
+Sala Investigación y Estudio, dos roles, tres mercados; RSS cada 5 minutos; búsqueda social heartbeat cada 6 horas (investigaci-n-social-mrfreshlab), acceso público limitado sin APIs sociales. Propuestas revisadas compatibles → backtest BTC → robustez → catálogo/comité por reglas → revisión humana → expediente real bloqueado. 167 pruebas + navegador y RSS, copia verificada. Puerto 8787. No propuestas ficticias en producción. Pendientes: otros datos, nuevas reglas, vídeos accesibles, PAPER con datos actuales y gate real. Detalles en CONTINUIDAD/PRUEBAS_v021.md.
+
+## Lista maestra de pendientes — 30 septiembre 2026
+Creada PENDIENTES_PARA_OPERAR_EN_REAL.md a petición del usuario: conservar entre sesiones y marcar tareas solo con evidencia. AGENTS.md del espacio exige leerla y actualizarla. Incluye oro (vehículos separados), otros mercados, datos independientes, investigación, validación, PAPER actual, bróker, Tradesyncer, operación y autorización de piloto real. La próxima acción propuesta es A-01/A-03 y estudio ORO-01; no activa dinero real.
+
+## Primer avance de la lista — 30 septiembre 2026
+A-03 completado documentalmente: estudios/PROTOCOLO_EVALUACION_v1.md congelado con hash; criterios previos, datos independientes, costes, muestra, estabilidad y evidencia insuficiente. No cambia motor v0.21 ni aprueba estrategias. ORO-01 parcial: comparación oficial CFD/futuros/ETC en estudios/ORO_COMPARATIVA_v1.md, falta elegir vehículo. D-01 parcial: plantilla no ejecutable. Pregunta A-01 enviada sobre prioridad BTC/oro/índices; pendiente de respuesta. Próximo: delimitar instrumento/proveedor y manifiesto de datos, sin tocar dinero real.
+
+## v0.22 — V-01 completado
+Exportación autónoma por experimento: código/datos/configuración, operaciones/curvas/señales y revisiones; reproduce cuatro escenarios y contrasta métricas guardadas. 173 pruebas y ZIP descargado reproducido offline (300 cierres entre escenarios). Puerto8789. No aplica A-03 ni activa real. Social continúa en v21:8787 y n8n en v17:8780; bases copiadas al crear entrega, sin sincronización de cambios posteriores. Pendiente unificación de servicios, elección de instrumento/datos y V-02.
+
+## Preferencias y presupuesto — 30 septiembre 2026
+Usuario reside en España, sin cuenta; BTC prioritario, software también oro/índices. Dispone de 50 EUR y aspira a 250 para fondeo, sin garantía ni autorización de pérdida. Interés LLC: no ahorro automático, estudiar con asesor fiscal antes de constituir. Ver estudios/PERFIL_Y_VIABILIDAD_INICIAL.md. A-01/A-02 siguen parciales; F-01/F-02 añadidos. Pendiente nombre/enlace de firma y pérdida máxima aceptada/si capital prescindible. No abrir cuentas ni activar real.
+
+## Aclaración del usuario — 2026-09-30
+Los 50 EUR no afectan gastos esenciales, pero son todo el presupuesto del proyecto por ahora. El usuario indica pérdida total máxima de 5 EUR; se le aclara que equivale al 10% del capital inicial, no al 1% (0,50 EUR). Referencia de planificación: importe explícito de 5 EUR en total, no por operación ni por cuenta. No aumentar ni reiniciar este presupuesto de pérdida automáticamente. Falta concretar contabilidad de costes/pérdidas abiertas y los límites por operación/día antes de activar. No constituye autorización de órdenes reales. A-02 permanece parcial.
+El usuario aportará nuevos vídeos de ideas y empresas de fondeo; retomar su revisión cuando indique que están disponibles, sin dar por recibidos nuevos archivos ni volver a pedir el vídeo NPEM1481 ya estudiado.
+
+## v0.23 — presupuesto en simulación
+Pantalla /presupuesto puerto8791. 50 EUR inicial, límite total 5 EUR, costes/mínimos/redondeo y riesgo reservado. Bloquea escenarios cuyo historial alcanza45 aunque recupere. No persiste entre escenarios ni enlaza cuentas/ejecutor; ejemplos ficticios, riesgo por operación sin acordar. 185 pruebas y navegador. A-02/F-02 parciales, no tachadas. Social8787/n8n8780 sin cambios, consolidación pendiente. Esperar vídeos/firma y proveedor para viabilidad real.
+
+## Límite por operación — 2026-09-30
+Usuario: «Límite de operación de hasta el 1 por ciento». Interpretado en el contexto como presupuesto máximo de pérdida por operación, no tamaño nominal de posición. Con capital 50 EUR, equivale a 0,50 EUR, incluidos costes modelados. Se conserva el límite total de 5 EUR y se deberá respetar el menor entre límite individual y presupuesto total restante después de reservas. No implica autorizar operaciones reales ni garantizar el precio del stop. Falta concretar la base del porcentaje cuando cambie el capital (inicial o equity actual), límites diarios/semanales y exposición. La v0.23 conserva el campo hipotético editable; aún no impone esta regla del 1% automáticamente. Próximo cambio de producto: incorporarla y probarla en nueva copia, sin sobrescribir v0.23.
+
+## v0.24 — límite 1% aplicado en simulador
+Puerto8793. min(solicitado,1% de min(50,equity),riesgo agregado restante), costes incluidos. Techo0,50 EUR, baja con pérdidas; no sube con ganancias.190 pruebas+navegador. A-02/F-02 aún parciales, sin cuenta real, bloqueo solo por historial suministrado. Social8787/n8n8780, consolidación pendiente.
+
+## Nuevo material revisado — 2026-09-30
+Carpeta actualizada de OneDrive/Desktop/videos para implementar a mrfreshlab: seis MP4 completos revisados mediante transcripción local y muestreo cada 5 s, cuatro miniaturas y REVISAR.txt. Informe video-review/update-2026-09-30/REVISION_Y_PLAN.md; evidencia por V01–V06. No volver a pedir esos seis vídeos. Para las cuatro miniaturas faltan contenidos completos. No se confirmó equivalencia con antiguos SYEQ/TKKD. For Traders no compatible con autonomía según norma oficial; FTMO Futures automatización condicionada, suscripciones fuera del presupuesto. Calculadora inaccesible timeout/403; Vibe-Trading solo referencia documental, no instalado/auditado. VID-REV-01 tachado con alcance; propuestas pendientes registradas en lista canónica. Siguiente: V-02/V-03 y especificar candidata Nasdaq; producto sigue v0.24 PAPER_ONLY, sin nuevas pruebas del software ni compras.
+
+## v0.25 — validación temporal de desarrollo
+/validacion puerto8795; temporal_validation.py planifica 48 meses y cuatro etapas expansivas de desarrollo, selecciona usando solo pasado y cierra posiciones entre ventanas. Histórico363d insuficiente: ninguna etapa ni final calculado sobre datos actuales. 202 pruebas y navegador. V-02A completado, V-02/V-03/VID-VAL-01 parciales. Falta registro persistente de campañas/intentos/accesos, datos independientes, costes y aplicación completa A-03. No purga genérica ML ni aprobación de estrategias. Producto PAPER_ONLY, límite simulado 1% y 5 EUR preservado. Social8787/n8n8780 sin cambios. Siguiente: campañas y control de evaluación final; datos documentados.
+
+## v0.26 — campañas persistentes
+/campanas puerto8797. campaigns.py +data/campaigns.db:12 configuraciones máximas fijadas, desarrollo/validación auditados, finalista congelada y final único consumido incluso ante fallo/interrupción. Concurrencia y repetición cubiertas; periodo final solapado del mismo instrumento bloqueado entre campañas de esta base. Control de aplicación, no aislamiento de archivos; independencia sigue siendo declaración no certificada. Ensayos antiguos no importados; bases/versiones separadas.216 pruebas+navegador; V-03A terminado, V-02/V-03 parciales. Campaña BTC actual 11405445739642328a411bfb65bc28d9 INSUFFICIENT,363d reutilizados,0 ensayos. Sin aprobación ni órdenes reales. Siguiente: procedencia/uso previo verificable de datos, costes/instrumento y criterios restantes A-03. Social8787/n8n8780 sin cambios.
+
+## v0.27 — histórico BTC48 meses
+/historico puerto8799. Descarga/auditoría terminada:2022-09 a2026-08,35.063 velas spotBTCUSDT1h,48checksums oficiales. data/history/BTCUSDT_1h_2022-09_2026-08 contiene originales,normalizado,manifest eINFORME. Falta hora2023-03-24 13–14UTC y cierreprevio anticipado, confirmados REST; no relleno. Motor actual rechaza huecos: D-05 siguiente, no fuente automática ni campaña nueva. Las8.712 antiguas coinciden; finalyausado,D-03 abierto.222 pruebas+navegador,backupverificado. D-02-BTC-01 tachado solo adquisición/auditoría. Siguiente mercado oro según prioridad, definir vehículo antes de dataset. PAPER_ONLY. Social8787/n8n8780 sin cambios.
+
+## v0.28 — interrupciones históricas
+/interrupciones puerto8801. research_gap.py separado: posición abierta en interrupción detiene con métricas finales nulas; plano requiere101 barras completas consecutivas. No relleno ni cierre anticipado usando futuro. gap_report.py registra4 diagnósticos2022-09/2024-08: tendencia incompleta,3 diagnósticos terminados; ninguna aprobación.230 pruebas+navegador. D-05-BTC-01 tachado, D-05 general parcial. Datos/motor/campañas originales intactos; falta integrar política en campañas/protocolo, datos actuales y D-03. Social8787/n8n8780 sin cambios. Siguiente: integración y estudio oro con vehículo elegido.
+
+## v0.29 — interrupciones integradas en campañas
+/campanas puerto8803. campaign_gap.py política GAP_DIAGNOSTIC_V1, fechas reales con bisect,4 plantillas fijas del ampliado. Campaigns.run guarda INCOMPLETE y bloquea validación; freeze/final bloqueados para toda campaña diagnóstica. Campaña 0cc4d91ca7c24a94a00120aa65a606ea repite integración sobre desarrollo conocido, no evidencia independiente: tendencia incompleta y3 terminadas,0validación/0final.236 pruebas+HTTP+navegador. D-05-BTC-02 tachado, D-05 general/D-03/A-03 pendientes. Campañas anteriores legibles sin reescribir manifiestos; código cambiado queda solo lectura. Siguiente: estudio oro con vehículo/fuente definidos. PAPER_ONLY, social8787/n8n8780 sin cambios.
+
+
+## Oro piloto 1 — 2026-10-01
+Estudio separado `estudios/oro-piloto-1/LEEME.md`; producto vigente v0.29 conservado. Fuente provisional de investigación Dukascopy XAU/USD: exportador web gratuito comprobado, sin cuenta ni pago. CSV BID/ASK 21–25 septiembre 2026, 113 filas por lado, auditoría estructural reproducida, cuatro controles negativos; originales y hashes preservados. Siete horas ausentes compatibles con horario oficial de verano/cierre semanal, sin relleno ni calendario general implementado. Muestra ya inspeccionada, desarrollo/QA, nunca final independiente. ORO-FUENTE-01 tachado; ORO-01/02 siguen pendientes. No asumir costes/unidades/volumen, no conectar motor BTC ni lanzar pruebas de rentabilidad. Siguiente: ficha y calendario con DST/festivos, fijar particiones antes de descarga amplia, luego adaptador en nueva versión. AWS Requester Pays descartado para este piloto sin presupuesto. Respaldo documental outputs/MRFRESHlab_oro-piloto-1_2026-10-01.zip.
+Heartbeat social: propuesta e8f2bad1b1bba7f1a3d5d978fe6200e3f75c7bc22ea54242685865cd22c0268b en v0.21: triple confirmación BTC, texto indexado Facebook; no vídeo examinado, no estrategia aprobada. Sigue separación de bases social8787/producto8803.

@@ -1,0 +1,148 @@
+﻿periodo,time,side,price,btc,fee_usdt,reason
+1,1756947600000,COMPRA,112065.6,0.01338502,1.5,Comité: al menos 2 votos de compra
+1,1756994400000,VENTA,109824.29,0.01338502,1.47,Stop intravela simulado
+1,1757026800000,COMPRA,111490.74,0.01340967,1.5,Comité: al menos 2 votos de compra
+1,1757440800000,VENTA,111025.43,0.01340967,1.49,Comité: al menos 2 votos de venta
+1,1757559600000,COMPRA,113819.02,0.01312321,1.49,Comité: al menos 2 votos de compra
+1,1758304800000,VENTA,115542.73,0.01312321,1.52,Comité: al menos 2 votos de venta
+1,1759071600000,COMPRA,109850.0,0.01362415,1.5,Comité: al menos 2 votos de compra
+1,1759849200000,VENTA,122725.36,0.01362415,1.67,Comité: al menos 2 votos de venta
+1,1759950000000,COMPRA,123460.21,0.0123315,1.52,Comité: al menos 2 votos de compra
+1,1759978800000,VENTA,121617.81,0.0123315,1.5,Comité: al menos 2 votos de venta
+1,1760014800000,COMPRA,123563.38,0.01228996,1.52,Comité: al menos 2 votos de compra
+1,1760018400000,VENTA,121092.11,0.01228996,1.49,Stop intravela simulado
+1,1760338800000,COMPRA,115221.23,0.01313631,1.51,Comité: al menos 2 votos de compra
+1,1760414400000,VENTA,113500.0,0.01313631,1.49,Comité: al menos 2 votos de venta
+1,1760875200000,COMPRA,107783.47,0.01400715,1.51,Comité: al menos 2 votos de compra
+1,1761030000000,VENTA,107909.79,0.01400715,1.51,Comité: al menos 2 votos de venta
+1,1761058800000,COMPRA,112170.52,0.01345765,1.51,Comité: al menos 2 votos de compra
+1,1761084000000,VENTA,109927.11,0.01345765,1.48,Stop intravela simulado
+1,1761246000000,COMPRA,110571.66,0.01360723,1.5,Comité: al menos 2 votos de compra
+1,1761688800000,VENTA,112994.41,0.01360723,1.54,Comité: al menos 2 votos de venta
+1,1762059600000,COMPRA,110670.27,0.01363567,1.51,Comité: al menos 2 votos de compra
+1,1762138800000,VENTA,109033.84,0.01363567,1.49,Comité: al menos 2 votos de venta
+1,1762696800000,COMPRA,102911.4,0.01462682,1.51,Comité: al menos 2 votos de compra
+1,1762876800000,VENTA,103455.99,0.01462682,1.51,Comité: al menos 2 votos de venta
+1,1763913600000,COMPRA,87087.44,0.01729307,1.51,Comité: al menos 2 votos de compra
+1,1763992800000,VENTA,85345.69,0.01729307,1.48,Stop intravela simulado
+1,1764000000000,COMPRA,86616.44,0.01732978,1.5,Comité: al menos 2 votos de compra
+1,1764547200000,VENTA,90360.01,0.01732978,1.57,Comité: al menos 2 votos de venta
+1,1764748800000,COMPRA,93000.0,0.01623994,1.51,Comité: al menos 2 votos de compra
+1,1764874800000,VENTA,91140.0,0.01623994,1.48,Stop intravela simulado
+1,1764903600000,COMPRA,92518.4,0.01627066,1.51,Comité: al menos 2 votos de compra
+1,1764928800000,VENTA,91128.55,0.01627066,1.48,Comité: al menos 2 votos de venta
+1,1765159200000,COMPRA,90910.7,0.01651615,1.5,Comité: al menos 2 votos de compra
+1,1765422000000,VENTA,90073.99,0.01651615,1.49,Comité: al menos 2 votos de venta
+1,1765530000000,COMPRA,92342.38,0.01623278,1.5,Comité: al menos 2 votos de compra
+1,1765551600000,VENTA,90495.53,0.01623278,1.47,Stop intravela simulado
+1,1766131200000,COMPRA,87953.39,0.01698663,1.49,Comité: al menos 2 votos de compra
+1,1766466000000,VENTA,87931.0,0.01698663,1.49,Comité: al menos 2 votos de venta
+1,1766682000000,COMPRA,88086.73,0.01695518,1.49,Comité: al menos 2 votos de compra
+1,1766768400000,VENTA,86855.83,0.01695518,1.47,Comité: al menos 2 votos de venta
+1,1766966400000,COMPRA,87952.71,0.01694037,1.49,Comité: al menos 2 votos de compra
+1,1767042000000,VENTA,87212.01,0.01694037,1.48,Comité: al menos 2 votos de venta
+1,1767150000000,COMPRA,88673.61,0.0167764,1.49,Comité: al menos 2 votos de compra
+1,1767200400000,VENTA,87656.99,0.0167764,1.47,Comité: al menos 2 votos de venta
+2,1767340800000,COMPRA,88857.6,0.01688094,1.5,Comité: al menos 2 votos de compra
+2,1767780000000,VENTA,91716.14,0.01688094,1.55,Comité: al menos 2 votos de venta
+2,1768179600000,COMPRA,91258.66,0.0165111,1.51,Comité: al menos 2 votos de compra
+2,1768579200000,VENTA,94585.99,0.0165111,1.56,Comité: al menos 2 votos de venta
+2,1768762800000,COMPRA,95439.6,0.01586932,1.51,Comité: al menos 2 votos de compra
+2,1768780800000,VENTA,93673.14,0.01586932,1.49,Comité: al menos 2 votos de venta
+2,1769191200000,COMPRA,90600.0,0.01666563,1.51,Comité: al menos 2 votos de compra
+2,1769320800000,VENTA,88788.0,0.01666563,1.48,Stop intravela simulado
+2,1769533200000,COMPRA,88641.43,0.01697771,1.5,Comité: al menos 2 votos de compra
+2,1769659200000,VENTA,88053.71,0.01697771,1.49,Comité: al menos 2 votos de venta
+2,1770544800000,COMPRA,70107.2,0.02143833,1.5,Comité: al menos 2 votos de compra
+2,1770631200000,VENTA,68705.06,0.02143833,1.47,Stop intravela simulado
+2,1770656400000,COMPRA,70093.0,0.02137198,1.5,Comité: al menos 2 votos de compra
+2,1770696000000,VENTA,69511.83,0.02137198,1.49,Comité: al menos 2 votos de venta
+2,1771048800000,COMPRA,68773.41,0.02174846,1.5,Comité: al menos 2 votos de compra
+2,1771185600000,VENTA,68286.64,0.02174846,1.49,Comité: al menos 2 votos de venta
+2,1771246800000,COMPRA,69763.24,0.02141071,1.49,Comité: al menos 2 votos de compra
+2,1771246800000,VENTA,68367.98,0.02141071,1.46,Stop intravela simulado
+2,1771610400000,COMPRA,67613.38,0.02201866,1.49,Comité: al menos 2 votos de compra
+2,1771808400000,VENTA,66740.47,0.02201866,1.47,Comité: al menos 2 votos de venta
+2,1772035200000,COMPRA,67412.32,0.02203498,1.49,Comité: al menos 2 votos de compra
+2,1772190000000,VENTA,66064.07,0.02203498,1.46,Stop intravela simulado
+2,1772373600000,COMPRA,66934.8,0.02211901,1.48,Comité: al menos 2 votos de compra
+2,1772395200000,VENTA,65596.1,0.02211901,1.45,Stop intravela simulado
+2,1772413200000,COMPRA,66501.52,0.02218972,1.48,Comité: al menos 2 votos de compra
+2,1772460000000,VENTA,65440.01,0.02218972,1.45,Comité: al menos 2 votos de venta
+2,1772463600000,COMPRA,67177.05,0.02190745,1.47,Comité: al menos 2 votos de compra
+2,1772780400000,VENTA,70597.23,0.02190745,1.55,Comité: al menos 2 votos de venta
+2,1773086400000,COMPRA,68991.93,0.0214875,1.48,Comité: al menos 2 votos de compra
+2,1773838800000,VENTA,72361.13,0.0214875,1.55,Comité: al menos 2 votos de venta
+2,1774296000000,COMPRA,70679.04,0.02112179,1.49,Comité: al menos 2 votos de compra
+2,1774371600000,VENTA,69265.46,0.02112179,1.46,Stop intravela simulado
+2,1774411200000,COMPRA,70716.7,0.02104094,1.49,Comité: al menos 2 votos de compra
+2,1774508400000,VENTA,70097.19,0.02104094,1.47,Comité: al menos 2 votos de venta
+2,1774850400000,COMPRA,67492.46,0.02201055,1.49,Comité: al menos 2 votos de compra
+2,1774900800000,VENTA,66550.06,0.02201055,1.46,Comité: al menos 2 votos de venta
+2,1774922400000,COMPRA,67938.05,0.02181388,1.48,Comité: al menos 2 votos de compra
+2,1774947600000,VENTA,66579.29,0.02181388,1.45,Stop intravela simulado
+2,1774965600000,COMPRA,67302.28,0.02194734,1.48,Comité: al menos 2 votos de compra
+2,1775102400000,VENTA,66576.25,0.02194734,1.46,Comité: al menos 2 votos de venta
+2,1775404800000,COMPRA,67306.65,0.02190386,1.47,Comité: al menos 2 votos de compra
+2,1775574000000,VENTA,67860.49,0.02190386,1.49,Comité: al menos 2 votos de venta
+2,1775584800000,COMPRA,68705.82,0.02147781,1.48,Comité: al menos 2 votos de compra
+2,1775970000000,VENTA,71466.53,0.02147781,1.53,Comité: al menos 2 votos de venta
+2,1776171600000,COMPRA,74452.0,0.01993356,1.48,Comité: al menos 2 votos de compra
+2,1776592800000,VENTA,75015.0,0.01993356,1.5,Comité: al menos 2 votos de venta
+2,1776610800000,COMPRA,76024.02,0.01953764,1.49,Comité: al menos 2 votos de compra
+2,1776621600000,VENTA,74791.27,0.01953764,1.46,Comité: al menos 2 votos de venta
+2,1776736800000,COMPRA,75927.58,0.01950905,1.48,Comité: al menos 2 votos de compra
+2,1776801600000,VENTA,75023.43,0.01950905,1.46,Comité: al menos 2 votos de venta
+2,1776826800000,COMPRA,77604.7,0.01904765,1.48,Comité: al menos 2 votos de compra
+2,1777305600000,VENTA,76793.1,0.01904765,1.46,Comité: al menos 2 votos de venta
+2,1777676400000,COMPRA,78153.37,0.01887862,1.48,Comité: al menos 2 votos de compra
+3,1777680000000,COMPRA,78231.13,0.01917395,1.5,Comité: al menos 2 votos de compra
+3,1778166000000,VENTA,80171.37,0.01917395,1.54,Comité: al menos 2 votos de venta
+3,1778454000000,COMPRA,82044.49,0.01834523,1.51,Comité: al menos 2 votos de compra
+3,1778590800000,VENTA,80403.6,0.01834523,1.48,Stop intravela simulado
+3,1778637600000,COMPRA,81005.99,0.01851915,1.5,Comité: al menos 2 votos de compra
+3,1778680800000,VENTA,79656.01,0.01851915,1.48,Comité: al menos 2 votos de venta
+3,1779328800000,COMPRA,77863.85,0.01921259,1.5,Comité: al menos 2 votos de compra
+3,1779462000000,VENTA,76774.23,0.01921259,1.48,Comité: al menos 2 votos de venta
+3,1779631200000,COMPRA,76802.23,0.01943147,1.49,Comité: al menos 2 votos de compra
+3,1779818400000,VENTA,75935.09,0.01943147,1.48,Comité: al menos 2 votos de venta
+3,1780268400000,COMPRA,73944.62,0.0201422,1.49,Comité: al menos 2 votos de compra
+3,1780300800000,VENTA,72818.0,0.0201422,1.47,Comité: al menos 2 votos de venta
+3,1780873200000,COMPRA,62865.87,0.02363063,1.49,Comité: al menos 2 votos de compra
+3,1781013600000,VENTA,62273.62,0.02363063,1.47,Comité: al menos 2 votos de venta
+3,1781150400000,COMPRA,62689.47,0.02365656,1.48,Comité: al menos 2 votos de compra
+3,1781686800000,VENTA,64926.02,0.02365656,1.54,Comité: al menos 2 votos de venta
+3,1781715600000,COMPRA,65864.13,0.02262993,1.49,Comité: al menos 2 votos de compra
+3,1781722800000,VENTA,64546.85,0.02262993,1.46,Stop intravela simulado
+3,1781967600000,COMPRA,63949.9,0.02323048,1.49,Comité: al menos 2 votos de compra
+3,1782086400000,VENTA,63312.0,0.02323048,1.47,Comité: al menos 2 votos de venta
+3,1782093600000,COMPRA,64606.0,0.02295329,1.48,Comité: al menos 2 votos de compra
+3,1782190800000,VENTA,63623.03,0.02295329,1.46,Comité: al menos 2 votos de venta
+3,1782756000000,COMPRA,60413.99,0.02448265,1.48,Comité: al menos 2 votos de compra
+3,1782806400000,VENTA,59205.71,0.02448265,1.45,Stop intravela simulado
+3,1782946800000,COMPRA,60478.0,0.0243761,1.47,Comité: al menos 2 votos de compra
+3,1783342800000,VENTA,61754.01,0.0243761,1.51,Comité: al menos 2 votos de venta
+3,1783353600000,COMPRA,63545.98,0.02326562,1.48,Comité: al menos 2 votos de compra
+3,1783483200000,VENTA,62766.0,0.02326562,1.46,Comité: al menos 2 votos de venta
+3,1783641600000,COMPRA,63230.01,0.02333186,1.48,Comité: al menos 2 votos de compra
+3,1783908000000,VENTA,63412.01,0.02333186,1.48,Comité: al menos 2 votos de venta
+3,1784091600000,COMPRA,64746.01,0.02278855,1.48,Comité: al menos 2 votos de compra
+3,1784253600000,VENTA,63546.25,0.02278855,1.45,Comité: al menos 2 votos de venta
+3,1784502000000,COMPRA,64674.66,0.0227435,1.47,Comité: al menos 2 votos de compra
+3,1784530800000,VENTA,63917.99,0.0227435,1.45,Comité: al menos 2 votos de venta
+3,1784548800000,COMPRA,65002.0,0.0225825,1.47,Comité: al menos 2 votos de compra
+3,1784811600000,VENTA,65167.05,0.0225825,1.47,Comité: al menos 2 votos de venta
+3,1785085200000,COMPRA,64734.17,0.02267776,1.47,Comité: al menos 2 votos de compra
+3,1785193200000,VENTA,63792.01,0.02267776,1.45,Comité: al menos 2 votos de venta
+3,1785351600000,COMPRA,64501.52,0.02270309,1.46,Comité: al menos 2 votos de compra
+3,1785355200000,VENTA,63589.46,0.02270309,1.44,Comité: al menos 2 votos de venta
+3,1785376800000,COMPRA,64266.01,0.02273117,1.46,Comité: al menos 2 votos de compra
+3,1785488400000,VENTA,63834.01,0.02273117,1.45,Comité: al menos 2 votos de venta
+3,1785708000000,COMPRA,63578.01,0.02294712,1.46,Comité: al menos 2 votos de compra
+3,1785744000000,VENTA,62306.45,0.02294712,1.43,Stop intravela simulado
+3,1785769200000,COMPRA,63967.19,0.02273231,1.45,Comité: al menos 2 votos de compra
+3,1786377600000,VENTA,64299.99,0.02273231,1.46,Comité: al menos 2 votos de venta
+3,1786975200000,COMPRA,63672.37,0.02284852,1.45,Comité: al menos 2 votos de compra
+3,1787756400000,VENTA,77790.48,0.02284852,1.78,Comité: al menos 2 votos de venta
+3,1787788800000,COMPRA,79023.75,0.01901607,1.5,Comité: al menos 2 votos de compra
+3,1787932800000,VENTA,78331.13,0.01901607,1.49,Comité: al menos 2 votos de venta

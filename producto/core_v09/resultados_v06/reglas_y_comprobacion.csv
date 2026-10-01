@@ -1,0 +1,6 @@
+﻿fase,tramo,votos_necesarios,inicio_utc,fin_utc,resultado_usdt,caida_maxima_pct,operaciones_cerradas,comisiones_usdt,btc_abierto
+SELECCIÓN,1,2,04/09/2024,01/01/2025,624.87,-1.98,19,61.54,0.01696861
+SELECCIÓN,2,2,02/01/2025,01/05/2025,-338.82,-6.74,31,92.02,0.01528153
+SELECCIÓN,1,3,04/09/2024,01/01/2025,281.07,-2.09,14,43.02,0.0
+SELECCIÓN,2,3,02/01/2025,01/05/2025,-192.07,-4.61,13,39.65,0.01647499
+COMPROBACIÓN,3,2,02/05/2025,29/08/2025,-77.8,-2.53,25,75.09,0.0

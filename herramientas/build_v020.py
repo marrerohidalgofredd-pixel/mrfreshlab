@@ -1,0 +1,30 @@
+from pathlib import Path
+p=Path('Mrfresh_Trading_Floor_v0.20')
+c=(p/'strategy_catalog.py').read_text(encoding='utf-8').replace("item['review']={'policy':POLICY", "checks.extend(item['evidence'].get('robustness',{}).get('checks',[]))\n                    item['review']={'policy':POLICY")
+(p/'strategy_catalog_v020.py').write_text(c,encoding='utf-8')
+s=(p/'server_v019.py').read_text(encoding='utf-8').replace('0.19','0.20').replace('from strategy_catalog import Catalog','from strategy_catalog_v020 import Catalog\nfrom robustness import Robustness')
+s=s.replace('token=secrets.token_urlsafe(32)',"robust=Robustness(queue,catalog)\n    token=secrets.token_urlsafe(32)")
+s=s.replace("if route=='/api/experiments/action':", "if route in ('/api/robustness/calculate','/api/robustness/promote'):\n                        if body['source']!='local':raise ValueError('Fuente local requerida')\n                        result=robust.calculate(body['id']) if route.endswith('calculate') else robust.promote(body['id'],body['reason'])\n                    elif route=='/api/experiments/action':")
+s=s.replace("if route=='/api/experiments':", "if route=='/api/robustness':\n                    return self.send_body(200,'application/json',json.dumps(robust.snapshot(),ensure_ascii=False,allow_nan=False).encode())\n                if route=='/api/experiments':")
+s=s.replace("('oficina_v019.html'","('oficina_v020.html'").replace("('ciclo_v019.html'","('ciclo_v020.html'").replace("('experimentos.html'","('experimentos_v020.html'").replace("('experiments.js'","('experiments_v020.js'").replace("('catalog.js'","('catalog_v020.js'")
+(p/'server_v020.py').write_text(s,encoding='utf-8')
+for name in ('oficina','ciclo'):
+    (p/f'{name}_v020.html').write_text((p/f'{name}_v019.html').read_text(encoding='utf-8').replace('0.19','0.20').replace('8783','8785'),encoding='utf-8')
+h=(p/'experimentos.html').read_text(encoding='utf-8').replace('V0.19','V0.20')
+h=h.replace('<p id="error"></p>', '''<p id="error"></p><button id="robustCalculate">Calcular robustez</button><p id="robustSummary"></p><div id="robustEvidence"></div><label for="reviewReason">Motivo de incorporación al catálogo</label><input id="reviewReason" maxlength="500" style="display:block;width:95%;padding:12px;margin:12px 0;background:#0c1720;color:white;border:1px solid #527082" placeholder="Explica qué has revisado"><button id="promote">Incorporar como candidata</button><a href="/estrategias">Abrir catálogo →</a>''')
+(p/'experimentos_v020.html').write_text(h,encoding='utf-8')
+j=(p/'experiments.js').read_text(encoding='utf-8').replace('let state,selected','let reports=[],state,selected')
+j=j.replace("state=await read('/api/experiments');render()", "state=await read('/api/experiments');reports=await read('/api/robustness');render();renderRobust()")
+j=j.replace('selected=j.id;render()', 'selected=j.id;render();renderRobust()')
+j+='''
+function renderRobust(){const job=state?.jobs.find(j=>j.id===selected);const r=reports.find(r=>r.job_id===selected);$('robustCalculate').disabled=busy||job?.state!=='COMPLETED';$('promote').disabled=busy||!r;$('robustSummary').textContent=r?r.note:'Sin informe de robustez. Calcula primero la variante.';$('robustEvidence').replaceChildren();if(!r)return;for(const [i,w] of r.windows.entries()){const p=document.createElement('p');p.textContent='Ventana '+(i+1)+': '+fmt(w.return_pct)+'% neto · caída '+fmt(w.max_drawdown_close_pct)+'% · '+w.closed_trades+' cierres';$('robustEvidence').append(p)}const p=document.createElement('p');p.textContent='Costes adversos (comisión 0,20%, deslizamiento 0,25% por lado): '+fmt(r.stress.return_pct)+'% neto.';$('robustEvidence').append(p);const mc=document.createElement('p');mc.textContent=r.bootstrap.status==='COMPUTED'?'Monte Carlo diagnóstico · '+r.bootstrap.draws+' remuestreos · percentil 5 del retorno: '+fmt(r.bootstrap.return_p05_pct)+'% · percentil 95 de caída: '+fmt(r.bootstrap.drawdown_p95_pct)+'%. '+r.bootstrap.note:'Monte Carlo pendiente: no hay operaciones.';$('robustEvidence').append(mc);for(const c of r.checks){const x=document.createElement('p');x.textContent=(c.passed?'✓ Cumple: ':'✕ No cumple: ')+c.scenario+' · '+({positive_windows:'ventanas positivas (mínimo 2)',minimum_window_trades:'mínimo de cierres por ventana (5)',max_drawdown_close_pct:'caída máxima (límite 10%)',return_pct:'retorno bajo costes adversos'}[c.metric])+': '+fmt(c.value);$('robustEvidence').append(x)}}
+async function robustAction(action){if(busy||!selected)return;busy=true;renderRobust();try{const auth=await read('/api/execution');const r=await fetch('/api/robustness/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-MRFRESH-Token':auth.csrf_token},body:JSON.stringify({source:'local',id:selected,reason:$('reviewReason').value.trim()})});const data=await r.json();if(!r.ok)throw Error(data.error);$('message').textContent=action==='calculate'?'Informe de robustez guardado.':data.added?'Candidata incorporada al catálogo; necesita evaluación.':'La ficha ya estaba incorporada; no se ha duplicado.';await refresh()}catch(e){$('message').textContent=e.message}finally{busy=false;renderRobust()}}
+$('robustCalculate').onclick=()=>robustAction('calculate');$('promote').onclick=()=>robustAction('promote');
+'''
+(p/'experiments_v020.js').write_text(j,encoding='utf-8')
+j=(p/'catalog.js').read_text(encoding='utf-8').replace("const metrics={", "const metrics={positive_windows:'Ventanas positivas',minimum_window_trades:'Mínimo de cierres por ventana',")
+j=j.replace("(c.scenario==='base'?'Costes base':'Costes altos')", "(c.scenario==='base'?'Costes base':c.scenario==='costes_altos'?'Costes altos':c.scenario)")
+j=j.replace("render();}\nfunction render", "render();}\nfunction render")
+j=j.replace("$('policy').textContent='Filtro '", "$('policy').textContent=(s.evidence.robustness?'Se añaden los controles de robustez a la evaluación. ':'')+'Filtro '")
+(p/'catalog_v020.js').write_text(j,encoding='utf-8')
+(p/'ABRIR_MRFRESH_V020.bat').write_text((p/'ABRIR_MRFRESH_V019.bat').read_text().replace('server_v019','server_v020').replace('8783','8785'),encoding='utf-8')

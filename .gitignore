@@ -1,0 +1,42 @@
+# Entornos y dependencias
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Credenciales y secretos: nunca versionar
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+credentials*.json
+*secret*.json
+secrets*.json
+
+# Base de credenciales de n8n: estado local, no versionar
+n8n-local/
+*.n8n/
+
+# Artefactos de compilacion y runtime
+dist/
+build/
+runtime/
+*.log
+*.db-wal
+*.db-shm
+
+# Respaldos binarios: se archivan aparte en el escritorio, no en git
+RESPALDOS/
+
+# Material de video y modelos: fuera del repositorio
+video-models/
+video-tools/
+video-review/
+outputs/
+
+# Capturas de revision local
+*.jpg

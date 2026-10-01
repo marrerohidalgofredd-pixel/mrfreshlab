@@ -1,0 +1,17 @@
+from pathlib import Path
+import json
+p=Path('Mrfresh_Trading_Floor_v0.17')
+s=(p/'server_v016.py').read_text(encoding='utf-8').replace('0.16','0.17')
+s=s.replace('import secrets','import secrets\nfrom paper_cycle import PaperCycle')
+s=s.replace('token=secrets.token_urlsafe(32)',"cycle=PaperCycle(path.parent/'paper_cycle.db')\n    token=secrets.token_urlsafe(32)")
+s=s.replace("if route=='/api/execution/kill':", "if route.startswith('/api/cycle/') and body['source']!='local':raise ValueError('El replay usa su base histórica local')\n                    if route=='/api/cycle/advance':\n                        result=cycle.advance(body['steps'],body['request_id'])\n                    elif route=='/api/cycle/kill':\n                        result=cycle.kill(body['enabled'])\n                    elif route=='/api/execution/kill':")
+s=s.replace("if route=='/api/execution':", "if route=='/api/cycle':\n                    with lock:result=cycle.snapshot()\n                    return self.send_body(200,'application/json',json.dumps(result,ensure_ascii=False,allow_nan=False).encode())\n                if route=='/api/execution':")
+s=s.replace("files = {", "files = {'/ciclo':('ciclo.html','text/html'), '/cycle.js':('cycle.js','text/javascript'),")
+s=s.replace("('/',", "('/',")
+s=s.replace("'/': ('oficina_v016.html'", "'/': ('oficina_v017.html'")
+(p/'server_v017.py').write_text(s,encoding='utf-8')
+h=(p/'oficina_v016.html').read_text(encoding='utf-8').replace('0.16','0.17').replace('<a class="link" href="/panel">','<a class="link" href="/ciclo">Ciclo PAPER ↗</a><a class="link" href="/panel">')
+(p/'oficina_v017.html').write_text(h,encoding='utf-8')
+(p/'ABRIR_MRFRESH_V017.bat').write_text((p/'ABRIR_MRFRESH_V016.bat').read_text().replace('server_v016','server_v017'),encoding='utf-8')
+f=p/'paper_cycle.py';s=f.read_text(encoding='utf-8').replace("stamp(self.candles[min(s['cursor'],len(self.candles)-1)]['time'])", "stamp(self.candles[min(s['cursor'],len(self.candles)-1)]['time']+(HOUR if s['finished'] else 0))")
+f.write_text(s,encoding='utf-8')

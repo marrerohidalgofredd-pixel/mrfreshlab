@@ -1,0 +1,2 @@
+const {chromium}=require('C:/Users/marre/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const p=await b.newPage();await p.goto('http://localhost:5678');await p.waitForTimeout(1500);console.log(await p.locator('body').innerText());await p.screenshot({path:'n8n-local/setup-screen.png'});await b.close();})().catch(e=>{console.error(e);process.exit(1)});

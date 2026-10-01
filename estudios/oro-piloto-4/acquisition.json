@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-01T10:34:47.976256+00:00",
+  "source": "https://widgets.dukascopy.com/en/historical-data-export",
+  "instrument": "XAU/USD",
+  "period": "1h",
+  "timezone": "UTC",
+  "range_inclusive": [
+    "2022-10-01",
+    "2022-10-31"
+  ],
+  "use": "development QA",
+  "plan_sha256": "3f21915544fcfb02c9e9751763242e3cd7e54c0b034ccfa7f1e286a3634a7ee7",
+  "cost_eur": 0,
+  "final_accessed": false
+}
