@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-10-02T21:44:56.058251+00:00",
+  "instrument": {
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "provider": "Binance public spot",
+    "symbol": "BTCUSDT",
+    "base": "BTC",
+    "quote": "USDT",
+    "price_unit": "USDT/BTC",
+    "volume_unit": "BTC",
+    "bar_interval_ms": 60000,
+    "timezone": "UTC",
+    "received_at": 1790977408351,
+    "filters": {
+      "PRICE_FILTER": {
+        "filterType": "PRICE_FILTER",
+        "minPrice": "0.01000000",
+        "maxPrice": "1000000.00000000",
+        "tickSize": "0.01000000"
+      },
+      "LOT_SIZE": {
+        "filterType": "LOT_SIZE",
+        "minQty": "0.00001000",
+        "maxQty": "9000.00000000",
+        "stepSize": "0.00001000"
+      },
+      "ICEBERG_PARTS": {
+        "filterType": "ICEBERG_PARTS",
+        "limit": 100
+      },
+      "MARKET_LOT_SIZE": {
+        "filterType": "MARKET_LOT_SIZE",
+        "minQty": "0.00000000",
+        "maxQty": "115.57258217",
+        "stepSize": "0.00000000"
+      },
+      "TRAILING_DELTA": {
+        "filterType": "TRAILING_DELTA",
+        "minTrailingAboveDelta": 10,
+        "maxTrailingAboveDelta": 2000,
+        "minTrailingBelowDelta": 10,
+        "maxTrailingBelowDelta": 2000
+      },
+      "PERCENT_PRICE_BY_SIDE": {
+        "filterType": "PERCENT_PRICE_BY_SIDE",
+        "bidMultiplierUp": "1.2",
+        "bidMultiplierDown": "0.5",
+        "askMultiplierUp": "2",
+        "askMultiplierDown": "0.8",
+        "avgPriceMins": 5
+      },
+      "NOTIONAL": {
+        "filterType": "NOTIONAL",
+        "minNotional": "5.00000000",
+        "applyMinToMarket": true,
+        "maxNotional": "9000000.00000000",
+        "applyMaxToMarket": false,
+        "avgPriceMins": 5
+      },
+      "MAX_NUM_ORDERS": {
+        "filterType": "MAX_NUM_ORDERS",
+        "maxNumOrders": 200
+      },
+      "MAX_NUM_ORDER_LISTS": {
+        "filterType": "MAX_NUM_ORDER_LISTS",
+        "maxNumOrderLists": 20
+      },
+      "MAX_NUM_ALGO_ORDERS": {
+        "filterType": "MAX_NUM_ALGO_ORDERS",
+        "maxNumAlgoOrders": 5
+      },
+      "MAX_NUM_ORDER_AMENDS": {
+        "filterType": "MAX_NUM_ORDER_AMENDS",
+        "maxNumOrderAmends": 10
+      }
+    },
+    "fees": null,
+    "account_eligibility": null,
+    "execution_eligible": false,
+    "scope": "Research metadata; not an account or order validation. Dynamic price filters and account fees remain unimplemented."
+  },
+  "final_session": {
+    "attempts": 1,
+    "state": "STOPPED",
+    "started_at": 1790977408352,
+    "reason": "SESSION_COMPLETE",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "last": {
+      "status": "FRESH",
+      "received_at": 1790977410421,
+      "server_time": 1790977409237,
+      "inserted": 1,
+      "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+      "bars": 1079,
+      "last_open_time": 1790977320000,
+      "mode": "OBSERVATION_ONLY",
+      "live_orders_enabled": false,
+      "execution_eligible": false
+    },
+    "finished_at": 1790977410432
+  },
+  "two_poll_session": {
+    "attempts": 2,
+    "reason": "SESSION_COMPLETE",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "last": {
+      "status": "FRESH",
+      "received_at": 1790977344085,
+      "server_time": 1790977342881,
+      "inserted": 1,
+      "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+      "bars": 1078,
+      "last_open_time": 1790977260000,
+      "mode": "OBSERVATION_ONLY",
+      "live_orders_enabled": false,
+      "execution_eligible": false
+    }
+  },
+  "tests_passed": 16,
+  "raw_receipts_verified": 8,
+  "scope": "Research metadata and bounded capture only; no operational sizing, account authorization or trading.",
+  "docs": [
+    "https://developers.binance.com/en/docs/products/spot/filters",
+    "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/general"
+  ]
+}

@@ -5,13 +5,14 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
+from urllib.error import HTTPError, URLError
 
 INSTRUMENT='BINANCE:SPOT:BTCUSDT:1m:UTC'
 BASE='https://data-api.binance.vision'
 STEP=60000
 
 def public_get(route,params=None):
-    if route not in ('time','klines'):raise ValueError('Read-only endpoint not allowed')
+    if route not in ('time','klines','exchangeInfo'):raise ValueError('Read-only endpoint not allowed')
     with urlopen(BASE+'/api/v3/'+route+'?'+urlencode(params or {}),timeout=10) as response:
         return json.load(response)
 
@@ -81,7 +82,13 @@ class Capture:
             rows=fetch('klines',params)
             return self.ingest(rows,remote,clock())
         except Exception as exc:
-            self._status({'status':'BLOCKED','received_at':clock(),'error':str(exc)[:250]})
+            retryable=isinstance(exc,(URLError,TimeoutError,ConnectionError))
+            retry_after=0
+            if isinstance(exc,HTTPError):
+                retryable=exc.code==429 or 500<=exc.code<600
+                try:retry_after=max(0,int(exc.headers.get('Retry-After','60')))
+                except (TypeError,ValueError):retryable=False
+            self._status({'status':'BLOCKED','received_at':clock(),'error':str(exc)[:250], 'retryable':retryable,'retry_after':retry_after})
             return self.snapshot(clock())
 
 if __name__=='__main__':
@@ -89,4 +96,8 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='One public read; no orders, keys, background loop or automatic retries')
     parser.add_argument('--status',action='store_true');args=parser.parse_args()
     capture=Capture(Path(__file__).resolve().parent/'data/current_btc/observations.db')
-    print(json.dumps(capture.snapshot() if args.status else capture.poll(),ensure_ascii=False,indent=2))
+    if args.status:result=capture.snapshot()
+    else:
+        from operacion import InstanceLock
+        with InstanceLock(capture.path.parent):result=capture.poll()
+    print(json.dumps(result,ensure_ascii=False,indent=2))
