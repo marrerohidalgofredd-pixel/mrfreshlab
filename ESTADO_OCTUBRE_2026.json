@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 2,
-  "updated_at": "2026-10-01T16:12:19.219844+00:00",
+  "revision": 6,
+  "updated_at": "2026-10-02T12:20:53.160216+00:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
-  "product_baseline": "0.30",
+  "product_baseline": "0.31",
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-01",
-  "next_action": "OCT-01: conciliar historiales y lectores antiguos; verificar coherencia antes de retirar servicios.",
+  "next_action": "OCT-01 en codex/datos-v040: finalizar lectores n8n/social y retirar copias legacy tras migración verificada; Claude inicia interfaz en su rama. Sin entrega intermedia.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -49,7 +49,8 @@
       "acceptance": "Un lanzador identifica versión y origen de datos; inventario de puertos/bases, copia consistente y restauración probada. Mantener servicios anteriores hasta verificar migración.",
       "evidence": [
         "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/PRUEBAS_v030.md",
-        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/INVENTARIO_v030.json"
+        "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/INVENTARIO_v030.json",
+        "estudios/conciliacion-20261002/INFORME.md"
       ],
       "actual_tokens": null
     },
@@ -199,6 +200,54 @@
         "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/PRUEBAS_v030.md",
         "Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/INVENTARIO_v030.json"
       ]
+    },
+    {
+      "date": "2026-10-02T12:20:53.160216+00:00",
+      "work": "Coordinación publicada; trabajo preservado y23ZIP retirados del Escritorio; migración de lectores pendiente",
+      "tests_passed": 251,
+      "evidence": [
+        "RETENCION_HITOS_20261002.json",
+        "repo-mrfreshlab/COORDINACION_V040.md",
+        "desarrollo-codex/producto/pruebas_desarrollo.log"
+      ]
     }
-  ]
+  ],
+  "session_20261002": {
+    "evidence": [
+      "estudios/conciliacion-20261002/audit.json",
+      "video-review/update-2026-10-02/INFORME.md",
+      "video-review/update-2026-10-02/finzon_readonly_catalog.json"
+    ],
+    "finzon": "OAUTH_CONNECTED_READONLY_9_TOOLS_VERIFIED",
+    "opencode_product_identical_files": 522,
+    "sqlite_integrity_passed": 34,
+    "new_release": false
+  },
+  "reload_status": {
+    "checked_at": "2026-10-02T06:51:47.939973+00:00",
+    "product_restart_required": false,
+    "conversation_catalog_reload_recommended": true,
+    "action": "Reabrir tarea para catálogo FinZon directo; reiniciar Codex solo si persiste. No repetir OAuth."
+  },
+  "finzon": {
+    "status": "READONLY_CONTEXT_INTEGRATED_PROVIDER_QUOTA_BLOCKED",
+    "evidence": "Mrfresh_Trading_Floor_v0.31/CONTINUIDAD/PRUEBAS_v031.md",
+    "wallet_approved": false,
+    "live_orders_enabled": false
+  },
+  "development_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto",
+  "collaboration": {
+    "next_release": "0.40",
+    "codex_branch": "codex/datos-v040",
+    "claude_branch": "claude/interfaz-v040",
+    "rules_commit": "84e1855",
+    "preserved_work_commit": "7210262",
+    "claude_work_verified": false,
+    "retained_archives": [
+      "0.11",
+      "0.20",
+      "0.30"
+    ],
+    "freed_archive_bytes": 501187426
+  }
 }
