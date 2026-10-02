@@ -7,7 +7,7 @@ Este es el registro canónico de pendientes entre sesiones, recargas de contexto
 ## Cómo retomar y tachar el progreso
 
 1. Leer este archivo, `CONTEXTO_MRFRESHLAB.md` y `CONTINUIDAD/PROGRESO_ACTUAL.json` de la última entrega. Comprobar cuál es la entrega vigente; no confundir varios servidores abiertos.
-2. Elegir un pendiente con sus dependencias resueltas. Trabajar en una copia/version nueva cuando se cambie el producto; conservar datos y versiones anteriores.
+2. Elegir un pendiente con sus dependencias resueltas. Desde2026-10-02 trabajar en rama y checkout propios, siguiendo COORDINACION_V040.md; conservar datos y los hitos autorizados, sin copias numeradas por avance.
 3. Mantener `[ ]` mientras falte alguna condición. Añadir `EN CURSO`, `BLOQUEADO: motivo` o `PARCIAL: alcance` al texto si procede. No tachar por haber hecho un diseño, una pantalla o una prueba simulada.
 4. Cambiar a `[x]` solo cuando se cumpla el criterio indicado. Añadir en la misma entrada: `Completado: fecha · versión · evidencia: archivo/informe/prueba`. Los IDs son estables: no renumerarlos ni reutilizarlos.
 5. Registrar decisiones, resultados negativos, bloqueos y siguiente acción en la bitácora del final. Un resultado negativo puede completar un estudio; no aprueba una estrategia.
@@ -277,3 +277,39 @@ Ver PLAN_OCTUBRE_2026.md y ESTADO_OCTUBRE_2026.json. Meta de octubre: versión i
 - [x] S-01-ARRANQUE · Lanzador único de v0.30, identidad y rechazo de duplicados; 241 pruebas. Evidencia: Mrfresh_Trading_Floor_v0.30/CONTINUIDAD/PRUEBAS_v030.md.
 - [x] S-04-RESTAURACION-V030 · Respaldo con hashes, restauración en carpeta nueva y SQLite verificado; arranque de copia restaurada probado.
 S-01/S-04/P-02 globales siguen parciales: falta conciliar historiales entre servicios y validar recuperación de la cadena integrada. Siguiente: conciliación antes de cambiar n8n/lectores o apagar versiones antiguas.
+
+
+## Revisión de continuidad — 2026-10-02 — v0.30
+- [x] OCT-01-AUDITORIA-20261002 · Comparar copia OpenCode y bases heredadas: 522 archivos idénticos, 34 bases íntegras, 108 tablas comparadas y 5 diferencias identificadas. Evidencia: estudios/conciliacion-20261002/audit.json e INFORME.md. Solo auditoría; OCT-01 global sigue abierto.
+- [x] VIDEO-20261002-REVISION · Revisar tres vídeos nuevos, identificar NVIDIA/FinZon y documentar propuestas. Evidencia: video-review/update-2026-10-02/INFORME.md e inventory.json. v0.30 sin cambios.
+- [x] FINZON-LECTURA · 2026-10-02 · base v0.30: OAuth confirmado, configuración persistida y 9 herramientas de lectura verificadas. Evidencia: video-review/update-2026-10-02/finzon_readonly_catalog.json. Sin trading:execute, trading:propose ni agents:manage. Integración al motor pendiente.
+
+| Fecha | IDs | Evidencia / avance | Siguiente acción |
+|---|---|---|---|
+| 2026-10-02 | OCT-01 parcial; auditoría terminada | estudios/conciliacion-20261002; propuesta v21 ausente y diferencias RSS | Importación con procedencia/idempotencia en nueva copia antes de redirigir lectores. FinZon pendiente de consentimiento de lectura. |
+
+| 2026-10-02 | FINZON-LECTURA terminado | OAuth y catálogo filtrado verificados; conexión guardada | Cargar herramientas en siguiente sesión; adaptador al producto pendiente. OCT-01 conserva prioridad. |
+
+
+## Integración FinZon — 2026-10-02 — v0.31
+- [x] FINZON-MRFRESH-CONTEXTO · Adaptador público aislado, pantalla, caché con procedencia/caducidad y actualización manual; cuatro catálogos y una observación BTC recibidos. Evidencia: v0.31/CONTINUIDAD/PRUEBAS_v031.md y data/finzon/context.json. No feed operativo ni integración de cartera privada.
+- [x] FINZON-ESTUDIO-INICIAL · Viabilidad inicial y herramientas estudiadas; informe v0.31/CONTINUIDAD/ESTUDIO_FINZON_20261002.md. Cartera real NO validada.
+- [x] CONTINUIDAD-RECARGA · Comprobación de recarga obligatoria al finalizar cada turno registrada en AGENTS.md.
+- [ ] FINZON-DISPONIBILIDAD · Resolver cuota/plan sin comprometer fondos; seis llamadas de prueba agotadas. Noticias y actualizaciones bloqueadas por proveedor.
+- [ ] FINZON-CARTERA · Verificar control/recuperación de claves, autorización aplicable, costes completos, instrumento y retirada antes de evaluación real.
+
+| Fecha | IDs | Cambio y evidencia | Siguiente acción |
+|---|---|---|---|
+| 2026-10-02 | FINZON-MRFRESH-CONTEXTO e informe terminados | v0.31,247 pruebas; parcial por cuota, datos externos aislados | OCT-01: conciliar dos propuestas actuales de v0.21 y RSS; servicios antiguos conservados. |
+
+Entrega v0.31 archivada y restaurada correctamente: ver ENTREGA_V031_VERIFICADA.md. Archivo de Escritorio y ambos registros comprobados. Recarga de conversación pendiente para catálogo directo; no requerida para integración del producto. Cuota FinZon sigue bloqueada.
+
+
+## 2026-10-02 — ciclo conjunto v0.40 y retención confirmada
+Usuario confirma conservar v0.11, v0.20 y v0.30. Reglas compartidas publicadas en GitHub: COORDINACION_V040.md y CLAUDE.md. Ramas codex/datos-v040 (backend/datos) y claude/interfaz-v040 (ui_v040 y tests_ui_v040); checkouts distintos y revisión cruzada. Claude aún no ha iniciado trabajo verificado. Próxima entrega v0.40, sin ZIP ni carpetas numeradas por avance.
+
+El trabajo v0.31 y el borrador antes llamado v0.32 están preservados en desarrollo-codex/producto, commit 7210262; base funcional 0.31 con development=true y target_version=0.40, no entrega v0.32. El arranque de desarrollo ya no genera ZIP automáticamente. 221 pruebas del producto y30 del core correctas (251 total). Conciliación:2 propuestas y31 titulares nuevos,375 registros de procedencia; segunda pasada cero nuevos. Datos conciliados y snapshots conservados localmente, no publicados a GitHub automáticamente.
+
+Escritorio/mrfreshlab conserva exactamente3 ZIP verificados:0.11,0.20,0.30. Retirados23 ZIP,501.187.426 bytes liberados. Evidencia RETENCION_HITOS_20261002.json y REGISTRO_VERSIONES.json/.md del Escritorio; archivador actualizado para no reimportar versiones intermedias. Nueve ZIP de distribución se excluyeron del árbol actual de Git;48 ZIP fuente BTC preservados. No se reescribió historia Git. Las carpetas legacy y copias de Documents no se han eliminado: pendientes de inventario/migración, algunas sirven procesos activos.
+
+OCT-01 sigue abierto: terminar traslado de lectores n8n/social, verificar base única y retirar copias legacy solo después. No se han habilitado órdenes reales ni cambiado límites. Siguiente acción Codex: concluir lectores; Claude: comenzar interfaz usando contratos/LECTURAS_V040.md. Recarga necesaria: no para estas reglas. El catálogo directo FinZon opcional sigue requiriendo reabrir si se desea cargarlo; el producto no depende de ello.

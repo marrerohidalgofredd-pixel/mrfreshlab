@@ -122,3 +122,47 @@ Base de desarrollo vigente: Mrfresh_Trading_Floor_v0.30. Servicio local http://1
 Inventario: CONTINUIDAD/INVENTARIO_v030.json; 24 snapshots de bases anteriores preservados por SQLite. Orígenes v0.17:8780, v0.21:8787, v0.29:8803 conservados. Copia consistente por base, no instantánea transaccional global; no se mezclan saldos/historiales. n8n y búsqueda social siguen pendientes de reconciliación. OCT-01 EN CURSO; S-01/S-04/P-02 no se dan por completos.
 
 Siguiente acción: comparar registros pendientes/activos entre versiones, definir qué historial se conserva como archivo y qué se importa con procedencia; probar coherencia y cambio de lectores antes de retirar servidores anteriores. Después OCT-02, captura BTC actual. Mantener oro-piloto-5 y final reservado. PAPER_ONLY; sin bróker ni órdenes reales. Tokens exactos de sesión: no disponibles; no estimarlos desde cuota.
+
+
+## Continuación — 2026-10-02 — base v0.30
+OpenCode: revisión de sesión local y copia Git repo-mrfreshlab; commit local 907143d, árbol limpio y 522 archivos de producto idénticos byte a byte a v0.30. La sesión informa de respaldo privado en GitHub; esta revisión no verificó el remoto. No hay avance de producto nuevo en esa copia. La carpeta canónica sigue siendo la autoridad; no cambiar de rama activa por el texto de otra sesión.
+
+OCT-01: auditoría de 34 SQLite de v0.17/v0.21/v0.29/v0.30, quick_check correcto en todas; 108 comparaciones de tablas, cinco con diferencias: noticias/estado RSS y una propuesta de v0.21 ausente en v0.30. Evidencia y comparación por identidad: estudios/conciliacion-20261002/audit.json e INFORME.md. Snapshots por base, no transacción global. Ninguna importación, reenvío automático, cambio de lector o apagado de servicio realizado. No cierra OCT-01/S-01/S-04/P-02.
+
+Tres vídeos nuevos de 02-10 revisados con fotogramas cada5s y transcripción local; V01 NVIDIA, V02/V03 FinZon (sin voz reconocible). Inventario/hashes/transcripciones e informe: video-review/update-2026-10-02/. No son estrategias reproducibles ni evidencia para operar. NVIDIA queda candidato opcional de prototipado.
+
+FinZon identificado y sesión web abierta. MCP responde401 sin OAuth; catálogo de plugins sin coincidencia. Preparado consentimiento de Codex limitado a finzon:connect/account:read/market:read/trading:read. Confirmación del usuario pendiente al registrar este estado; NO conectado aún. No guardar tokens ni URLs de autorización temporales. Si el enlace caduca, regenerar OAuth con los mismos scopes. Revisar catálogo/allowlist antes de habilitar herramientas; sin ejecución ni bots ni depósito. Consulta Informe de vídeos para detalles.
+
+Siguiente acción OCT-01: nueva copia para importar diferencias con procedencia y deduplicación, mantener variantes de noticias, archivar estados RSS antiguos y recuperar propuesta sin reactivarla. Probar idempotencia/conflictos antes de cambiar lectores. Base publicada v0.30 intacta; no se creó nuevo ZIP en esta revisión. Real bloqueado.
+
+
+## FinZon conectado — 2026-10-02 — base v0.30
+Usuario confirmó permisos de lectura. OAuth completado por Codex y configuración persistida en ~/.codex/config.toml. Scopes solicitados/consentidos: finzon:connect, account:read, market:read, trading:read. Catálogo autenticado recibido sin error; nueva comprobación del cliente carga exactamente nueve herramientas permitidas de mercado/noticias/cartera/contexto. Herramientas de escritura excluidas por allowlist, incluso las alertas/correos que el servidor publicaba con estos scopes. Credenciales gestionadas por Codex, no copiadas al proyecto.
+
+Evidencia: video-review/update-2026-10-02/finzon_readonly_catalog.json; catálogo original en finzon_authenticated_catalog.json. Verificación de conexión y catálogo; no se ha ejecutado todavía una consulta de precios ni se ha integrado FinZon en el motor del producto. La sesión actual no incorpora dinámicamente las herramientas recién configuradas: si no aparecen al siguiente turno, reabrir la tarea o reiniciar Codex. No repetir OAuth ni ampliar permisos por ese motivo. No habilitar órdenes, bots ni depósitos.
+
+FINZON-LECTURA terminado. FINZON-MRFRESH sigue pendiente: adaptador de datos con procedencia/instrumento/caducidad y pruebas. OCT-01 continúa con importación idempotente de noticias y propuesta heredada en nueva copia; versión publicada v0.30 intacta. No nueva entrega ZIP.
+
+
+## v0.31 — FinZon como contexto externo — 2026-10-02
+Nueva copia desde v0.30 preservada. Servicio 8807, lanzador ABRIR_MRFRESH.bat y alias ABRIR_MRFRESH_V031.bat; pantalla /finzon enlazada desde oficina/investigación. Nueve herramientas de lectura autorizadas en Codex; el producto usa exclusivamente búsqueda de mercados, observación y noticias mediante Codex app-server. Sesión técnica efímera sin turno de IA, sin copiar tokens ni exportar datos privados de cartera. Requiere instalación y OAuth de Codex en este ordenador. GET no consulta al proveedor; actualización manual POST con token/origen, sin trabajadores de red al arrancar.
+
+Cuatro catálogos reales y una observación BTC recibidos; caché separada data/finzon/context.json, procedencia, hash y recepción. Hora del precio no normalizada, sin sustituirla por recepción; caducidad de caché y alarma para aperturas de velas futuras. No alimenta órdenes, históricos, campañas ni comité. Fallos conservan datos antiguos identificados. Noticias no recibidas: PLAN_REQUIRED después de seis consultas gratuitas (una prueba inicial más cinco de integración). No se realizó depósito ni se amplió autorización. Informe ESTUDIO_FINZON_20261002.md: fuente auxiliar útil; cartera real no validada, pendientes costes, recuperación/claves, autorización aplicable y límite de consultas. Cuota de200/semana solo declaración del proveedor.
+
+247 pruebas superadas:217 tests/ y30 core_v09. Seis nuevas prueban veto de herramientas fuera de lista, errores/cuota y datos inválidos, fechas futuras/no inferir hora, caché antigua y conservación ante fallo, actualización parcial y protección HTTP/origen/token. Pantalla inspeccionada en navegador. Evidencias en PRUEBAS_v031.md, pruebas_v031.log, pruebas_core_v031.log y FINZON_LIMITE.json. Preparación de ZIP por respaldo.py y restauración verificable; resultado final de archivo en registro del Escritorio.
+
+Requisito persistente en AGENTS.md: al cerrar cada turno indicar si hace falta reabrir tarea/reiniciar Codex, guardar continuidad antes y no repetir OAuth. Estado actual: la integración del producto funciona mediante el cliente oficial sin reiniciar; catálogo directo de esta conversación aún sin FinZon, reabrir tarea si se desea cargarlo (reiniciar Codex solo si persiste).
+
+OCT-01 sigue abierto. Base activa v0.31; siguiente: migrar con procedencia/idempotencia RSS y propuestas desde las versiones antiguas, sin sumar saldos. Automatización social de este turno registró una segunda propuesta en v0.21: drawdown móvil intradía, solo extracto de búsqueda, reviewed=false; apertura Facebook bloqueada, TikTok robots.txt, Instagram sin candidato verificable. Conservar ambas propuestas al conciliar; nueva evidencia research-inbox/revision_social_20261002_finzon_turno.json. No modificar la automatización para usar v0.31 antes de migrar.
+
+Entrega v0.31 archivada y restaurada correctamente: ver ENTREGA_V031_VERIFICADA.md. Archivo de Escritorio y ambos registros comprobados. Recarga de conversación pendiente para catálogo directo; no requerida para integración del producto. Cuota FinZon sigue bloqueada.
+
+
+## 2026-10-02 — ciclo conjunto v0.40 y retención confirmada
+Usuario confirma conservar v0.11, v0.20 y v0.30. Reglas compartidas publicadas en GitHub: COORDINACION_V040.md y CLAUDE.md. Ramas codex/datos-v040 (backend/datos) y claude/interfaz-v040 (ui_v040 y tests_ui_v040); checkouts distintos y revisión cruzada. Claude aún no ha iniciado trabajo verificado. Próxima entrega v0.40, sin ZIP ni carpetas numeradas por avance.
+
+El trabajo v0.31 y el borrador antes llamado v0.32 están preservados en desarrollo-codex/producto, commit 7210262; base funcional 0.31 con development=true y target_version=0.40, no entrega v0.32. El arranque de desarrollo ya no genera ZIP automáticamente. 221 pruebas del producto y30 del core correctas (251 total). Conciliación:2 propuestas y31 titulares nuevos,375 registros de procedencia; segunda pasada cero nuevos. Datos conciliados y snapshots conservados localmente, no publicados a GitHub automáticamente.
+
+Escritorio/mrfreshlab conserva exactamente3 ZIP verificados:0.11,0.20,0.30. Retirados23 ZIP,501.187.426 bytes liberados. Evidencia RETENCION_HITOS_20261002.json y REGISTRO_VERSIONES.json/.md del Escritorio; archivador actualizado para no reimportar versiones intermedias. Nueve ZIP de distribución se excluyeron del árbol actual de Git;48 ZIP fuente BTC preservados. No se reescribió historia Git. Las carpetas legacy y copias de Documents no se han eliminado: pendientes de inventario/migración, algunas sirven procesos activos.
+
+OCT-01 sigue abierto: terminar traslado de lectores n8n/social, verificar base única y retirar copias legacy solo después. No se han habilitado órdenes reales ni cambiado límites. Siguiente acción Codex: concluir lectores; Claude: comenzar interfaz usando contratos/LECTURAS_V040.md. Recarga necesaria: no para estas reglas. El catálogo directo FinZon opcional sigue requiriendo reabrir si se desea cargarlo; el producto no depende de ello.
