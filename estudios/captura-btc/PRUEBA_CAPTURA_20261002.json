@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-02T20:25:10.166450+00:00",
+  "snapshot": {
+    "status": "FRESH",
+    "received_at": 1790972709822,
+    "server_time": 1790972708629,
+    "inserted": 2,
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "bars": 1001,
+    "last_open_time": 1790972640000,
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "execution_eligible": false
+  },
+  "tests_passed": 7,
+  "source_docs": [
+    "https://developers.binance.com/en/docs/products/spot/faqs/market_data_only",
+    "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market"
+  ],
+  "scope": "Manual bounded polling of public closed BTCUSDT spot 1m bars. No account, execution, fees validation or automated worker.",
+  "limits": [
+    "Source OHLCV normalized as decimal strings; raw full response not archived.",
+    "Reconnect re-reads last closed bar and at most1000 rows; catching up is not fresh.",
+    "Corrections of overlapping stored bars block the poll; earlier revisions outside overlap need separate audit.",
+    "Blocked result preserves earlier bars. No new order consumer implemented."
+  ]
+}

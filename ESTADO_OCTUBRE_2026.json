@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 8,
-  "updated_at": "2026-10-02T19:28:25.143136+00:00",
+  "revision": 9,
+  "updated_at": "2026-10-02T20:25:10.166450+00:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "OCT-02: contrato e instrumento para captura pública BTC actual, reloj, caducidad y reconexión; sin ejecutar operaciones.",
+  "next_action": "OCT-02: ficha pública del instrumento BTCUSDT para investigación, captura supervisada acotada y contrato de lectura; ejecución real deshabilitada.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -64,13 +64,15 @@
       "depends_on": [
         "OCT-01"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "estimate_k": [
         10,
         18
       ],
       "acceptance": "Ficha BTC para investigación, reloj y eventos tipados; captura pública reproducible, deduplicación, reconexión y veto por datos caducados. Costes desconocidos quedan explícitos, sin declarar viabilidad real.",
-      "evidence": [],
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/PRUEBA_CAPTURA_20261002.json"
+      ],
       "actual_tokens": null
     },
     {
@@ -227,6 +229,14 @@
       "evidence": [
         "estudios/conciliacion-20261002/CIERRE_RETIRADA.json"
       ]
+    },
+    {
+      "date": "2026-10-02T20:25:10.166450+00:00",
+      "work": "Captura pública manual BTC con cursor persistente y rechazo de errores; primer lote999velas",
+      "tests_passed": 7,
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/PRUEBA_CAPTURA_20261002.json"
+      ]
     }
   ],
   "session_20261002": {
@@ -241,7 +251,7 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-02T19:28:25.143136+00:00",
+    "checked_at": "2026-10-02T20:25:10.166450+00:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": true,
     "action": "Reabrir tarea para catálogo FinZon directo; reiniciar Codex solo si persiste. No repetir OAuth.",
