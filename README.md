@@ -55,3 +55,6 @@ conservan en el arbol local de trabajo y los respaldos se archivan aparte median
 
 Las bases SQLite de `producto/data/` si se versionan: hacen falta para reproducir las
 pruebas documentadas.
+## Desarrollo conjunto hacia v0.40
+
+Leer [COORDINACION_V040.md](COORDINACION_V040.md) antes de editar. Codex: `codex/datos-v040` (datos/backend); Claude: `claude/interfaz-v040` (interfaz en `producto/ui_v040/`). Checkouts separados y PR con revisión cruzada. Instrucciones para Claude en [CLAUDE.md](CLAUDE.md). Solo se conservan descargables v0.11, v0.20 y v0.30; siguiente hito v0.40. Avances intermedios mediante commits, sin ZIP. Los ZIP de datos históricos originales son fuentes y se conservan.

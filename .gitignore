@@ -40,3 +40,7 @@ outputs/
 
 # Capturas de revision local
 *.jpg
+# Distribuciones antiguas; NO excluye ZIP de fuentes históricas
+producto/CONTINUIDAD/versiones_originales/*.zip
+producto/CONTINUIDAD/conciliacion/
+producto/data/reconciliation.db

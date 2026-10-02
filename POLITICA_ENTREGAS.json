@@ -1,0 +1,11 @@
+{
+  "retained_versions": [
+    "0.11",
+    "0.20",
+    "0.30"
+  ],
+  "next_release": "0.40",
+  "intermediate_archives": false,
+  "confirmed_at": "2026-10-02",
+  "note": "v0.11 sustituye a v0.10 por confirmación expresa del usuario. Añadir v0.40 solo tras aceptación conjunta."
+}
