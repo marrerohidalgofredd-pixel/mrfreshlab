@@ -1,0 +1,24 @@
+{
+  "instance_id": "d89d601a145524a4",
+  "base_url": "http://127.0.0.1:8809",
+  "root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto",
+  "proposals": 2,
+  "headlines": 90,
+  "duplicate_submit": "same_id_no_new_row",
+  "n8n_status": "success",
+  "n8n_nodes": [
+    "Consultar manualmente",
+    "Identidad del servicio",
+    "Validar instancia",
+    "Replay histórico, no mercado actual",
+    "Investigación pendiente de revisión"
+  ],
+  "live_orders_enabled": false,
+  "workers_enabled": false,
+  "research_network_enabled": true,
+  "checked_at": "2026-10-02T12:32:39.301447+00:00",
+  "wrong_identity_test": "rejected_by_StopAndError",
+  "workflow_restored_and_reexport_verified": true,
+  "social_configuration_verified": true,
+  "social_scheduled_run_after_change_verified": false
+}

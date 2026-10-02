@@ -83,7 +83,7 @@
     "external_to_release": true
   },
   "active_plan": "OCT-01 en curso",
-  "next_action": "OCT-01: conciliar RSS y dos propuestas de v0.21 en nueva copia con idempotencia/procedencia. FinZon v0.31 integrado como contexto; actualizaciones bloqueadas por PLAN_REQUIRED, sin depósitos.",
+  "next_action": "OCT-01: observar siguiente ejecución social, retirada controlada de servicios legacy con conciliación final y restauración integrada. Lectores configurados en8809.",
   "workers_default": false,
   "research_network_default": false,
   "finzon": {
@@ -91,5 +91,15 @@
     "evidence": "Mrfresh_Trading_Floor_v0.31/CONTINUIDAD/PRUEBAS_v031.md",
     "wallet_approved": false,
     "live_orders_enabled": false
-  }
+  },
+  "readers": {
+    "base_url": "http://127.0.0.1:8809",
+    "instance_id": "d89d601a145524a4",
+    "n8n": "MIGRATED_EXECUTED_GUARD_VERIFIED",
+    "social": "CONFIGURED_NEXT_SCHEDULED_RUN_PENDING",
+    "rss": "THREE_SOURCES_OK",
+    "workers": false,
+    "evidence": "estudios/conciliacion-20261002/LECTORES_V040.json"
+  },
+  "running_research_network": true
 }

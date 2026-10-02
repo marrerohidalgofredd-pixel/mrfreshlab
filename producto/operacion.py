@@ -48,12 +48,13 @@ def identity(root=ROOT, *, port=None, source='local', db_path=None, workers=Fals
     version = json.loads((root / 'VERSION.json').read_text(encoding='utf-8-sig'))
     memory = Path(db_path).resolve() if db_path else root/'data'/f'{source}_memory.db'
     return {'service':'MRFRESHlab','version':version['version'],'mode':'PAPER_ONLY',
+            'development':version.get('development',False),'target_version':version.get('target_version'),
             'live_orders_enabled':False,'root':str(root),'data_root':str(memory.parent),
             'instance_id':hashlib.sha256(str(root).casefold().encode()).hexdigest()[:16],
             'memory_db':str(memory),'source':source,'port':port,'pid':os.getpid(),
             'workers_enabled':workers,'research_network_enabled':network,
             'market_connected':False,'finzon_context':'Lectura manual /finzon; caché separada, no feed de ejecución','data_origin':'Copia consistente por base de v0.30; FinZon aislado como contexto externo',
-            'legacy_merge':'No se mezclan bases de v0.17/v0.21; ver inventario y archivos preservados',
+            'legacy_merge':('Propuestas/noticias conciliadas con procedencia; saldos y órdenes no importados. Ver reconciliation.db y CONTINUIDAD/conciliacion.' if (memory.parent/'reconciliation.db').is_file() else 'Sin conciliación registrada en esta base; ver inventario y archivos preservados'),
             'databases':[p.name for p in sorted(memory.parent.glob('*.db'))]}
 
 def render_status(info):
