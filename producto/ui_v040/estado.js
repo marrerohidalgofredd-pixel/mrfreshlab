@@ -1,0 +1,284 @@
+(() => {
+'use strict';
+const NO = 'No disponible';
+const params = new URLSearchParams(location.search);
+const DEMO = params.get('fuente') === 'demo';
+const API = {system: '/api/system', research: '/api/research', finzon: '/api/finzon'};
+const FIX = {system: 'fixtures/system.demo.json', research: 'fixtures/research.demo.json', finzon: 'fixtures/finzon.demo.json'};
+const REFRESH_MS = 5000, TIMEOUT_MS = 6000;
+
+// Estados tal como los publica el servicio (research_desk.js). Un estado desconocido se muestra tal cual.
+const STATES = {
+  INBOX: ['En bandeja', 's-neutral'],
+  NEEDS_REVIEW: ['Fuente pendiente de revisión', 's-wait'],
+  NEEDS_IMPLEMENTATION: ['Necesita desarrollo', 's-wait'],
+  NEEDS_DATA: ['Faltan datos del mercado', 's-wait'],
+  PAPER_QUEUED: ['Pruebas PAPER', 's-ok'],
+  PAPER_STOPPED: ['Prueba detenida', 's-wait'],
+  COMMITTEE_REVIEW: ['Pendiente del comité humano', 's-wait'],
+  REJECTED: ['Rechazada por controles', 's-bad'],
+  REAL_AREA_BLOCKED: ['Expediente preparado · real bloqueado', 's-ok'],
+  ERROR: ['Error: revisar', 's-bad']
+};
+const TONES = {positive_words: 'Palabras de subida', negative_words: 'Palabras de caída', mixed: 'Palabras mixtas', unclassified: 'Tono no clasificado'};
+
+const $ = id => document.getElementById(id);
+const state = {system: blank(), research: blank(), finzon: blank()};
+const lastKey = {};
+let filter = 'ALL', busy = false;
+
+function blank() { return {ok: false, data: null, lastData: null, lastOkAt: null, error: null, missing: false}; }
+
+// --- utilidades de DOM: todo se escribe como texto, nunca como HTML -------------------------------
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const has = v => v !== undefined && v !== null && v !== '';
+const txt = v => !has(v) ? NO : typeof v === 'object' ? clip(JSON.stringify(v), 300) : String(v);
+function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, n) + '…' : s; }
+function safeUrl(u) {
+  if (typeof u !== 'string') return null;
+  try { const p = new URL(u, location.href); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : null; }
+  catch { return null; }
+}
+function ageText(ms) {
+  const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+  if (s < 60) return 'hace ' + s + ' s';
+  if (s < 3600) return 'hace ' + Math.round(s / 60) + ' min';
+  if (s < 172800) return 'hace ' + Math.round(s / 3600) + ' h';
+  return 'hace ' + Math.round(s / 86400) + ' d';
+}
+function when(iso) {
+  const ms = typeof iso === 'string' ? Date.parse(iso) : NaN;
+  if (Number.isNaN(ms)) return h('span', null, NO);
+  return h('time', {datetime: new Date(ms).toISOString(), title: new Date(ms).toLocaleString('es-ES')}, ageText(ms));
+}
+function tag(kind) {
+  if (DEMO) return h('span', {class: 'tag t-demo'}, 'Demo');
+  return kind === 'ctx' ? h('span', {class: 'tag t-ctx'}, 'Contexto externo') : h('span', {class: 'tag t-local'}, 'Servicio local');
+}
+function cardClass(kind) { return 'card' + (DEMO ? ' demo' : kind === 'ctx' ? ' ctx' : ''); }
+function boolText(v, yes, no) { return v === true ? yes : v === false ? no : NO; }
+function show(key) { const s = state[key]; return s.ok ? s.data : s.lastData; }
+
+// --- lectura -----------------------------------------------------------------------------------
+async function read(key) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  try {
+    const r = await fetch(DEMO ? FIX[key] : API[key], {headers: {Accept: 'application/json'}, cache: 'no-store', signal: ctl.signal});
+    if (r.status === 404 && key === 'finzon') return {ok: false, missing: true, error: 'No publicado en este servidor'};
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Respuesta inesperada');
+    return {ok: true, data};
+  } catch (e) {
+    return {ok: false, error: e.name === 'AbortError' ? 'Sin respuesta en ' + TIMEOUT_MS / 1000 + ' s' : e.message};
+  } finally { clearTimeout(timer); }
+}
+async function load() {
+  if (busy) return;
+  busy = true;
+  try {
+    const keys = ['system', 'research', 'finzon'];
+    const results = await Promise.all(keys.map(read));
+    keys.forEach((k, i) => {
+      const s = state[k], r = results[i];
+      s.ok = r.ok; s.error = r.error || null; s.missing = !!r.missing;
+      if (r.ok) { s.data = r.data; s.lastData = r.data; s.lastOkAt = Date.now(); }
+    });
+    if (!state.finzon.ok && !state.finzon.lastData) {   // el contrato admite finzon dentro de /api/research
+      const alt = show('research') && show('research').external_context && show('research').external_context.finzon;
+      if (alt && typeof alt === 'object') { state.finzon.lastData = alt; state.finzon.ok = true; state.finzon.error = null; state.finzon.missing = false; state.finzon.data = alt; state.finzon.lastOkAt = Date.now(); }
+    }
+    renderAll();
+  } finally { busy = false; }
+}
+
+// --- representación ----------------------------------------------------------------------------
+function once(id, value, build) {          // solo reconstruye si el contenido cambió: conserva foco y desplegables
+  const key = JSON.stringify(value);
+  if (lastKey[id] === key) return;
+  lastKey[id] = key;
+  $(id).replaceChildren(...[].concat(build()).flat().filter(n => n != null && n !== false));
+}
+function renderAll() {
+  renderBanner(); renderOrigins(); renderGate(); renderService(); renderResearch(); renderSources();
+  for (const id of ['service-section', 'research-section', 'sources-section']) $(id).setAttribute('aria-busy', 'false');
+  const ok = ['system', 'research'].filter(k => state[k].ok).length;
+  $('updated').textContent = ok === 2 ? 'Última lectura correcta: ' + new Date().toLocaleTimeString('es-ES')
+    : ok === 1 ? 'Lectura parcial: una de las dos lecturas principales falló.' : 'Sin lectura correcta del servicio.';
+}
+function renderBanner() {
+  const el = $('banner');
+  const never = !state.system.lastOkAt && !state.research.lastOkAt;
+  const lost = !DEMO && !state.system.ok && !state.research.ok && !never;
+  let msg = null, cls = 'banner';
+  if (DEMO) { msg = [h('strong', null, 'Datos de demostración. '), 'Los valores son ejemplos: no son datos actuales, ni del servicio ni del mercado. ', h('a', {href: location.pathname}, 'Ver datos del servicio')]; }
+  else if (never && !state.system.ok && !state.research.ok) { cls += ' err'; msg = [h('strong', null, 'No se pudo leer el servicio. '), 'Comprueba que MRFRESHlab esté abierto. Para revisar el diseño sin servicio: ', h('a', {href: '?fuente=demo'}, 'ver con datos de demostración')]; }
+  else if (lost) { cls += ' err'; msg = [h('strong', null, 'Sin conexión con el servicio. '), 'Se muestra la última información recibida; no es el estado actual.']; }
+  const key = JSON.stringify([cls, msg && msg.map(String)]);
+  if (lastKey.banner === key) return;
+  lastKey.banner = key;
+  if (!msg) { el.hidden = true; el.replaceChildren(); return; }
+  el.className = cls; el.hidden = false; el.replaceChildren(...msg);
+}
+function renderOrigins() {
+  const research = show('research'), finzon = show('finzon');
+  const rows = [
+    ['o-demo', 'Demo', 'Ejemplos para diseñar la pantalla. Nunca son datos actuales.', DEMO],
+    ['o-local', 'Servicio local', 'Estado y propuestas que registra MRFRESHlab en este equipo.', !DEMO && (state.system.ok || state.research.ok)],
+    ['o-ctx', 'Contexto externo', 'Noticias y Finzon. Informan, no son señales de trading.', !!((research && research.news) || finzon)],
+    ['o-none', 'Histórico', 'No incluido en esta pantalla. La repetición histórica está en Ciclo y nunca es PAPER actual.', null],
+    ['o-none', 'PAPER actual', 'No incluido en esta pantalla.', null]
+  ];
+  once('origins', rows.map(r => [r[0], r[3], DEMO]), () => rows.map(([cls, name, desc, on]) =>
+    h('li', {class: cls}, h('strong', null, name), h('span', null, on === null ? 'No incluido aquí' : on ? 'Presente en esta pantalla' : 'Sin datos ahora'), h('span', null, desc))));
+}
+function renderGate() {
+  const sys = show('system'), res = show('research');
+  const live = sys ? sys.live_orders_enabled : undefined;
+  const gate = res && Array.isArray(res.real_gate) ? res.real_gate : null;
+  const sec = $('gate-section');
+  sec.classList.toggle('open', live === true);
+  const stateText = live === false ? 'Bloqueado. El servicio informa que las órdenes reales están desactivadas.'
+    : live === true ? 'Atención: el servicio informa órdenes reales activadas. Revísalo de inmediato.'
+    : 'No se puede confirmar el bloqueo: el servicio no ha informado de este dato.';
+  once('gate-state', [stateText], () => stateText);
+  once('gate-list', [gate], () => gate && gate.length ? gate.map(g => h('li', null, txt(g))) : h('li', null, 'Condiciones para operar en real: ' + NO));
+}
+function tile(name, value, opts = {}) {
+  return h('div', {class: 'tile' + (opts.bad ? ' bad' : '')}, h('dt', null, name), h('dd', null, value, opts.sub ? h('span', {class: 'sub'}, opts.sub) : null));
+}
+function connectionRows() {
+  return [['system', '/api/system'], ['research', '/api/research'], ['finzon', '/api/finzon']].map(([k, path]) => {
+    const s = state[k];
+    let status = s.ok ? 'Correcta' : s.missing ? 'No publicado en este servidor' : 'Error: ' + txt(s.error);
+    if (!s.ok && s.lastOkAt && !s.missing) status += ' · se muestra el dato anterior';
+    return h('tr', null, h('td', null, DEMO ? 'Ejemplo ' + path.replace('/api/', '') : path), h('td', null, status), h('td', null, s.lastOkAt ? when(new Date(s.lastOkAt).toISOString()) : NO));
+  });
+}
+function renderService() {
+  const sys = show('system'), res = show('research');
+  once('service', [sys, res && res.auto_paper, DEMO, ['system', 'research', 'finzon'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)])], () => {
+    const out = [];
+    if (!sys) out.push(h('p', {class: 'notice'}, 'Identidad del servicio: ' + NO + (state.system.error ? ' (' + state.system.error + ')' : '')));
+    else out.push(h('dl', {class: 'tiles'},
+      tile('Versión', txt(sys.version), {sub: DEMO ? 'Demo' : 'Servicio local'}),
+      tile('Modo', txt(sys.mode)),
+      tile('Órdenes reales', sys.live_orders_enabled === false ? 'Desactivadas' : sys.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: sys.live_orders_enabled === true}),
+      tile('Procesos de fondo', boolText(sys.workers_enabled, 'Activos', 'Detenidos')),
+      tile('Red de investigación', boolText(sys.research_network_enabled, 'Habilitada', 'Deshabilitada')),
+      tile('Pruebas PAPER automáticas', res ? boolText(res.auto_paper, 'Activadas', 'En pausa') : NO),
+      tile('Puerto', txt(sys.port)),
+      tile('Carpeta de datos', txt(sys.data_root))));
+    out.push(h('h3', null, 'Lecturas'));
+    out.push(h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Origen'), h('th', {scope: 'col'}, 'Estado'), h('th', {scope: 'col'}, 'Último dato correcto'))), h('tbody', null, connectionRows()))));
+    return out;
+  });
+}
+function proposalCard(p) {
+  const [label, cls] = STATES[p.state] || [txt(p.state), 's-neutral'];
+  const url = safeUrl(p.url);
+  const votes = p.committee && Array.isArray(p.committee.votes) ? p.committee.votes : [];
+  return h('article', {class: cardClass('local')},
+    h('h4', null, txt(p.title)),
+    h('p', {class: 'state ' + cls}, label),
+    h('p', null, has(p.reason) ? txt(p.reason) : 'Motivo: ' + NO),
+    h('p', {class: 'meta'}, tag('local'), txt(p.market), ' · ', txt(p.symbol)),
+    h('p', {class: 'meta'}, 'Registrada: ', when(p.created_at)),
+    h('p', {class: 'meta'}, 'Fuente revisada por una persona: ', boolText(p.reviewed, 'sí', 'no')),
+    votes.length ? h('ul', {class: 'votes', 'aria-label': 'Votos del comité por reglas'}, votes.map(v => h('li', null, (v.pass === true ? 'Aprobó' : v.pass === false ? 'Rechazó' : 'Sin voto') + ' · ' + txt(v.role) + ': ' + txt(v.reason)))) : null,
+    h('p', {class: 'meta'}, url ? h('a', {href: url, target: '_blank', rel: 'noreferrer noopener'}, 'Consultar la fuente (se abre en otra pestaña)') : 'Fuente: enlace no válido o no disponible'),
+    has(p.catalog_id) ? h('p', {class: 'meta'}, h('a', {href: '/estrategias'}, 'Ver evidencia en el catálogo')) : null,
+    has(p.job_id) ? h('p', {class: 'meta'}, 'Prueba: ' + txt(p.job_id)) : null);
+}
+function renderResearch() {
+  const res = show('research');
+  const list = res && Array.isArray(res.proposals) ? res.proposals : null;
+  once('research-meta', [list && list.length, res && res.auto_paper, state.research.ok, state.research.error], () => {
+    if (!res) return h('p', {class: 'notice'}, 'Propuestas: ' + NO + (state.research.error ? ' (' + state.research.error + ')' : ''));
+    if (!list) return h('p', {class: 'notice'}, 'Propuestas: ' + NO);
+    return [h('p', null, list.length + (list.length === 1 ? ' propuesta registrada.' : ' propuestas registradas.') + ' Los estados son los que informa el servicio: «En bandeja» no significa aprobada.'),
+      !state.research.ok ? h('p', {class: 'notice warn'}, 'Mostrando la última lectura correcta. Error actual: ' + txt(state.research.error)) : null];
+  });
+  const counts = {};
+  for (const p of list || []) counts[p.state] = (counts[p.state] || 0) + 1;
+  const order = [...Object.keys(STATES).filter(s => counts[s]), ...Object.keys(counts).filter(s => !STATES[s])];
+  if (filter !== 'ALL' && !counts[filter]) filter = 'ALL';
+  once('filters', [counts, filter], () => !list ? [] : [chip('ALL', 'Todas (' + list.length + ')'), ...order.map(s => chip(s, (STATES[s] ? STATES[s][0] : txt(s)) + ' (' + counts[s] + ')'))]);
+  const shown = (list || []).filter(p => filter === 'ALL' || p.state === filter);
+  once('proposals', [shown, DEMO], () => shown.length ? shown.map(proposalCard) : (list ? h('p', {class: 'notice'}, 'No hay propuestas en este estado.') : []));
+}
+function chip(value, label) {
+  const b = h('button', {type: 'button', 'aria-pressed': String(filter === value)}, label);
+  b.addEventListener('click', () => { filter = value; lastKey.filters = lastKey.proposals = null; renderResearch(); const again = [...document.querySelectorAll('#filters button')].find(x => x.textContent === label); if (again) again.focus(); });
+  return b;
+}
+function renderSources() {
+  const res = show('research'), news = res && res.news;
+  once('news', [news, state.research.ok, DEMO], () => {
+    if (!news || typeof news !== 'object') return h('p', {class: 'notice'}, 'Noticias: ' + NO);
+    const sources = news.sources && typeof news.sources === 'object' ? Object.entries(news.sources) : [];
+    const heads = Array.isArray(news.headlines) ? news.headlines.slice(0, 12) : [];
+    return [
+      has(news.note) ? h('p', {class: 'muted'}, txt(news.note)) : null,
+      sources.length ? h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Fuente'), h('th', {scope: 'col'}, 'Consulta'), h('th', {scope: 'col'}, 'Última consulta'))),
+        h('tbody', null, sources.map(([name, v]) => h('tr', null, h('td', null, name), h('td', null, v && v.ok === true ? 'Correcta' : v && v.ok === false ? 'Con error' : NO), h('td', null, when(v && v.at))))))) : null,
+      h('div', {class: 'list', style: null}, heads.map(n => {
+        const url = safeUrl(n.url);
+        return h('article', {class: cardClass('ctx')},
+          h('h4', null, url ? h('a', {href: url, target: '_blank', rel: 'noreferrer noopener'}, txt(n.title)) : txt(n.title)),
+          h('p', {class: 'meta'}, tag('ctx'), txt(n.source)),
+          h('p', {class: 'meta'}, 'Publicada: ', has(n.published) ? when(n.published) : 'Fecha desconocida', ' · ', n.fresh === true ? 'Últimas 72 horas' : 'Antigua o sin fecha'),
+          h('p', {class: 'meta'}, (TONES[n.tone] || 'Tono no clasificado') + ' · no es una señal de trading'));
+      }))
+    ];
+  });
+  renderFinzon();
+}
+function renderFinzon() {
+  const f = show('finzon'), s = state.finzon;
+  once('finzon', [f, s.ok, s.error, s.missing, DEMO, s.lastOkAt && Math.floor(s.lastOkAt / 5000)], () => {
+    if (!f) return h('p', {class: 'notice'}, s.missing ? 'Este servidor aún no publica /api/finzon (extensión de la rama de Codex). Esta sección se llenará cuando esté disponible.' : 'Contexto de Finzon: ' + NO + (s.error ? ' (' + s.error + ')' : ''));
+    const errors = Array.isArray(f.errors) ? f.errors : [];
+    const records = f.records && typeof f.records === 'object' ? Object.entries(f.records) : [];
+    return [
+      h('dl', {class: 'tiles'},
+        tile('Estado', txt(f.status)),
+        tile('En ejecución', boolText(f.running, 'Sí', 'No')),
+        tile('Modo', f.mode === 'EXTERNAL_CONTEXT_ONLY' ? 'Solo contexto externo' : txt(f.mode)),
+        tile('Órdenes reales', f.live_orders_enabled === false ? 'Desactivadas' : f.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: f.live_orders_enabled === true})),
+      f.status === 'PLAN_REQUIRED' ? h('p', {class: 'notice warn'}, 'El proveedor pide un plan. Esto no significa que debas depositar ni pagar; el bloqueo real sigue igual.') : null,
+      !s.ok && s.lastData ? h('p', {class: 'notice warn'}, 'Mostrando la última lectura correcta. Error actual: ' + txt(s.error)) : null,
+      errors.length ? h('ul', {class: 'votes', 'aria-label': 'Errores del proveedor'}, errors.map(e => h('li', null, 'Error: ' + txt(e)))) : null,
+      records.length ? h('div', {class: 'list'}, records.map(([key, o]) => {
+        o = o && typeof o === 'object' ? o : {};
+        return h('article', {class: cardClass('ctx')},
+          h('h4', null, key),
+          h('p', {class: 'meta'}, tag('ctx'), txt(o.provider), ' · ', txt(o.tool)),
+          h('p', {class: 'meta'}, 'Argumentos: ' + txt(o.arguments)),
+          h('p', {class: 'meta'}, 'Recibido: ', when(o.received_at)),
+          h('p', {class: 'meta'}, 'Hora de la fuente: ', has(o.source_time) ? when(o.source_time) : NO),
+          h('p', {class: 'meta'}, 'Estado de la caché: ' + txt(o.cache_state)),
+          has(o.source_hash) ? h('p', {class: 'meta', title: String(o.source_hash)}, 'Huella: ' + clip(o.source_hash, 12)) : null,
+          has(o.payload) ? h('details', null, h('summary', null, 'Ver contenido recibido (texto, no se ejecuta)'), h('pre', null, clip(typeof o.payload === 'string' ? o.payload : JSON.stringify(o.payload, null, 2), 4000))) : h('p', {class: 'meta'}, 'Contenido: ' + NO));
+      })) : h('p', {class: 'notice'}, 'Observaciones recibidas: ' + NO)
+    ];
+  });
+}
+
+$('refresh').addEventListener('click', () => { load(); });
+setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
+load();
+})();

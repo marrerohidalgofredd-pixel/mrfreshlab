@@ -1,0 +1,36 @@
+{
+  "_fixture": {"label": "DEMO", "note": "Propuestas y noticias inventadas para probar estados, campos ausentes y contenido hostil."},
+  "auto_paper": true,
+  "real_gate": [
+    "Faltan 90 días de PAPER actual y 30 operaciones cerradas.",
+    "No hay estrategia aprobada: la evidencia disponible es insuficiente.",
+    "Falta tu autorización expresa; desarrollar o simular no la sustituye."
+  ],
+  "proposals": [
+    {"id": "demo-01", "title": "Ruptura de 20 velas con filtro de volatilidad", "state": "PAPER_QUEUED", "reason": "Reglas compatibles; en cola de pruebas históricas PAPER.", "url": "https://example.com/ruptura-20", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-10-01T18:20:00+00:00", "reviewed": true, "job_id": "job-demo-17"},
+    {"id": "demo-02", "title": "Reversión a la media en índices", "state": "NEEDS_DATA", "reason": "Solo BTCUSDT tiene datos validados; este símbolo queda pendiente de datos.", "url": "https://example.com/reversion-indices", "market": "indices_futures", "symbol": "ES", "created_at": "2026-09-30T09:05:00+00:00", "reviewed": true},
+    {"id": "demo-03", "title": "Idea de un vídeo corto sobre gaps de apertura", "state": "NEEDS_REVIEW", "reason": "La fuente es un vídeo social: nadie ha comprobado que el contenido coincida con el título.", "url": "https://example.com/video-gaps", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-10-02T07:41:00+00:00", "reviewed": false},
+    {"id": "demo-04", "title": "Combinación de tendencia y ruptura (2 de 3)", "state": "COMMITTEE_REVIEW", "reason": "Superó las pruebas históricas; espera revisión humana. No demuestra fiabilidad futura.", "url": "https://example.com/combinacion", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-09-28T12:00:00+00:00", "reviewed": true, "catalog_id": "cat-demo-4", "committee": {"votes": [
+      {"role": "Riesgo", "pass": true, "reason": "Pérdida máxima dentro del presupuesto de demostración."},
+      {"role": "Datos", "pass": true, "reason": "Velas completas en el periodo probado."},
+      {"role": "Robustez", "pass": false, "reason": "El resultado depende de un solo año."}
+    ]}},
+    {"id": "demo-05", "title": "Estrategia con rendimiento garantizado", "state": "REJECTED", "reason": "Rechazada por controles: promete resultados.", "url": "https://example.com/garantizado", "market": "stocks", "symbol": "AAPL", "created_at": "2026-09-27T16:30:00+00:00", "reviewed": true},
+    {"id": "demo-06", "title": "Expediente de la combinación 2 de 3", "state": "REAL_AREA_BLOCKED", "reason": "Expediente preparado. El área real sigue bloqueada.", "url": "https://example.com/expediente", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-09-25T10:00:00+00:00", "reviewed": true, "catalog_id": "cat-demo-6"},
+    {"id": "demo-07", "title": "Propuesta con fallo al procesarse", "state": "ERROR", "reason": "Error al calcular las reglas (demo).", "url": "https://example.com/error", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-10-02T06:00:00+00:00"},
+    {"id": "demo-08", "title": "Propuesta en bandeja sin revisar", "state": "INBOX", "url": "https://example.com/bandeja", "market": "crypto", "symbol": "BTCUSDT"},
+    {"id": "demo-09", "title": "<img src=x onerror=alert(1)> Título con \"HTML\" & <b>etiquetas</b>", "state": "NEEDS_REVIEW", "reason": "<script>alert('xss')</script> Debe mostrarse como texto.", "url": "javascript:alert(1)", "market": "crypto", "symbol": "BTCUSDT", "created_at": "2026-10-02T08:00:00+00:00", "reviewed": false}
+  ],
+  "news": {
+    "note": "Titulares públicos. Son contexto, no señales de trading.",
+    "sources": {
+      "Fuente pública A": {"ok": true, "at": "2026-10-02T08:40:00+00:00"},
+      "Fuente pública B": {"ok": false, "at": "2026-10-02T08:40:00+00:00"}
+    },
+    "headlines": [
+      {"title": "Titular de ejemplo con fecha reciente", "url": "https://example.com/n1", "source": "Fuente pública A", "published": "2026-10-02T07:10:00+00:00", "fresh": true, "tone": "mixed"},
+      {"title": "Titular de ejemplo sin fecha", "url": "https://example.com/n2", "source": "Fuente pública A", "published": null, "fresh": false, "tone": "unclassified"},
+      {"title": "Titular antiguo de ejemplo", "url": "https://example.com/n3", "source": "Fuente pública B", "published": "2026-09-20T10:00:00+00:00", "fresh": false, "tone": "negative_words"}
+    ]
+  }
+}
