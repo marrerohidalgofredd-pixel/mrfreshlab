@@ -59,6 +59,9 @@ def identity(root=ROOT, *, port=None, source='local', db_path=None, workers=Fals
 
 def render_status(info):
     safe = html.escape(json.dumps(info, ensure_ascii=False, indent=2))
+    capture=info.get('btc_capture',{})
+    label={'FRESH':'Observaciones recientes','STALE':'Datos caducados: falta actualizar la captura','BLOCKED':'Captura bloqueada: revisar conexión o datos','CATCHING_UP':'Recuperando observaciones pendientes','EMPTY':'Todavía no hay observaciones'}.get(capture.get('status'),'Estado no disponible')
+    capture_summary=f'<h2>Captura BTC / USDT</h2><p>{html.escape(label)}. Solo observación; no habilita operaciones.</p>'
     return f'''<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MRFRESHlab · Estado del servicio</title>
@@ -67,4 +70,4 @@ def render_status(info):
 <p>PAPER_ONLY · Sin operaciones reales ni datos actuales conectados.</p>
 <p>Esta entrega usa su propia copia de datos. Los servicios anteriores siguen separados.
 La cola de investigación está pausada en el arranque estándar; habilitar trabajadores requiere el lanzador con --workers.</p>
-<pre>{safe}</pre></html>'''
+{capture_summary}<pre>{safe}</pre></html>'''

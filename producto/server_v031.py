@@ -18,6 +18,7 @@ from robustness import Robustness
 from research_desk import ResearchDesk
 from news_context import NewsContext
 from finzon_context import FinzonContext
+from btc_capture import capture_status
 from experiment_queue import ExperimentQueue
 from evidence_export import export_bundle
 from budget_preview import preview as budget_preview
@@ -112,8 +113,10 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
                 return self.send_body(200,'text/html',(ROOT/'finzon.html').read_bytes())
             if route=='/api/finzon':
                 return self.send_body(200,'application/json',json.dumps(finzon.snapshot(),ensure_ascii=False,allow_nan=False).encode())
+            if route=='/api/btc-capture':
+                return self.send_body(200,'application/json',json.dumps(capture_status(path.parent/'current_btc/observations.db'),ensure_ascii=False,allow_nan=False).encode())
             if route in ('/health', '/api/system', '/sistema'):
-                info = self.server.identity
+                info = {**self.server.identity,'btc_capture':capture_status(path.parent/'current_btc/observations.db')}
                 data = render_status(info) if route == '/sistema' else json.dumps(info, ensure_ascii=False)
                 return self.send_body(200, 'text/html' if route == '/sistema' else 'application/json', data.encode('utf-8'))
             if route in ('/validacion', '/api/temporal-validation'):

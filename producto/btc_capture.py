@@ -11,6 +11,31 @@ INSTRUMENT='BINANCE:SPOT:BTCUSDT:1m:UTC'
 BASE='https://data-api.binance.vision'
 STEP=60000
 
+def capture_status(path,now=None):
+    """Read without creating a database, fetching data or starting a worker."""
+    now=int(time.time()*1000) if now is None else now
+    path=Path(path)
+    base={'instrument':INSTRUMENT,'mode':'OBSERVATION_ONLY','live_orders_enabled':False,'execution_eligible':False}
+    if not path.is_file():return {**base,'status':'EMPTY','bars':0,'last_open_time':None}
+    try:
+        with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True,timeout=2)) as db:
+            row=db.execute('SELECT payload FROM status WHERE id=1').fetchone()
+            count,last=db.execute('SELECT COUNT(*),MAX(t) FROM bars').fetchone()
+        stored=json.loads(row[0]) if row else {'status':'EMPTY'}
+        if not isinstance(stored,dict) or stored.get('status') not in ('FRESH','STALE','CATCHING_UP','BLOCKED','EMPTY'):raise ValueError('Invalid status')
+        # Only explicitly allowed fields can enter the public response.
+        result={key:stored[key] for key in ('status','received_at','server_time','inserted','error','retryable','retry_after') if key in stored}
+        stamp=result.get('received_at')
+        if stamp is not None and type(stamp)is not int:raise ValueError('Invalid timestamp')
+        for key in ('server_time','inserted','retry_after'):
+            if key in result and type(result[key])is not int:raise ValueError('Invalid numeric field')
+        if 'error' in result and not isinstance(result['error'],str):raise ValueError('Invalid error')
+        if 'retryable' in result and type(result['retryable'])is not bool:raise ValueError('Invalid retry flag')
+        if result['status']=='FRESH' and (stamp is None or now<stamp or now-stamp>90000 or last is None or now<last+STEP or now-(last+STEP)>90000):result['status']='STALE'
+        return {**result,**base,'bars':count,'last_open_time':last,'observed_at':now,'age_ms':max(0,now-stamp) if stamp is not None else None}
+    except (sqlite3.Error,ValueError,TypeError,OSError):
+        return {**base,'status':'BLOCKED','bars':None,'last_open_time':None,'error':'CAPTURE_STORAGE_UNAVAILABLE','observed_at':now}
+
 def public_get(route,params=None):
     if route not in ('time','klines','exchangeInfo'):raise ValueError('Read-only endpoint not allowed')
     with urlopen(BASE+'/api/v3/'+route+'?'+urlencode(params or {}),timeout=10) as response:
@@ -27,14 +52,7 @@ class Capture:
             db.execute('INSERT OR REPLACE INTO status VALUES(1,?)',(json.dumps(value),));db.commit()
 
     def snapshot(self,now=None):
-        now=int(time.time()*1000) if now is None else now
-        with closing(sqlite3.connect(self.path)) as db:
-            row=db.execute('SELECT payload FROM status WHERE id=1').fetchone()
-            count,last=db.execute('SELECT COUNT(*),MAX(t) FROM bars').fetchone()
-        result=json.loads(row[0]) if row else {'status':'EMPTY'}
-        age=now-result.get('received_at',now)
-        if result['status']=='FRESH' and (age<0 or age>90000 or last is None or now-(last+STEP)>90000):result['status']='STALE'
-        return {**result,'instrument':INSTRUMENT,'bars':count,'last_open_time':last,'mode':'OBSERVATION_ONLY','live_orders_enabled':False,'execution_eligible':False}
+        return capture_status(self.path,now)
 
     def ingest(self,rows,server_time,received):
         if type(server_time)is not int or type(received)is not int or abs(received-server_time)>5000:raise ValueError('CLOCK_SKEW')

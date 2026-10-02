@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-02T22:05:36.951189+00:00",
+  "before": {
+    "status": "STALE",
+    "received_at": 1790977410421,
+    "server_time": 1790977409237,
+    "inserted": 1,
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "execution_eligible": false,
+    "bars": 1079,
+    "last_open_time": 1790977320000,
+    "observed_at": 1790978656094,
+    "age_ms": 1245673
+  },
+  "after_capture": {
+    "status": "FRESH",
+    "received_at": 1790978659736,
+    "server_time": 1790978658534,
+    "inserted": 21,
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "execution_eligible": false,
+    "bars": 1100,
+    "last_open_time": 1790978580000,
+    "observed_at": 1790978659736,
+    "age_ms": 0
+  },
+  "current_http": {
+    "status": "STALE",
+    "received_at": 1790978659736,
+    "server_time": 1790978658534,
+    "inserted": 21,
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "execution_eligible": false,
+    "bars": 1100,
+    "last_open_time": 1790978580000,
+    "observed_at": 1790978736967,
+    "age_ms": 77231
+  },
+  "system_page_contains_summary": true,
+  "tests_all": 241,
+  "tests_btc_included": 20,
+  "http_cases_included": 4,
+  "claude_ui_modified": false,
+  "claude_delivery_seen": "fb6616b",
+  "scope": "Backend read-only API and existing system page. New Claude UI not merged."
+}

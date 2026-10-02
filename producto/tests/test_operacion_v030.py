@@ -32,7 +32,9 @@ class OperationTests(unittest.TestCase):
                 def get(route):
                     with urlopen(base+route,timeout=20) as r: return json.load(r)
                 info=get('/health')
-                self.assertEqual(info,get('/api/system'))
+                system=get('/api/system')
+                self.assertEqual({k:v for k,v in info.items() if k!='btc_capture'},{k:v for k,v in system.items() if k!='btc_capture'})
+                self.assertFalse(system['btc_capture']['execution_eligible'])
                 self.assertEqual(info['version'],'0.31')
                 self.assertEqual(info['memory_db'],str(path.resolve()))
                 self.assertFalse(info['live_orders_enabled'])
