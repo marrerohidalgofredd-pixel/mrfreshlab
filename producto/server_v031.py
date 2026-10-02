@@ -19,6 +19,7 @@ from research_desk import ResearchDesk
 from news_context import NewsContext
 from finzon_context import FinzonContext
 from btc_capture import capture_status
+from ui_routes import response as ui_response
 from experiment_queue import ExperimentQueue
 from evidence_export import export_bundle
 from budget_preview import preview as budget_preview
@@ -109,6 +110,9 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
         def do_GET(self):
             if not self.valid_host():return self.send_body(403,'text/plain',b'Host denied')
             route = urlparse(self.path).path
+            ui = ui_response(route)
+            if ui is not None:
+                return self.send_body(*ui)
             if route=='/finzon':
                 return self.send_body(200,'text/html',(ROOT/'finzon.html').read_bytes())
             if route=='/api/finzon':

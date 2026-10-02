@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 11,
-  "updated_at": "2026-10-02T22:05:36.951189+00:00",
+  "revision": 13,
+  "updated_at": "2026-10-03T00:18:30.3309076+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Revisar entrega Claude fb6616b y servir rutas de su panel; OCT-02 mantiene costes/validación operativa y veto PAPER pendientes.",
+  "next_action": "Revisar correcciones UI de Claude (estado system caducado y fallback FinZon) y validar integración visual; continuar OCT-02 costes/veto PAPER.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -198,7 +198,7 @@
       "tokens_actual": null
     },
     {
-      "date": "2026-10-01T16:12:19.219844+00:00",
+      "date": "2026-10-01T18:12:19.219844+02:00",
       "work": "v0.30: arranque, identidad, preservación y restauración verificadas; consolidación semántica pendiente",
       "tests_passed": 241,
       "tokens_actual": null,
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "date": "2026-10-02T12:20:53.160216+00:00",
+      "date": "2026-10-02T14:20:53.160216+02:00",
       "work": "Coordinación publicada; trabajo preservado y23ZIP retirados del Escritorio; migración de lectores pendiente",
       "tests_passed": 251,
       "evidence": [
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "date": "2026-10-02T12:32:39.301447+00:00",
+      "date": "2026-10-02T14:32:39.301447+02:00",
       "work": "Migración n8n y configuración social; RSS del servicio de desarrollo verificado",
       "tests": "5 operación, ejecución real n8n positiva/negativa y POST duplicado sin nueva fila",
       "evidence": [
@@ -226,14 +226,14 @@
       ]
     },
     {
-      "date": "2026-10-02T19:28:25.143136+00:00",
+      "date": "2026-10-02T21:28:25.143136+02:00",
       "work": "Servicios antiguos retirados y recuperación local comprobada; OCT-01 consolidación terminada",
       "evidence": [
         "estudios/conciliacion-20261002/CIERRE_RETIRADA.json"
       ]
     },
     {
-      "date": "2026-10-02T20:25:10.166450+00:00",
+      "date": "2026-10-02T22:25:10.16645+02:00",
       "work": "Captura pública manual BTC con cursor persistente y rechazo de errores; primer lote999velas",
       "tests_passed": 7,
       "evidence": [
@@ -241,15 +241,32 @@
       ]
     },
     {
-      "date": "2026-10-02T21:44:56.058251+00:00",
+      "date": "2026-10-02T23:44:56.058251+02:00",
       "work": "Ficha pública y supervisor BTC limitado; respuestas crudas verificadas",
       "tests_passed": 16,
       "capture_running": false
     },
     {
-      "date": "2026-10-02T22:05:36.951189+00:00",
+      "date": "2026-10-03T00:05:36.951189+02:00",
       "work": "API BTC de solo lectura y resumen en sistema; STALE a FRESH verificado",
       "tests_passed": 241
+    },
+    {
+      "date": "2026-10-03T00:10:47.2180527+02:00",
+      "work": "PR #1 de Claude creado y verificado Open; no fusionado. v0.40 en desarrollo. Recarga necesaria: no.",
+      "evidence": [
+        "https://github.com/marrerohidalgofredd-pixel/mrfreshlab/pull/1"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T00:18:30.3309076+02:00",
+      "work": "Backend /estado preparado y revisión inicial PR #1; 245 pruebas backend y 5 UI estáticas correctas; 11 UI navegador omitidas. Dos hallazgos pendientes de Claude. Sin fusionar ni reiniciar8809.",
+      "evidence": [
+        "desarrollo-codex/estudios/revision-ui/VERIFICACION_20261003.json",
+        "desarrollo-codex/estudios/revision-ui/REVISION_20261003.md"
+      ],
+      "tokens_actual": null
     }
   ],
   "session_20261002": {
@@ -264,7 +281,7 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-02T22:05:36.951189+00:00",
+    "checked_at": "2026-10-03T00:05:36.951189+02:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": true,
     "action": "Reabrir tarea para catálogo FinZon directo; reiniciar Codex solo si persiste. No repetir OAuth.",

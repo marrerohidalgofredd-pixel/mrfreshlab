@@ -1,0 +1,64 @@
+{
+  "revision": "fb6616b8b4484f34f1db4116628498ee3dab9a92",
+  "ui_files_modified": false,
+  "network_workers": false,
+  "claude_tests": {
+    "returncode": 0,
+    "output": "test_demo_mode_is_clearly_labeled_and_clean (test_ui_v040.BrowserTests.test_demo_mode_is_clearly_labeled_and_clean) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_filter_buttons_work_by_keyboard_and_keep_focus (test_ui_v040.BrowserTests.test_filter_buttons_work_by_keyboard_and_keep_focus) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_finzon_inside_research_is_accepted (test_ui_v040.BrowserTests.test_finzon_inside_research_is_accepted) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_hostile_content_is_text_not_code (test_ui_v040.BrowserTests.test_hostile_content_is_text_not_code) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_keeps_last_data_when_service_drops (test_ui_v040.BrowserTests.test_keeps_last_data_when_service_drops) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_keyboard_reaches_skip_link_first (test_ui_v040.BrowserTests.test_keyboard_reaches_skip_link_first) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_live_mode_without_finzon_endpoint (test_ui_v040.BrowserTests.test_live_mode_without_finzon_endpoint) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_live_orders_enabled_is_loud (test_ui_v040.BrowserTests.test_live_orders_enabled_is_loud) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_missing_fields_show_not_available_never_zero (test_ui_v040.BrowserTests.test_missing_fields_show_not_available_never_zero) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_no_horizontal_scroll_on_phone_and_tap_targets (test_ui_v040.BrowserTests.test_no_horizontal_scroll_on_phone_and_tap_targets) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_service_down_shows_error_and_demo_link (test_ui_v040.BrowserTests.test_service_down_shows_error_and_demo_link) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_fixtures_are_valid_and_labeled_demo (test_ui_v040.StaticTests.test_fixtures_are_valid_and_labeled_demo) ... ok\ntest_no_unsafe_dom_or_remote_resources (test_ui_v040.StaticTests.test_no_unsafe_dom_or_remote_resources) ... ok\ntest_page_structure_and_accessibility_basics (test_ui_v040.StaticTests.test_page_structure_and_accessibility_basics) ... ok\ntest_text_contrast_meets_wcag_aa (test_ui_v040.StaticTests.test_text_contrast_meets_wcag_aa) ... ok\ntest_ui_is_read_only (test_ui_v040.StaticTests.test_ui_is_read_only) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.045s\n\nOK (skipped=11)\n"
+  },
+  "exact_assets_served": {
+    "/estado": "a6055343d856e44b779eca586b52fd7bb5876c571b26a0a7fb53e33461ec272d",
+    "/estado.html": "a6055343d856e44b779eca586b52fd7bb5876c571b26a0a7fb53e33461ec272d",
+    "/estado.css": "49322b9dc51029800e8f02afe35476f1f3cbc92ad034c2eda1482f878317ece1",
+    "/estado.js": "4591799a4282c0e668d53b0f50e4b6ff8b326ecffe861c3d8a8b05606c6ca314",
+    "/fixtures/system.demo.json": "409dd9663fdaf3dc4bd8c60bf87b08fa6a6e49a9638344b5d0e93f86a7eb0ed1",
+    "/fixtures/research.demo.json": "9983184b567d00ec7a249791fa75b5e089f37e20edf8e6243754d38ce918873e",
+    "/fixtures/finzon.demo.json": "c316448a0de158f80065ca7c9f06bb9ae40f3ab7912c28a25cf2abfe4a94bd71"
+  },
+  "api_shapes": {
+    "system": [
+      "btc_capture",
+      "data_origin",
+      "data_root",
+      "databases",
+      "development",
+      "finzon_context",
+      "instance_id",
+      "legacy_merge",
+      "live_orders_enabled",
+      "market_connected",
+      "memory_db",
+      "mode",
+      "pid",
+      "port",
+      "research_network_enabled",
+      "root",
+      "service",
+      "source",
+      "target_version",
+      "version",
+      "workers_enabled"
+    ],
+    "research": [
+      "auto_paper",
+      "committee",
+      "external_context",
+      "live_enabled",
+      "markets",
+      "news",
+      "proposals",
+      "real_gate",
+      "social_access"
+    ],
+    "finzon": [
+      "errors",
+      "live_orders_enabled",
+      "mode",
+      "note",
+      "records",
+      "refresh",
+      "running",
+      "status"
+    ]
+  }
+}
