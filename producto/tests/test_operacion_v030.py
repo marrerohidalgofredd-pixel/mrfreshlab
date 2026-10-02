@@ -5,7 +5,7 @@ from urllib.request import urlopen
 from operacion import InstanceLock
 from respaldo import snapshot
 from restaurar import restore
-from server_v030 import make_server
+from server_v031 import make_server
 
 class OperationTests(unittest.TestCase):
     def test_lock_duplicate_and_release(self):
@@ -33,14 +33,14 @@ class OperationTests(unittest.TestCase):
                     with urlopen(base+route,timeout=20) as r: return json.load(r)
                 info=get('/health')
                 self.assertEqual(info,get('/api/system'))
-                self.assertEqual(info['version'],'0.30')
+                self.assertEqual(info['version'],'0.31')
                 self.assertEqual(info['memory_db'],str(path.resolve()))
                 self.assertFalse(info['live_orders_enabled'])
                 self.assertFalse(info['workers_enabled'])
-                self.assertEqual(get('/api/state')['presentation']['version'],'0.30')
+                self.assertEqual(get('/api/state')['presentation']['version'],'0.31')
                 self.assertFalse(get('/api/experiments')['running'])
-                with urlopen(base+'/sistema') as r: self.assertIn(b'v0.30',r.read())
-                with urlopen(base+'/') as r: self.assertIn(b'0.30',r.read())
+                with urlopen(base+'/sistema') as r: self.assertIn(b'v0.31',r.read())
+                with urlopen(base+'/') as r: self.assertIn(b'0.31',r.read())
             finally: server.shutdown();server.server_close();thread.join()
 
     def test_restore_roundtrip_and_refuse_existing_or_corruption(self):

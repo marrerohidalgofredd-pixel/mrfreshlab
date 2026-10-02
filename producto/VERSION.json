@@ -1,6 +1,8 @@
 {
-  "version": "0.30",
-  "name": "MRFRESHlab — Arranque e identidad verificables",
-  "mode": "PAPER_ONLY",
-  "released": "2026-10-01"
+  "development": true,
+  "target_version": "0.40",
+  "name": "MRFRESHlab — desarrollo hacia v0.40 desde v0.31",
+  "version": "0.31",
+  "released": null,
+  "mode": "PAPER_ONLY"
 }

@@ -1,21 +1,21 @@
-"""Single supported entry point for the v0.30 service."""
+"""Single supported entry point for the development service towards v0.40."""
 import argparse
 import json
 import sys
 import webbrowser
 from operacion import ROOT, InstanceLock
-from respaldo import snapshot
+
 
 def main():
     parser = argparse.ArgumentParser(description='MRFRESHlab: arranque verificado PAPER_ONLY')
-    parser.add_argument('--port',type=int,default=8805)
+    parser.add_argument('--port',type=int,default=8809)
     parser.add_argument('--open',action='store_true')
     parser.add_argument('--workers',action='store_true',help='Habilitar cola e investigación histórica')
     parser.add_argument('--research-network',action='store_true',help='Habilitar consulta RSS')
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('Puerto fuera de rango')
-    from server_v030 import make_server
+    from server_v031 import make_server
     try:
         with InstanceLock():
             # Reserve port before backup or opening any application database.
@@ -25,8 +25,8 @@ def main():
                 if sys.platform == 'win32':
                     reserved.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
                 reserved.bind(('127.0.0.1',args.port)); reserved.listen(5)
-                backup = snapshot(ROOT)
-                print(f'Respaldo verificado: {backup}',flush=True)
+                # Development uses commits; full ZIP only at milestone acceptance.
+                print('Desarrollo hacia v0.40; sin ZIP automático.',flush=True)
                 server = make_server(args.port, workers=args.workers,
                                      research_network=args.research_network, bound_socket=reserved)
                 try:

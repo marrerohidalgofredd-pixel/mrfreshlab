@@ -1,13 +1,13 @@
 {
-  "version": "0.30",
-  "updated": "2026-10-01",
+  "version": "0.31",
+  "updated": "2026-10-02",
   "engine": "v0.11 preserved",
   "research_core": "v0.9 recovered",
   "default_source": "LOCAL_RESEARCH",
   "live_orders_enabled": false,
   "visual_design": "3D isometric office; real-state rooms + read-only complete-design preview",
   "tests": {
-    "integration": 211,
+    "integration": 217,
     "legacy_core": 30
   },
   "implemented": [
@@ -57,7 +57,8 @@
     "gap diagnostic stops with unresolved open exposure; flat recovery requires 101 complete consecutive bars; development-only registered report",
     "gap-aware campaign diagnostics with persisted INCOMPLETE attempts, blocked advancement and final gate; calendar indices follow actual timestamps",
     "v0.30 exclusive launcher and service identity",
-    "verified restore into new directory; legacy snapshots retained"
+    "verified restore into new directory; legacy snapshots retained",
+    "FinZon external read-only context; manual refresh, provenance and stale cache; provider quota blocked"
   ],
   "pending": [
     "real input datasets",
@@ -82,7 +83,13 @@
     "external_to_release": true
   },
   "active_plan": "OCT-01 en curso",
-  "next_action": "OCT-01: conciliar historiales y lectores antiguos; verificar coherencia antes de retirar servicios.",
+  "next_action": "OCT-01: conciliar RSS y dos propuestas de v0.21 en nueva copia con idempotencia/procedencia. FinZon v0.31 integrado como contexto; actualizaciones bloqueadas por PLAN_REQUIRED, sin depósitos.",
   "workers_default": false,
-  "research_network_default": false
+  "research_network_default": false,
+  "finzon": {
+    "status": "READONLY_CONTEXT_INTEGRATED_PROVIDER_QUOTA_BLOCKED",
+    "evidence": "Mrfresh_Trading_Floor_v0.31/CONTINUIDAD/PRUEBAS_v031.md",
+    "wallet_approved": false,
+    "live_orders_enabled": false
+  }
 }
