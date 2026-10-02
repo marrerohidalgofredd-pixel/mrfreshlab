@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-02T19:23:17.912307+00:00",
+  "files_restored": 129,
+  "sqlite_integrity_ok": [
+    "data\\campaigns.db",
+    "data\\demo_memory.db",
+    "data\\execution_demo.db",
+    "data\\execution_local.db",
+    "data\\experiment_queue.db",
+    "data\\local_memory.db",
+    "data\\news_context.db",
+    "data\\paper_cycle.db",
+    "data\\reconciliation.db",
+    "data\\research_desk.db",
+    "data\\strategy_catalog.db"
+  ],
+  "service_started": true,
+  "recovered_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\comprobacion-recuperacion-local",
+  "proposals": 2,
+  "headlines": 90,
+  "api_execution_ok": true,
+  "api_cycle_ok": true,
+  "live_orders_enabled": false,
+  "scope": "Recovery of local state with existing checked-out application code; no release ZIP created"
+}

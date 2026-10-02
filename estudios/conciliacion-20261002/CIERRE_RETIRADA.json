@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-02T19:28:25.143136+00:00",
+  "old_ports_closed": [
+    8780,
+    8787,
+    8803,
+    8805,
+    8807
+  ],
+  "active_service": {
+    "service": "MRFRESHlab",
+    "version": "0.31",
+    "mode": "PAPER_ONLY",
+    "development": true,
+    "target_version": "0.40",
+    "live_orders_enabled": false,
+    "root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto",
+    "data_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto\\data",
+    "instance_id": "d89d601a145524a4",
+    "memory_db": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto\\data\\local_memory.db",
+    "source": "local",
+    "port": 8809,
+    "pid": 34476,
+    "workers_enabled": false,
+    "research_network_enabled": true,
+    "market_connected": false,
+    "finzon_context": "Lectura manual /finzon; caché separada, no feed de ejecución",
+    "data_origin": "Copia consistente por base de v0.30; FinZon aislado como contexto externo",
+    "legacy_merge": "Propuestas/noticias conciliadas con procedencia; saldos y órdenes no importados. Ver reconciliation.db y CONTINUIDAD/conciliacion.",
+    "databases": [
+      "campaigns.db",
+      "demo_memory.db",
+      "execution_demo.db",
+      "execution_local.db",
+      "experiment_queue.db",
+      "local_memory.db",
+      "news_context.db",
+      "paper_cycle.db",
+      "reconciliation.db",
+      "research_desk.db",
+      "strategy_catalog.db"
+    ]
+  },
+  "n8n_after_cutover": "success",
+  "recovery_report": "RECUPERACION_LOCAL.json",
+  "backup_objects": 143,
+  "backup_bytes": 32364013,
+  "recovery_scratch_removed": false,
+  "scratch_cleanup": "Automatic approval review rejected recursive removal: blocked by policy. No workaround attempted.",
+  "original_folders_preserved": true,
+  "new_zip": false,
+  "social_heartbeat_handled": true
+}

@@ -82,8 +82,8 @@
     "interval_hours": 6,
     "external_to_release": true
   },
-  "active_plan": "OCT-01 en curso",
-  "next_action": "OCT-01: observar siguiente ejecución social, retirada controlada de servicios legacy con conciliación final y restauración integrada. Lectores configurados en8809.",
+  "active_plan": "OCT-02 pendiente de inicio",
+  "next_action": "OCT-02: contrato e instrumento para captura pública BTC actual, reloj, caducidad y reconexión; sin ejecutar operaciones.",
   "workers_default": false,
   "research_network_default": false,
   "finzon": {
@@ -96,7 +96,7 @@
     "base_url": "http://127.0.0.1:8809",
     "instance_id": "d89d601a145524a4",
     "n8n": "MIGRATED_EXECUTED_GUARD_VERIFIED",
-    "social": "CONFIGURED_NEXT_SCHEDULED_RUN_PENDING",
+    "social": "HEARTBEAT_HANDLED_IDENTITY_VERIFIED_NO_NEW_CANDIDATE",
     "rss": "THREE_SOURCES_OK",
     "workers": false,
     "evidence": "estudios/conciliacion-20261002/LECTORES_V040.json"

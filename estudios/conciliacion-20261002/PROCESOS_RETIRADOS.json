@@ -1,0 +1,38 @@
+[
+  {
+    "port": 8780,
+    "pid": 13588,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 server_v017.py --port 8780",
+    "created": "2026-09-29T20:24:36.975067+02:00"
+  },
+  {
+    "port": 8787,
+    "pid": 31864,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 server_v021.py --port 8787",
+    "created": "2026-09-30T15:17:31.037091+02:00"
+  },
+  {
+    "port": 8803,
+    "pid": 34376,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 server_v029.py --port 8803",
+    "created": "2026-09-30T23:09:31.466994+02:00"
+  },
+  {
+    "port": 8805,
+    "pid": 11432,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 iniciar.py",
+    "created": "2026-10-01T18:10:34.884872+02:00"
+  },
+  {
+    "port": 8807,
+    "pid": 30184,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 iniciar.py --port 8807",
+    "created": "2026-10-02T08:46:08.138237+02:00"
+  },
+  {
+    "port": 8809,
+    "pid": 30176,
+    "command": "\"C:\\Users\\marre\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 iniciar.py --port 8809 --research-network",
+    "created": "2026-10-02T14:30:19.088485+02:00"
+  }
+]

@@ -17,3 +17,5 @@ Servicio actual: `python iniciar.py --port 8809 --research-network`. Consulta RS
 Evidencia local: estudios/conciliacion-20261002/LECTORES_V040.json; n8n-local/supervision_antes_v040.json (reversión), supervision_final_v040.json, execution_v040.log, guard_test.log. No publicar registros completos de n8n ni su carpeta state.
 
 Pendiente: observar siguiente ejecución social, conciliar las últimas diferencias y retirar lectores/servicios legacy de forma controlada; verificar recuperación integrada antes de cerrar OCT-01.
+
+Cierre2026-10-02: servicios legacy retirados, n8n reejecutado con éxito; heartbeat social atendido sin candidato nuevo. Recuperación de129archivos/11SQLite comprobada con código existente. Próximo bloque OCT-02.

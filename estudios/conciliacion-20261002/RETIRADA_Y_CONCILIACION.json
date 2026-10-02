@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-02T19:22:51.082779+00:00",
+  "preserved": [
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\Mrfresh_Trading_Floor_v0.17",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\Mrfresh_Trading_Floor_v0.17_123ac02cee9bc78a18626186d86387cffc7d114509d12b17746fdc919e74434b.json",
+      "files": 12
+    },
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\Mrfresh_Trading_Floor_v0.21",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\Mrfresh_Trading_Floor_v0.21_31b4fc54ea0864fcce800fcd79fe627e369a75e61daa1e40cff394082f4a850c.json",
+      "files": 16
+    },
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\Mrfresh_Trading_Floor_v0.29",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\Mrfresh_Trading_Floor_v0.29_f7c4b50ddbd117248a239be67c96c1f5cb977239f0fc226fa12a32ad7b3ba189.json",
+      "files": 127
+    },
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\Mrfresh_Trading_Floor_v0.30",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\Mrfresh_Trading_Floor_v0.30_1a713036bbe8e9d119ee504487a1774f54bdb8b07d629b7a34f4c0347d060224.json",
+      "files": 127
+    },
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\Mrfresh_Trading_Floor_v0.31",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\Mrfresh_Trading_Floor_v0.31_079de0517aa633e958b9aa912a356c5d599159e4c458d64f3e9a4fee44523488.json",
+      "files": 128
+    },
+    {
+      "source": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto",
+      "manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\producto_0bb5c2ecc00198ae563365998fb428a07afbb0c34f527f415a7cbfc10fdc03f7.json",
+      "files": 129
+    }
+  ],
+  "final_manifest": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\resguardo-local\\manifests\\producto_7a01c617a1fd8518d3e3e49bacb238bbb00f5e2beb378dcc3ff18bb8e85f1936.json",
+  "first": {
+    "inserted_proposals": 0,
+    "inserted_headlines": 0,
+    "variants_archived": 451,
+    "same": 320,
+    "deferred": 0,
+    "new_provenance": 526
+  },
+  "repeat": {
+    "inserted_proposals": 0,
+    "inserted_headlines": 0,
+    "variants_archived": 451,
+    "same": 320,
+    "deferred": 0,
+    "new_provenance": 0
+  },
+  "live_orders_enabled": false
+}
