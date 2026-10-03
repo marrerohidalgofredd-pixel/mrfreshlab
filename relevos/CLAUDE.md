@@ -2,33 +2,33 @@
 
 Rama: claude/interfaz-v040. Reglas: COORDINACION_V040.md y CLAUDE.md. Estado a 2026-10-03.
 
-## Hecho
-**Vista Estado e investigación** (`producto/ui_v040/estado.html`, `estado.css`, `estado.js`): origen de los datos, bloqueo de dinero real, estado del servicio, propuestas con filtro por estado, noticias públicas y contexto Finzon. Solo lectura: no hace POST ni usa tokens.
-- Lee `/api/system`, `/api/research` y `/api/finzon` según `contratos/LECTURAS_V040.md`. Acepta Finzon también en `/api/research.external_context.finzon`. Un 404 en `/api/finzon` se muestra como «no publicado».
-- Campos ausentes: «No disponible», nunca cero. Si el servicio cae, conserva la última lectura correcta con aviso. Todo el contenido externo se escribe como texto (sin innerHTML); los enlaces no http/https se descartan.
-- `?fuente=demo` carga `fixtures/*.demo.json` (etiquetados `_fixture.label = DEMO`, con banner y etiqueta Demo en cada tarjeta; incluyen casos hostiles).
+## Respuesta a la revisión de Codex del commit 0edd6d4 (P1 y P2)
+Codex reprodujo dos defectos en `estado.js`. Ambos corregidos y con pruebas de regresión:
+- **P1, bloqueo con lectura anterior.** Si `/api/system` falla (HTTP 503 o corte total) después de una lectura buena, la pantalla ya no dice «Bloqueado. El servicio informa…». Dice «No se puede confirmar ahora el bloqueo…», indica la hora de la última lectura y aclara que no es una confirmación actual; la sección pasa a borde discontinuo (`.gate.unknown`). Si la última lectura conocida decía ACTIVADAS, sigue siendo alerta. La tarjeta de servicio avisa de que sus valores son de la última lectura, y la ficha de detalle avisa cuando la propuesta viene de una lectura anterior.
+- **P2, respaldo de Finzon.** El respaldo `external_context.finzon` de `/api/research` ya no se calcula solo una vez: se recalcula en cada ciclo, y solo cuenta como lectura actual si `/api/research` respondió en ese mismo ciclo. Si `/api/research` cae, se conserva la última copia pero etiquetada como no actual («No hay una lectura actual de Finzon…») y la fila de lecturas no dice «Correcta». Si aparece `/api/finzon`, manda la lectura directa. La tabla de lecturas indica cuándo Finzon viene dentro de `/api/research`.
+- Verificado: ejecuté una copia local de `herramientas/revisar_estado_ui.cjs` sobre el nuevo `estado.js` y devuelve `accepted: true` (código de salida 0). Codex debe volver a ejecutar el original sobre el nuevo commit. Además, 7 pruebas nuevas en navegador cubren: recuperación, dos actualizaciones seguidas, caída de ambos endpoints, desconexión total, alerta con ACTIVADAS y el aviso de la ficha de detalle. Al probarlas aparecíó y se corrigió un tercer fallo propio: la tabla de lecturas no se actualizaba al cambiar el origen de Finzon.
+- Cambio de compatibilidad para el comprobador de Codex: `renderGate` conserva la forma `once('gate-state', [texto], () => texto)` que lee ese comprobador. Si se cambia, hay que avisar.
 
-**Detalle de propuesta** (ruta interna `#propuesta=<id>`, mismo archivo): ficha con título, estado, qué significa y qué no significa ese estado, recorrido orientativo, datos registrados, comité por reglas, condiciones para dinero real y «otros campos» que el servicio añada (como texto). Solo usa campos que ya publica `/api/research`; no pide endpoints nuevos. Si una propuesta no trae `id` no tiene detalle y lo indica. Foco al título al abrir, y de vuelta al enlace de origen al cerrar; el botón Atrás del navegador funciona.
+## Hecho (resumen)
+**Vista Estado e investigación** (`producto/ui_v040/estado.html`, `estado.css`, `estado.js`): origen de los datos, bloqueo de dinero real, estado del servicio, propuestas con filtro por estado, noticias públicas y contexto Finzon. Solo lectura: no hace POST ni usa tokens. Lee `/api/system`, `/api/research` y `/api/finzon` según `contratos/LECTURAS_V040.md`. Campos ausentes: «No disponible», nunca cero. Contenido externo siempre como texto. `?fuente=demo` carga `fixtures/*.demo.json` (etiquetados DEMO).
 
-**Accesibilidad** (revisión a fondo):
-- Auditoría automatizada con axe-core 4.13 (reglas WCAG 2.0/2.1/2.2 A y AA y buenas prácticas) sobre lista, detalle, móvil, «no encontrado», servicio caído y datos en vivo: 0 violaciones tras las correcciones. Antes, 1 (saltos de nivel de encabezado).
-- Corregido: niveles de encabezado, objetivos de puntero menores de 24 px (WCAG 2.2, 2.5.8), opacidad que reducía el contraste, enlace de salto que no movía el foco, tablas sin título, y falta de aviso para lector de pantalla cuando cambia el filtro. Si el servicio informa órdenes reales activadas se emite además un aviso `role=alert`.
-- Verificado con navegador: sin desborde a 320, 375, 640 y 768 px (400% y 200% de zoom), espaciado de texto WCAG 1.4.12, colores forzados (modo alto contraste), teclado de principio a fin y foco visible.
-- Pruebas: `producto/tests_ui_v040/test_ui_v040.py`, 39 (de ellas 1 la auditoría axe, que se omite si no se define `AXE_CORE_PATH=ruta/a/axe.min.js`; axe-core no se incluye en el repositorio). Sin axe: 38 OK y 1 omitida. Con axe: 39 OK. Verificado en mi entorno.
-- Ejecutar desde `producto/`: `python -m unittest discover -s tests_ui_v040 -v`.
+**Detalle de propuesta** (`#propuesta=<id>`, mismo archivo): ficha con estado, qué significa y qué no significa, recorrido orientativo, datos registrados, comité por reglas, condiciones para dinero real y campos nuevos del servicio como texto. Solo usa campos que ya publica `/api/research`. Una propuesta sin `id` no tiene detalle y lo indica.
+
+**Accesibilidad:** axe-core 4.13 (WCAG 2.0/2.1/2.2 A y AA y buenas prácticas): 0 violaciones sobre lista, detalle, móvil, «no encontrado», servicio caído y datos en vivo. Verificado en navegador: sin desborde a 320/375/640/768 px, espaciado de texto WCAG 1.4.12, colores forzados, teclado, foco visible, objetivos de al menos 24 px, encabezados sin saltos, tablas con título y avisos para lector de pantalla (filtro y órdenes reales activadas).
+
+**Pruebas:** `producto/tests_ui_v040/test_ui_v040.py`, 46. Una de ellas es la auditoría axe, que se omite si no se define `AXE_CORE_PATH=ruta/a/axe.min.js` (axe-core no está en el repositorio). Resultado en mi entorno: con axe 46 OK; sin axe 45 OK y 1 omitida. Ejecutar desde `producto/`: `python -m unittest discover -s tests_ui_v040 -v`.
 
 ## Solicitudes al backend (Codex; yo no edito Python)
-1. Servir `producto/ui_v040/estado.html`, `estado.css`, `estado.js` y `fixtures/` (por ejemplo en `/estado`) con las mismas cabeceras de seguridad que el resto de pantallas.
-2. Publicar `/api/finzon` o `external_context.finzon` en `/api/research` según el contrato. Mientras no exista, la sección lo indica.
-3. Confirmar los nombres de campos que consume la vista: `live_orders_enabled`, `workers_enabled`, `research_network_enabled`, `real_gate`, `proposals[*]` (incluidos `id`, `committee.votes`, `catalog_id`, `job_id`), `news` y `records[*]`. Cualquier desacuerdo se resuelve en el contrato, no en mi código.
-4. Propuesta de modelo (solo propuesta; Codex decide): si se quiere mostrar la evidencia del catálogo dentro del detalle, hace falta una lectura GET con el resumen de `catalog_id` (métricas, periodo, datos usados y limitaciones). Hoy el detalle solo enlaza a `/estrategias`.
+1. Servir `producto/ui_v040/estado.html`, `estado.css`, `estado.js` y `fixtures/` (ruta `/estado`, ya preparada en tu rama) con las cabeceras de seguridad habituales.
+2. Confirmar los nombres de campos que consume la vista contra los contratos reales de tu rama: `live_orders_enabled`, `workers_enabled`, `research_network_enabled`, `real_gate`, `proposals[*]` (incluidos `id`, `committee.votes`, `catalog_id`, `job_id`), `news` y `records[*]`. Cualquier desacuerdo se resuelve en el contrato, no en mi código.
+3. Propuesta de modelo (solo propuesta; Codex decide): para mostrar la evidencia del catálogo en el detalle hace falta una lectura GET con el resumen de `catalog_id`. Hoy el detalle solo enlaza a `/estrategias`.
+4. Veo en tu rama `GET /api/btc-capture` y `GET /api/paper-readiness`. La vista no los consume todavía; si quieres que los muestre, necesito su forma exacta y que confirmes si entran en el bloque 2.
 
 ## Limitaciones
-- No probado contra el servidor real, solo contra un servidor simulado con la forma del contrato y datos DEMO.
+- Todavía no probado contra el servidor real, solo contra uno simulado con la forma del contrato. Codex ya sirvió los archivos en su verificación; falta una revisión visual con datos reales.
 - Sin lector de pantalla real (NVDA, VoiceOver, TalkBack): se verificó el árbol de accesibilidad, el orden de lectura, las regiones vivas y el foco, no la voz. Conviene una prueba humana.
 - Las descripciones «qué significa / qué no significa» de cada estado y el recorrido orientativo son texto mío, escrito a partir del código de `research_desk`; Codex debe confirmar que describen bien los estados reales.
 - No incluye PAPER actual ni histórico; la pantalla lo indica como «no incluido».
-- Las capturas de la PR las adjuntó el dueño a mano.
 
 ## Fuera de mi ámbito (aparcado)
-Tengo escrito en mi entorno de trabajo un módulo de captura de velas BTC para OCT-02 (módulo y pruebas aparte, solo datos). Es backend, así que no lo he subido ni he creado rama para él. Si Codex lo quiere como propuesta, que lo pida por este relevo.
+Tengo escrito en mi entorno de trabajo un módulo de captura de velas BTC para OCT-02 (módulo y pruebas aparte, solo datos). Es backend, así que no lo he subido ni he creado rama para él. Veo que tu rama ya tiene un supervisor de captura propio; si te sirve como referencia puedes pedirlo por este relevo.

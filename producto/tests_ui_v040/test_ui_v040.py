@@ -368,6 +368,106 @@ class BrowserTests(unittest.TestCase):
         page.keyboard.press('Enter')
         page.wait_for_selector('#detail-view:not([hidden])')
         self.assertEqual(page.evaluate('document.activeElement.id'), 'detail-title')
+    # ---- regresiones de la revision de Codex (0edd6d4): P1 bloqueo con lectura anterior, P2 respaldo de Finzon ---
+    def refresh(self, page):
+        page.click('#refresh')
+        page.wait_for_timeout(350)
+
+    def test_p1_last_reading_is_not_a_current_confirmation(self):
+        routes = self.live_routes()
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#proposals article')
+        self.assertTrue(page.inner_text('#gate-state').startswith('Bloqueado.'))
+        self.assertNotIn('unknown', page.get_attribute('#gate-section', 'class'))
+        routes['/api/system'] = (503, {})                    # system cae, research sigue bien
+        self.refresh(page)
+        gate = page.inner_text('#gate-state')
+        self.assertFalse(gate.startswith('Bloqueado.'), gate)
+        self.assertIn('No se puede confirmar ahora el bloqueo', gate)
+        self.assertIn('última lectura', gate)
+        self.assertIn('no es una confirmación actual', gate)
+        self.assertIn('unknown', page.get_attribute('#gate-section', 'class'))
+        self.assertIn('no responde ahora', page.inner_text('#service'))
+        routes['/api/system'] = self.live_routes()['/api/system']   # recupera
+        self.refresh(page)
+        self.assertTrue(page.inner_text('#gate-state').startswith('Bloqueado.'))
+        self.assertNotIn('unknown', page.get_attribute('#gate-section', 'class'))
+
+    def test_p1_total_disconnect_after_a_good_reading(self):
+        routes = self.live_routes()
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#proposals article')
+        self.service.routes = {}
+        self.refresh(page)
+        page.wait_for_selector('#banner:not([hidden])')
+        gate = page.inner_text('#gate-state')
+        self.assertFalse(gate.startswith('Bloqueado.'), gate)
+        self.assertIn('No se puede confirmar ahora el bloqueo', gate)
+        self.assertEqual(page.locator('#proposals article').count(), 10)   # la lista anterior se conserva, con aviso
+
+    def test_p1_last_known_enabled_stays_an_alert_when_service_drops(self):
+        routes = self.live_routes()
+        routes['/api/system'][1]['live_orders_enabled'] = True
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#proposals article')
+        routes['/api/system'] = (503, {})
+        self.refresh(page)
+        gate = page.inner_text('#gate-state')
+        self.assertIn('ACTIVADAS', gate)
+        self.assertIn('No se puede confirmar ahora', gate)
+        self.assertIn('open', page.get_attribute('#gate-section', 'class'))
+
+    def finzon_routes(self, status):
+        routes = self.live_routes()
+        routes['/api/research'][1]['external_context'] = {'finzon': {'status': status, 'running': False, 'mode': 'EXTERNAL_CONTEXT_ONLY', 'live_orders_enabled': False, 'records': {}}}
+        return routes
+
+    def test_p2_finzon_fallback_follows_every_research_refresh(self):
+        routes = self.finzon_routes('FIRST')                      # /api/finzon responde 404
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#finzon dl')
+        self.assertIn('FIRST', page.inner_text('#finzon'))
+        self.assertIn('dentro de /api/research', page.inner_text('#service'))
+        routes['/api/research'] = self.finzon_routes('SECOND')['/api/research']
+        self.refresh(page)
+        self.assertIn('SECOND', page.inner_text('#finzon'))
+        self.assertNotIn('FIRST', page.inner_text('#finzon'))
+        routes['/api/research'] = self.finzon_routes('THIRD')['/api/research']
+        self.refresh(page)
+        self.assertIn('THIRD', page.inner_text('#finzon'))
+
+    def test_p2_stale_research_copy_is_never_shown_as_a_current_reading(self):
+        routes = self.finzon_routes('FIRST')
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#finzon dl')
+        routes['/api/research'] = (503, {})                       # caen research y finzon a la vez
+        self.refresh(page)
+        text = page.inner_text('#finzon')
+        self.assertIn('FIRST', text)                              # se conserva la ultima copia...
+        self.assertIn('No hay una lectura actual de Finzon', text)   # ...pero etiquetada como no actual
+        status = page.locator('#service tr', has_text='/api/finzon').inner_text()
+        self.assertNotIn('Correcta', status)
+        routes['/api/research'] = self.finzon_routes('SECOND')['/api/research']   # recuperacion
+        self.refresh(page)
+        self.assertIn('SECOND', page.inner_text('#finzon'))
+        self.assertNotIn('No hay una lectura actual', page.inner_text('#finzon'))
+
+    def test_p2_direct_finzon_endpoint_wins_when_it_appears(self):
+        routes = self.finzon_routes('FROM_RESEARCH')
+        page = self.open('', routes=routes)
+        page.wait_for_selector('#finzon dl')
+        routes['/api/finzon'] = (200, {'status': 'DIRECT', 'running': False, 'mode': 'EXTERNAL_CONTEXT_ONLY', 'live_orders_enabled': False, 'records': {}})
+        self.refresh(page)
+        self.assertIn('DIRECT', page.inner_text('#finzon'))
+        self.assertNotIn('dentro de /api/research', page.locator('#service tr', has_text='/api/finzon').inner_text())
+
+    def test_detail_says_when_it_shows_an_older_reading(self):
+        routes = self.live_routes()
+        page = self.detail('demo-01', query='', routes=routes)
+        routes['/api/research'] = (503, {})
+        self.refresh(page)
+        self.assertIn('última lectura correcta', page.inner_text('#detail-view'))
+
 
     # ---- accesibilidad ----------------------------------------------------------------------
     READY = '#list-view:not([hidden]) #proposals article, #detail-view:not([hidden]) #detail-title'

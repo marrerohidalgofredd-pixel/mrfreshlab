@@ -95,3 +95,4 @@ main:focus{outline:none}
 .card .meta a,.d-table a,.card h4 a{display:inline-block;min-height:24px;padding-block:3px;line-height:1.4}
 .detail-link{display:inline-flex!important;align-items:center;min-height:44px!important;font-weight:600}
 .banner a{display:inline-block;min-height:24px;line-height:24px}
+.gate.unknown{border-style:dashed;border-color:var(--warn)}
