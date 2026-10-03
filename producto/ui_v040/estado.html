@@ -26,9 +26,11 @@
   </div>
 </header>
 
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
 <div id="banner" class="banner" role="status" hidden></div>
 
 <main id="principal" class="wrap">
+<div id="list-view">
   <section aria-labelledby="h-origen" class="block">
     <h2 id="h-origen">Origen de los datos</h2>
     <ul id="origins" class="origins"></ul>
@@ -59,6 +61,8 @@
     <h3>Contexto del proveedor Finzon</h3>
     <div id="finzon"></div>
   </section>
+</div>
+<section id="detail-view" aria-labelledby="detail-title" hidden></section>
 </main>
 
 <footer class="wrap foot">

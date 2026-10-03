@@ -25,7 +25,7 @@ const TONES = {positive_words: 'Palabras de subida', negative_words: 'Palabras d
 const $ = id => document.getElementById(id);
 const state = {system: blank(), research: blank(), finzon: blank()};
 const lastKey = {};
-let filter = 'ALL', busy = false;
+let filter = 'ALL', busy = false, openerId = null, routed = false, wasDetail = false;
 
 function blank() { return {ok: false, data: null, lastData: null, lastOkAt: null, error: null, missing: false}; }
 
@@ -114,6 +114,7 @@ function once(id, value, build) {          // solo reconstruye si el contenido c
 }
 function renderAll() {
   renderBanner(); renderOrigins(); renderGate(); renderService(); renderResearch(); renderSources();
+  renderRoute(!routed); routed = true;
   for (const id of ['service-section', 'research-section', 'sources-section']) $(id).setAttribute('aria-busy', 'false');
   const ok = ['system', 'research'].filter(k => state[k].ok).length;
   $('updated').textContent = ok === 2 ? 'Última lectura correcta: ' + new Date().toLocaleTimeString('es-ES')
@@ -201,7 +202,14 @@ function proposalCard(p) {
     votes.length ? h('ul', {class: 'votes', 'aria-label': 'Votos del comité por reglas'}, votes.map(v => h('li', null, (v.pass === true ? 'Aprobó' : v.pass === false ? 'Rechazó' : 'Sin voto') + ' · ' + txt(v.role) + ': ' + txt(v.reason)))) : null,
     h('p', {class: 'meta'}, url ? h('a', {href: url, target: '_blank', rel: 'noreferrer noopener'}, 'Consultar la fuente (se abre en otra pestaña)') : 'Fuente: enlace no válido o no disponible'),
     has(p.catalog_id) ? h('p', {class: 'meta'}, h('a', {href: '/estrategias'}, 'Ver evidencia en el catálogo')) : null,
-    has(p.job_id) ? h('p', {class: 'meta'}, 'Prueba: ' + txt(p.job_id)) : null);
+    has(p.job_id) ? h('p', {class: 'meta'}, 'Prueba: ' + txt(p.job_id)) : null,
+    has(p.id) ? h('p', {class: 'meta'}, detailLink(p)) : h('p', {class: 'meta'}, 'Detalle no disponible: la propuesta no trae identificador.'));
+}
+function detailLink(p) {
+  const id = String(p.id);
+  const a = h('a', {href: '#propuesta=' + encodeURIComponent(id), class: 'detail-link', 'data-pid': id}, 'Ver detalle de «' + clip(txt(p.title), 60) + '»');
+  a.addEventListener('click', () => { openerId = id; });
+  return a;
 }
 function renderResearch() {
   const res = show('research');
@@ -277,6 +285,113 @@ function renderFinzon() {
     ];
   });
 }
+
+// --- detalle de propuesta (solo con los campos que publica /api/research) ---------------------------
+const MEANING = {
+  INBOX: ['Está registrada y todavía no se ha revisado.', 'No está aprobada ni probada.'],
+  NEEDS_REVIEW: ['Una persona debe comprobar que la fuente dice lo que afirma el título.', 'El contenido de la fuente no está verificado.'],
+  NEEDS_IMPLEMENTATION: ['Las reglas todavía no se pueden probar porque falta desarrollarlas.', 'No hay resultados de pruebas.'],
+  NEEDS_DATA: ['Faltan datos validados del mercado o del símbolo para poder probarla.', 'No se ha probado con datos.'],
+  PAPER_QUEUED: ['Está en cola o en prueba en modo PAPER.', 'No significa que sea rentable ni que opere con dinero.'],
+  PAPER_STOPPED: ['La prueba se detuvo antes de terminar.', 'No hay conclusión sobre la propuesta.'],
+  COMMITTEE_REVIEW: ['Superó las pruebas automáticas y espera la revisión de una persona.', 'No demuestra que vaya a funcionar en el futuro.'],
+  REJECTED: ['Los controles automáticos la descartaron.', 'No avanza en el recorrido.'],
+  REAL_AREA_BLOCKED: ['Hay un expediente preparado para revisión.', 'El área de dinero real sigue bloqueada: no se puede operar.'],
+  ERROR: ['Falló al procesarse.', 'No hay un resultado fiable: hay que revisarla.']
+};
+const FLOW = ['INBOX', 'NEEDS_REVIEW', 'NEEDS_IMPLEMENTATION', 'NEEDS_DATA', 'PAPER_QUEUED', 'COMMITTEE_REVIEW', 'REAL_AREA_BLOCKED'];
+const KNOWN = new Set(['id', 'title', 'state', 'reason', 'url', 'market', 'symbol', 'created_at', 'reviewed', 'job_id', 'catalog_id', 'committee']);
+
+function routeId() {
+  const m = /^#propuesta=(.*)$/.exec(location.hash);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return ''; }
+}
+function whenFull(iso) {
+  const ms = typeof iso === 'string' ? Date.parse(iso) : NaN;
+  if (Number.isNaN(ms)) return h('span', null, NO);
+  return h('time', {datetime: new Date(ms).toISOString()}, new Date(ms).toLocaleString('es-ES') + ' (' + ageText(ms) + ')');
+}
+function row(name, value) { return h('tr', null, h('th', {scope: 'row'}, name), h('td', null, value)); }
+function detailNodes(p, matches, res) {
+  const [label, cls] = STATES[p.state] || [txt(p.state), 's-neutral'];
+  const meaning = MEANING[p.state];
+  const url = safeUrl(p.url);
+  const votes = p.committee && Array.isArray(p.committee.votes) ? p.committee.votes : [];
+  const yes = votes.filter(v => v && v.pass === true).length, no = votes.filter(v => v && v.pass === false).length;
+  const extra = Object.entries(p).filter(([k]) => !KNOWN.has(k));
+  const gate = res && Array.isArray(res.real_gate) ? res.real_gate : null;
+  const inFlow = FLOW.includes(p.state);
+  return [
+    h('a', {href: '#research-section', class: 'back'}, '← Volver a la lista de propuestas'),
+    h('h2', {id: 'detail-title', tabindex: '-1'}, txt(p.title)),
+    h('p', {class: 'd-state ' + cls}, tag('local'), label),
+    h('p', {class: 'd-warn'}, 'Esta ficha dice en qué punto está la propuesta. No indica rentabilidad, no es una recomendación y no autoriza a operar.'),
+    matches > 1 ? h('p', {class: 'notice warn'}, 'Atención: el servicio envió ' + matches + ' propuestas con este mismo identificador. Se muestra la primera.') : null,
+    h('section', {class: 'd-block', 'aria-labelledby': 'd-mean'}, h('h3', {id: 'd-mean'}, 'Qué significa este estado'),
+      meaning ? h('div', {class: 'mean'}, h('div', null, h('strong', null, 'Significa'), meaning[0]), h('div', null, h('strong', null, 'No significa'), meaning[1]))
+        : h('p', {class: 'notice'}, 'Estado no reconocido por esta pantalla: se muestra tal como lo informa el servicio (' + txt(p.state) + ').')),
+    h('section', {class: 'd-block', 'aria-labelledby': 'd-flow'}, h('h3', {id: 'd-flow'}, 'Recorrido orientativo'),
+      h('ol', {class: 'flow'}, FLOW.map(k => h('li', {'aria-current': k === p.state ? 'step' : null}, STATES[k][0] + (k === p.state ? ' (actual)' : '')))),
+      h('p', {class: 'muted'}, inFlow ? 'Es una guía: no toda propuesta pasa por todos los pasos y el orden real lo decide el servicio.'
+        : 'Fuera del recorrido: este estado no corresponde a un paso normal del avance (' + label + ').')),
+    h('section', {class: 'd-block', 'aria-labelledby': 'd-data'}, h('h3', {id: 'd-data'}, 'Datos registrados'),
+      h('div', {class: 'scroll'}, h('table', {class: 'd-table'}, h('tbody', null,
+        row('Identificador', txt(p.id)),
+        row('Mercado', txt(p.market)),
+        row('Símbolo', txt(p.symbol)),
+        row('Registrada', whenFull(p.created_at)),
+        row('Fuente revisada por una persona', boolText(p.reviewed, 'Sí', 'No')),
+        row('Motivo informado', has(p.reason) ? txt(p.reason) : NO),
+        row('Prueba (job)', txt(p.job_id)),
+        row('Evidencia', has(p.catalog_id) ? h('span', null, 'Registro ' + txt(p.catalog_id) + ' · ', h('a', {href: '/estrategias'}, 'abrir el catálogo')) : NO),
+        row('Fuente', url ? h('a', {href: url, target: '_blank', rel: 'noreferrer noopener'}, 'Consultar la fuente (se abre en otra pestaña)') : 'Enlace no válido o no disponible'))))),
+    h('section', {class: 'd-block', 'aria-labelledby': 'd-com'}, h('h3', {id: 'd-com'}, 'Comité por reglas'),
+      votes.length ? [h('p', null, yes + ' a favor, ' + no + ' en contra' + (votes.length - yes - no ? ', ' + (votes.length - yes - no) + ' sin voto claro' : '') + '.'),
+        h('ul', {class: 'votes', 'aria-label': 'Votos del comité por reglas'}, votes.map(v => h('li', null, (v && v.pass === true ? 'A favor' : v && v.pass === false ? 'En contra' : 'Sin voto claro') + ' · ' + txt(v && v.role) + ': ' + txt(v && v.reason))))]
+        : h('p', {class: 'notice'}, 'Sin votos registrados.'),
+      h('p', {class: 'muted'}, 'Un comité por reglas no es una aprobación para operar.')),
+    h('section', {class: 'd-block', 'aria-labelledby': 'd-real'}, h('h3', {id: 'd-real'}, 'Para operar con dinero real'),
+      gate && gate.length ? h('ul', null, gate.map(g => h('li', null, txt(g)))) : h('p', {class: 'notice'}, 'Condiciones para operar en real: ' + NO)),
+    extra.length ? h('section', {class: 'd-block', 'aria-labelledby': 'd-extra'}, h('h3', {id: 'd-extra'}, 'Otros campos enviados por el servicio'),
+      h('p', {class: 'muted'}, 'Esta pantalla no los interpreta; se muestran como texto.'),
+      h('details', null, h('summary', null, 'Ver ' + extra.length + (extra.length === 1 ? ' campo' : ' campos')), h('pre', null, clip(JSON.stringify(Object.fromEntries(extra), null, 2), 4000)))) : null
+  ];
+}
+function renderDetail(id) {
+  const res = show('research'), list = res && Array.isArray(res.proposals) ? res.proposals : null;
+  const matches = list ? list.filter(x => x && has(x.id) && String(x.id) === id) : [];
+  const key = [id, matches[0] || null, matches.length, res && res.real_gate, state.research.ok, state.research.error, !!res];
+  once('detail-view', key, () => {
+    const back = h('a', {href: '#research-section', class: 'back'}, '← Volver a la lista de propuestas');
+    if (!res) return [back, h('h2', {id: 'detail-title', tabindex: '-1'}, 'Detalle de propuesta'), h('p', {class: 'notice'}, state.research.error ? 'No se pudo leer la propuesta: ' + state.research.error : 'Leyendo el servicio…')];
+    if (!matches.length) return [back, h('h2', {id: 'detail-title', tabindex: '-1'}, 'Propuesta no encontrada'),
+      h('p', {class: 'notice'}, list ? 'El servicio no tiene ahora ninguna propuesta con ese identificador. Puede haberse eliminado o el enlace ser incorrecto.' : 'Propuestas: ' + NO)];
+    return detailNodes(matches[0], matches.length, res);
+  });
+}
+function renderRoute(moveFocus) {
+  const id = routeId(), isDetail = id !== null;
+  $('list-view').hidden = isDetail;
+  $('detail-view').hidden = !isDetail;
+  document.title = isDetail ? 'Detalle de propuesta · MRFRESHlab' : 'MRFRESHlab · Estado e investigación';
+  if (isDetail) renderDetail(id);
+  if (!moveFocus) { wasDetail = isDetail; return; }
+  if (isDetail) {
+    const title = $('detail-title');
+    if (title) title.focus();
+    $('announce').textContent = 'Detalle de propuesta abierto: ' + (title ? title.textContent : '');
+    window.scrollTo(0, 0);
+  } else if (wasDetail) {
+    const opener = openerId && [...document.querySelectorAll('a.detail-link')].find(a => a.getAttribute('data-pid') === openerId);
+    const target = opener || $('h-inv');
+    if (target === $('h-inv')) target.setAttribute('tabindex', '-1');
+    target.focus();
+    $('announce').textContent = 'Lista de propuestas';
+  }
+  wasDetail = isDetail;
+}
+window.addEventListener('hashchange', () => renderRoute(true));
 
 $('refresh').addEventListener('click', () => { load(); });
 setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
