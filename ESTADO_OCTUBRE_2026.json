@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 19,
-  "updated_at": "2026-10-03T15:07:15.1579484+02:00",
+  "revision": 20,
+  "updated_at": "2026-10-03T16:05:35.2774040+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Revisar entrega Claude9e0f8b1 y hallazgos previos; avanzar costes/conversión/reglas de PAPER. n8n lector actualizado manual, sin programación innecesaria.",
+  "next_action": "Avanzar costes/conversión/reglas PAPER en rama Codex; Claude corrige P1/P2 reproducidos en0edd6d4. Reejecutar comprobador al llegar nuevo commit.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -315,6 +315,14 @@
       "work": "Backend8809 actualizado y lector n8n ejecutado con diagnóstico correcto; 5 casos guardia. Decisión arquitectura n8n opcional y motores sin IA.",
       "evidence": [
         "desarrollo-codex/estudios/captura-btc/N8N_DIAGNOSTICO_20261003.json"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T16:05:35.2774040+02:00",
+      "work": "Revisión Claude0edd6d4: 6 estáticas OK,33 navegador omitidas,2 fallos reproducidos en Node. Sin integración.",
+      "evidence": [
+        "desarrollo-codex/estudios/revision-ui/REVISION_0edd6d4.md"
       ],
       "tokens_actual": null
     }

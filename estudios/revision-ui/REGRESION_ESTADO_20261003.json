@@ -1,0 +1,16 @@
+{
+  "revision": "0edd6d48e08c91de28684d10643b94f397a0cc20",
+  "method": "Node VM, source data flow with minimal DOM; not browser QA",
+  "ui_modified": false,
+  "partial_system_failure": {
+    "system_ok": false,
+    "gate": "Bloqueado. El servicio informa que las órdenes reales están desactivadas.",
+    "passes": false
+  },
+  "finzon_refresh": {
+    "expected": "SECOND",
+    "actual": "FIRST",
+    "passes": false
+  },
+  "accepted": false
+}

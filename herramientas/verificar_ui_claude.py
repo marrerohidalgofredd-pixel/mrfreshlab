@@ -17,12 +17,18 @@ from ui_routes import ASSETS
 
 
 def main():
-    report = {'revision': REV, 'ui_files_modified': False, 'network_workers': False}
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--revision', default=REV)
+    args = parser.parse_args()
+    revision = subprocess.check_output(['git', '-c', f'safe.directory={REPO.as_posix()}',
+                                       '-C', str(REPO), 'rev-parse', '--verify', args.revision + '^{commit}'], text=True).strip()
+    report = {'revision': revision, 'ui_files_modified': False, 'network_workers': False}
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         for name in [f'ui_v040/{name}' for name in ASSETS] + ['tests_ui_v040/test_ui_v040.py']:
             data = subprocess.check_output(['git', '-c', f'safe.directory={REPO.as_posix()}',
-                                           '-C', str(REPO), 'show', f'{REV}:producto/{name}'])
+                                           '-C', str(REPO), 'show', f'{revision}:producto/{name}'])
             target = root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
@@ -53,7 +59,7 @@ def main():
                 server.shutdown()
                 server.server_close()
                 thread.join()
-    output = REPO / 'estudios/revision-ui/VERIFICACION_20261003.json'
+    output = REPO / f'estudios/revision-ui/VERIFICACION_{revision[:12]}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))
