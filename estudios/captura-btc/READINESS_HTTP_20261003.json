@@ -1,0 +1,9 @@
+{
+  "runtime_8809_reloaded": false,
+  "log": "producto/pruebas_readiness_http.log",
+  "version": "0.40 desarrollo",
+  "date": "2026-10-03T11:59:16.2445339+02:00",
+  "route": "/api/paper-readiness",
+  "tests_passed": 264,
+  "new_http_tests": 4
+}

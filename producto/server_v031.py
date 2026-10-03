@@ -19,6 +19,7 @@ from research_desk import ResearchDesk
 from news_context import NewsContext
 from finzon_context import FinzonContext
 from btc_capture import capture_status
+from paper_readiness import assess as assess_paper_readiness
 from ui_routes import response as ui_response
 from experiment_queue import ExperimentQueue
 from evidence_export import export_bundle
@@ -119,6 +120,8 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
                 return self.send_body(200,'application/json',json.dumps(finzon.snapshot(),ensure_ascii=False,allow_nan=False).encode())
             if route=='/api/btc-capture':
                 return self.send_body(200,'application/json',json.dumps(capture_status(path.parent/'current_btc/observations.db'),ensure_ascii=False,allow_nan=False).encode())
+            if route=='/api/paper-readiness':
+                return self.send_body(200,'application/json',json.dumps(assess_paper_readiness(path.parent/'current_btc'),ensure_ascii=False,allow_nan=False).encode())
             if route in ('/health', '/api/system', '/sistema'):
                 info = {**self.server.identity,'btc_capture':capture_status(path.parent/'current_btc/observations.db')}
                 data = render_status(info) if route == '/sistema' else json.dumps(info, ensure_ascii=False)
