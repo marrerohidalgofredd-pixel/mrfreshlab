@@ -22,6 +22,7 @@ def workflow(root, port=8809):
            node('Validar instancia','if',{'conditions':{'boolean':[{'value1':condition,'operation':'equal','value2':True}]},'combineOperation':'all'},480),
            http('Replay histórico, no mercado actual','/api/cycle',720),
            http('Investigación pendiente de revisión','/api/research',960),
+           http('Diagnóstico PAPER actual, no autorización','/api/paper-readiness',1200),
            node('Detener por instancia incorrecta','stopAndError',{'errorMessage':'La instancia no coincide con MRFRESHlab local PAPER_ONLY. No consultar otra versión automáticamente.'},720,240)]
     def edge(name):return {'node':name,'type':'main','index':0}
     return {'id':'mrfreshPaperStatus','name':'MRFRESHlab — lectura unificada de investigación e histórico',
@@ -30,7 +31,8 @@ def workflow(root, port=8809):
                 'Consultar manualmente':{'main':[[edge('Identidad del servicio')]]},
                 'Identidad del servicio':{'main':[[edge('Validar instancia')]]},
                 'Validar instancia':{'main':[[edge('Replay histórico, no mercado actual')],[edge('Detener por instancia incorrecta')]]},
-                'Replay histórico, no mercado actual':{'main':[[edge('Investigación pendiente de revisión')]]}}}
+                'Replay histórico, no mercado actual':{'main':[[edge('Investigación pendiente de revisión')]]},
+                'Investigación pendiente de revisión':{'main':[[edge('Diagnóstico PAPER actual, no autorización')]]}}}
 
 
 if __name__=='__main__':

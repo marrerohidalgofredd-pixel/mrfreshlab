@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 18,
-  "updated_at": "2026-10-03T11:58:48.1566493+02:00",
+  "revision": 19,
+  "updated_at": "2026-10-03T15:07:15.1579484+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Reinicio controlado de8809 para cargar API paper-readiness; conectar lector n8n con identidad y cambios/fallos. Costes y veto operativo siguen pendientes.",
+  "next_action": "Revisar entrega Claude9e0f8b1 y hallazgos previos; avanzar costes/conversión/reglas de PAPER. n8n lector actualizado manual, sin programación innecesaria.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -307,6 +307,14 @@
       "work": "API paper-readiness implementada y contrato publicado para revisión; proceso8809 aún no recargado.",
       "evidence": [
         "desarrollo-codex/contratos/PAPER_DIAGNOSTICO_V040.md"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T15:07:15.1579484+02:00",
+      "work": "Backend8809 actualizado y lector n8n ejecutado con diagnóstico correcto; 5 casos guardia. Decisión arquitectura n8n opcional y motores sin IA.",
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/N8N_DIAGNOSTICO_20261003.json"
       ],
       "tokens_actual": null
     }

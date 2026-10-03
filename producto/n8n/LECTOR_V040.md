@@ -19,3 +19,8 @@ Evidencia local: estudios/conciliacion-20261002/LECTORES_V040.json; n8n-local/su
 Pendiente: observar siguiente ejecución social, conciliar las últimas diferencias y retirar lectores/servicios legacy de forma controlada; verificar recuperación integrada antes de cerrar OCT-01.
 
 Cierre2026-10-02: servicios legacy retirados, n8n reejecutado con éxito; heartbeat social atendido sin candidato nuevo. Recuperación de129archivos/11SQLite comprobada con código existente. Próximo bloque OCT-02.
+
+## 2026-10-03 — diagnóstico actual conectado
+El mismo flujo manual mrfreshPaperStatus añade GET /api/paper-readiness después de investigación. Backend8809 actualizado (PID39808), identidad conservada, RSS habilitado y trabajadores deshabilitados. La ejecución real de n8n terminó success y devolvió DIAGNOSTIC_ONLY, paper_ready=false y seis bloqueos. Cinco casos de expresión de identidad comprobados, incluidos identidad incorrecta, booleano como texto, permiso real true y campos ausentes.
+Reversión: n8n-local/supervision_antes_diagnostico.json. Configuración vigente supervision.json. Evidencia sanitizada estudios/captura-btc/N8N_DIAGNOSTICO_20261003.json. Registros completos solo locales. No tareas periódicas ni avisos externos nuevos.
+Decisión: n8n es apoyo opcional para programación y notificaciones; el motor de datos, validación y riesgo permanece en Python. No duplicar controles del ejecutor ni depender de n8n para autorizar operaciones. No mantener comprobaciones periódicas sin una captura sostenida que supervisar. Usar conectores existentes cuando aporten valor, sin instalar ni ampliar permisos por rutina.
