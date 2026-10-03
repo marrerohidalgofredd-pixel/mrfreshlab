@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 21,
-  "updated_at": "2026-10-03T18:42:00.1350893+02:00",
+  "revision": 22,
+  "updated_at": "2026-10-03T22:18:01.2109852+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Retomar dimensionamiento PAPER en borrador (8 pruebas); revisar validación temporal y completar contrato/fuentes. Preparación Vercel registrada; desplegar cuando se solicite, tras adaptación y verificación de cuenta/destino.",
+  "next_action": "Preparar libro persistente de riesgo PAPER y reservas atómicas; verificar fuentes de tarifas/FX y reglas antes de integración del dimensionamiento. Revisión UI de Claude pendiente.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -333,6 +333,15 @@
         "DESPLIEGUE_VERCEL.md"
       ],
       "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T22:18:01.2109852+02:00",
+      "work": "Dimensionamiento de escenarios BTC spot completado y documentado; sin ejecución ni fuentes operativas verificadas.",
+      "tests_passed": 276,
+      "evidence": [
+        "desarrollo-codex/contratos/PAPER_DIMENSIONAMIENTO_V040.md",
+        "desarrollo-codex/estudios/captura-btc/DIMENSIONAMIENTO_20261003.json"
+      ]
     }
   ],
   "session_20261002": {
@@ -347,10 +356,10 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-03T18:42:00.1350893+02:00",
+    "checked_at": "2026-10-03T22:18:01.2109852+02:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": false,
-    "action": "No es necesario reiniciar por la preparación documental Vercel.",
+    "action": "Sin necesidad de reiniciar: módulo puro aún no conectado al servicio.",
     "required_for_current_changes": false
   },
   "finzon": {

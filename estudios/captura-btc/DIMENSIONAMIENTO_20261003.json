@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-03T22:18:01.2109852+02:00",
+  "version": "0.40-development",
+  "model": "btc-spot-eur-costs-1",
+  "targeted_tests_passed": 12,
+  "full_suite_tests_passed": 276,
+  "full_suite_seconds": 43.461,
+  "log_sha256": "7D625A1BE8A33F04F54EE01C1472338634B907813845B932A01FB117C21EB0D8",
+  "execution_eligible": false,
+  "assumptions_verified": false,
+  "live_orders_enabled": false
+}
