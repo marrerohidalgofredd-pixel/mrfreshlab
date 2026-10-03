@@ -156,6 +156,8 @@ function renderGate() {
     : live === true ? 'Atención: el servicio informa órdenes reales activadas. Revísalo de inmediato.'
     : 'No se puede confirmar el bloqueo: el servicio no ha informado de este dato.';
   once('gate-state', [stateText], () => stateText);
+  if (live === true && !lastKey.alerted) { lastKey.alerted = true; $('alert').textContent = stateText; }
+  else if (live !== true && lastKey.alerted) { lastKey.alerted = false; $('alert').textContent = ''; }
   once('gate-list', [gate], () => gate && gate.length ? gate.map(g => h('li', null, txt(g))) : h('li', null, 'Condiciones para operar en real: ' + NO));
 }
 function tile(name, value, opts = {}) {
@@ -184,16 +186,16 @@ function renderService() {
       tile('Puerto', txt(sys.port)),
       tile('Carpeta de datos', txt(sys.data_root))));
     out.push(h('h3', null, 'Lecturas'));
-    out.push(h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Origen'), h('th', {scope: 'col'}, 'Estado'), h('th', {scope: 'col'}, 'Último dato correcto'))), h('tbody', null, connectionRows()))));
+    out.push(h('div', {class: 'scroll'}, h('table', null, h('caption', {class: 'sr'}, 'Estado de cada lectura del servicio'), h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Origen'), h('th', {scope: 'col'}, 'Estado'), h('th', {scope: 'col'}, 'Último dato correcto'))), h('tbody', null, connectionRows()))));
     return out;
   });
 }
-function proposalCard(p) {
+function proposalCard(p) {  // vive bajo el h2 «Investigación»: su titular es un h3
   const [label, cls] = STATES[p.state] || [txt(p.state), 's-neutral'];
   const url = safeUrl(p.url);
   const votes = p.committee && Array.isArray(p.committee.votes) ? p.committee.votes : [];
   return h('article', {class: cardClass('local')},
-    h('h4', null, txt(p.title)),
+    h('h3', null, txt(p.title)),
     h('p', {class: 'state ' + cls}, label),
     h('p', null, has(p.reason) ? txt(p.reason) : 'Motivo: ' + NO),
     h('p', {class: 'meta'}, tag('local'), txt(p.market), ' · ', txt(p.symbol)),
@@ -230,7 +232,7 @@ function renderResearch() {
 }
 function chip(value, label) {
   const b = h('button', {type: 'button', 'aria-pressed': String(filter === value)}, label);
-  b.addEventListener('click', () => { filter = value; lastKey.filters = lastKey.proposals = null; renderResearch(); const again = [...document.querySelectorAll('#filters button')].find(x => x.textContent === label); if (again) again.focus(); });
+  b.addEventListener('click', () => { filter = value; lastKey.filters = lastKey.proposals = null; renderResearch(); const n = document.querySelectorAll('#proposals article').length; $('announce').textContent = n + (n === 1 ? ' propuesta mostrada.' : ' propuestas mostradas.'); const again = [...document.querySelectorAll('#filters button')].find(x => x.textContent === label); if (again) again.focus(); });
   return b;
 }
 function renderSources() {
@@ -241,7 +243,7 @@ function renderSources() {
     const heads = Array.isArray(news.headlines) ? news.headlines.slice(0, 12) : [];
     return [
       has(news.note) ? h('p', {class: 'muted'}, txt(news.note)) : null,
-      sources.length ? h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Fuente'), h('th', {scope: 'col'}, 'Consulta'), h('th', {scope: 'col'}, 'Última consulta'))),
+      sources.length ? h('div', {class: 'scroll'}, h('table', null, h('caption', {class: 'sr'}, 'Estado de consulta de cada fuente de noticias'), h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Fuente'), h('th', {scope: 'col'}, 'Consulta'), h('th', {scope: 'col'}, 'Última consulta'))),
         h('tbody', null, sources.map(([name, v]) => h('tr', null, h('td', null, name), h('td', null, v && v.ok === true ? 'Correcta' : v && v.ok === false ? 'Con error' : NO), h('td', null, when(v && v.at))))))) : null,
       h('div', {class: 'list', style: null}, heads.map(n => {
         const url = safeUrl(n.url);
@@ -336,7 +338,7 @@ function detailNodes(p, matches, res) {
       h('p', {class: 'muted'}, inFlow ? 'Es una guía: no toda propuesta pasa por todos los pasos y el orden real lo decide el servicio.'
         : 'Fuera del recorrido: este estado no corresponde a un paso normal del avance (' + label + ').')),
     h('section', {class: 'd-block', 'aria-labelledby': 'd-data'}, h('h3', {id: 'd-data'}, 'Datos registrados'),
-      h('div', {class: 'scroll'}, h('table', {class: 'd-table'}, h('tbody', null,
+      h('div', {class: 'scroll'}, h('table', {class: 'd-table'}, h('caption', {class: 'sr'}, 'Datos registrados de la propuesta'), h('tbody', null,
         row('Identificador', txt(p.id)),
         row('Mercado', txt(p.market)),
         row('Símbolo', txt(p.symbol)),
