@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-10-03T22:34:46.4810556+02:00",
+  "identity": "d89d601a145524a4",
+  "pid": 2412,
+  "before": {
+    "state": "NOT_INITIALIZED",
+    "mode": "PAPER_RESERVATION_TEST_ONLY",
+    "execution_eligible": false,
+    "live_orders_enabled": false
+  },
+  "after": {
+    "book_id": "local-synthetic-eur50-v1",
+    "realized_equity_cents": 5000,
+    "halted": false,
+    "mode": "PAPER_RESERVATION_TEST_ONLY",
+    "reserved_risk_cents": 0,
+    "reserved_cash_cents": 0,
+    "available_risk_cents": 500,
+    "per_trade_cap_cents": 50,
+    "available_cash_cents": 5000,
+    "execution_eligible": false,
+    "live_orders_enabled": false,
+    "state": "READY_FOR_SCENARIOS"
+  },
+  "tests_passed": 293,
+  "full_suite_seconds": 48.88,
+  "log_sha256": "9B4F160F35C278B5B2B074102D2FAC260CA4462D973DEC3D9C29199B1D60AD44",
+  "live_orders_enabled": false
+}

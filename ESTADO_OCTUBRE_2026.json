@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 24,
-  "updated_at": "2026-10-03T22:29:32.8053724+02:00",
+  "revision": 25,
+  "updated_at": "2026-10-03T22:36:30.0330151+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Preparar valoración de posiciones abiertas y conciliación/transiciones del ejecutor PAPER; verificar costes/FX. Dimensionamiento y reservas con pérdidas ya integrados entre módulos técnicos, servicio aún no conectado.",
+  "next_action": "Completar fuentes costes/FX, valoración de posiciones abiertas y ejecutor PAPER actual con conciliación. Circuito HTTP de stop sintético ya conectado y cargado en8809.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -358,6 +358,14 @@
       "evidence": [
         "desarrollo-codex/estudios/captura-btc/RIESGO_PERSISTENTE_20261003.json"
       ]
+    },
+    {
+      "date": "2026-10-03T22:36:30.0330151+02:00",
+      "work": "Riesgo conectado al servicio mediante escenarios sintéticos; backend reiniciado e inicialización verificada.",
+      "tests_passed": 293,
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/RIESGO_HTTP_20261003.json"
+      ]
     }
   ],
   "session_20261002": {
@@ -372,10 +380,10 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-03T22:29:32.8053724+02:00",
+    "checked_at": "2026-10-03T22:36:30.0330151+02:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": false,
-    "action": "Sin recarga: integración entre módulos técnicos, no servicio.",
+    "action": "No requiere recarga: backend actualizado, PID2412.",
     "required_for_current_changes": false
   },
   "finzon": {

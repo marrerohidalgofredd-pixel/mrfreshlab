@@ -29,6 +29,7 @@ from campaign_gap import create_expanded
 from temporal_validation import assess as temporal_assess, render as temporal_render
 from office_replay import replay_world
 from paper_cycle import PaperCycle
+from paper_risk_service import PaperRiskService
 
 ROOT = Path(__file__).resolve().parent
 
@@ -36,6 +37,7 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
     if source not in ('local', 'demo'):
         raise ValueError('Fuente desconocida')
     path = Path(db_path) if db_path else ROOT / 'data' / ('local_memory.db' if source == 'local' else 'demo_memory.db')
+    paper_risk = PaperRiskService(path.parent)
     desk = news = queue = None
     class Handler(BaseHTTPRequestHandler):
         def valid_host(self):
@@ -55,7 +57,13 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
                 route=urlparse(self.path).path
                 with lock:
                     if route.startswith('/api/cycle/') and body['source']!='local':raise ValueError('El replay usa su base histórica local')
-                    if route=='/api/finzon/refresh':
+                    if route in ('/api/paper-risk/initialize','/api/paper-risk/run-scenario'):
+                        if body['source']!='local' or source!='local':raise ValueError('Servicio y fuente local requeridos')
+                        if route.endswith('initialize'):
+                            result=paper_risk.initialize()
+                        else:
+                            result=paper_risk.run(body['request_id'],body['scenario'])
+                    elif route=='/api/finzon/refresh':
                         if body['source']!='local':raise ValueError('FinZon requiere contexto local')
                         result=finzon.start()
                     elif route in ('/api/campaigns/create','/api/campaigns/create-expanded'):
@@ -111,6 +119,13 @@ def make_server(port=8765, db_path=None, *, source='local', input_dir=None, acco
         def do_GET(self):
             if not self.valid_host():return self.send_body(403,'text/plain',b'Host denied')
             route = urlparse(self.path).path
+            if route=='/api/paper-risk':
+                try:
+                    if source!='local':raise ValueError('Servicio local requerido')
+                    result=paper_risk.snapshot()
+                    return self.send_body(200,'application/json',json.dumps(result,ensure_ascii=False,allow_nan=False).encode())
+                except Exception:
+                    return self.send_body(503,'application/json',b'{"state":"UNAVAILABLE","execution_eligible":false,"live_orders_enabled":false}')
             ui = ui_response(route)
             if ui is not None:
                 return self.send_body(*ui)
