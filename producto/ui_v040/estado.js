@@ -27,7 +27,7 @@ const state = {system: blank(), research: blank(), finzon: blank()};
 const lastKey = {};
 let filter = 'ALL', busy = false, openerId = null, routed = false, wasDetail = false;
 
-function blank() { return {ok: false, data: null, lastData: null, lastOkAt: null, error: null, missing: false}; }
+function blank() { return {ok: false, data: null, lastData: null, lastOkAt: null, error: null, missing: false, via: null}; }
 
 // --- utilidades de DOM: todo se escribe como texto, nunca como HTML -------------------------------
 function h(tag, props, ...kids) {
@@ -95,11 +95,13 @@ async function load() {
     keys.forEach((k, i) => {
       const s = state[k], r = results[i];
       s.ok = r.ok; s.error = r.error || null; s.missing = !!r.missing;
-      if (r.ok) { s.data = r.data; s.lastData = r.data; s.lastOkAt = Date.now(); }
+      if (r.ok) { s.data = r.data; s.lastData = r.data; s.lastOkAt = Date.now(); if (k === 'finzon') s.via = 'direct'; }
     });
-    if (!state.finzon.ok && !state.finzon.lastData) {   // el contrato admite finzon dentro de /api/research
-      const alt = show('research') && show('research').external_context && show('research').external_context.finzon;
-      if (alt && typeof alt === 'object') { state.finzon.lastData = alt; state.finzon.ok = true; state.finzon.error = null; state.finzon.missing = false; state.finzon.data = alt; state.finzon.lastOkAt = Date.now(); }
+    if (!state.finzon.ok) {   // el contrato admite finzon dentro de /api/research; se recalcula en cada ciclo
+      const fresh = state.research.ok ? state.research.data.external_context && state.research.data.external_context.finzon : null;
+      if (fresh && typeof fresh === 'object' && !Array.isArray(fresh)) {   // solo cuenta si research respondio en ESTE ciclo
+        Object.assign(state.finzon, {ok: true, data: fresh, lastData: fresh, lastOkAt: Date.now(), error: null, missing: false, via: 'research'});
+      }
     }
     renderAll();
   } finally { busy = false; }
@@ -149,10 +151,16 @@ function renderOrigins() {
 function renderGate() {
   const sys = show('system'), res = show('research');
   const live = sys ? sys.live_orders_enabled : undefined;
+  const stale = !state.system.ok && !!state.system.lastData;   // hay una lectura anterior, pero no una confirmación actual
   const gate = res && Array.isArray(res.real_gate) ? res.real_gate : null;
   const sec = $('gate-section');
   sec.classList.toggle('open', live === true);
-  const stateText = live === false ? 'Bloqueado. El servicio informa que las órdenes reales están desactivadas.'
+  sec.classList.toggle('unknown', stale || live === undefined);
+  const seen = state.system.lastOkAt ? new Date(state.system.lastOkAt).toLocaleTimeString('es-ES') : '';
+  const stateText = stale
+    ? 'No se puede confirmar ahora el bloqueo: el servicio no responde. La última lectura (a las ' + seen + ') '
+      + (live === false ? 'indicaba órdenes reales desactivadas; no es una confirmación actual.' : live === true ? 'indicaba órdenes reales ACTIVADAS; revísalo de inmediato.' : 'no informaba de este dato.')
+    : live === false ? 'Bloqueado. El servicio informa que las órdenes reales están desactivadas.'
     : live === true ? 'Atención: el servicio informa órdenes reales activadas. Revísalo de inmediato.'
     : 'No se puede confirmar el bloqueo: el servicio no ha informado de este dato.';
   once('gate-state', [stateText], () => stateText);
@@ -166,17 +174,19 @@ function tile(name, value, opts = {}) {
 function connectionRows() {
   return [['system', '/api/system'], ['research', '/api/research'], ['finzon', '/api/finzon']].map(([k, path]) => {
     const s = state[k];
-    let status = s.ok ? 'Correcta' : s.missing ? 'No publicado en este servidor' : 'Error: ' + txt(s.error);
+    let status = s.ok ? (s.via === 'research' ? 'Correcta (publicada dentro de /api/research)' : 'Correcta') : s.missing ? 'No publicado en este servidor' : 'Error: ' + txt(s.error);
     if (!s.ok && s.lastOkAt && !s.missing) status += ' · se muestra el dato anterior';
+    if (!s.ok && s.missing && s.lastData) status += ' · se muestra la última copia recibida dentro de /api/research';
     return h('tr', null, h('td', null, DEMO ? 'Ejemplo ' + path.replace('/api/', '') : path), h('td', null, status), h('td', null, s.lastOkAt ? when(new Date(s.lastOkAt).toISOString()) : NO));
   });
 }
 function renderService() {
   const sys = show('system'), res = show('research');
-  once('service', [sys, res && res.auto_paper, DEMO, ['system', 'research', 'finzon'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)])], () => {
+  once('service', [sys, res && res.auto_paper, DEMO, ['system', 'research', 'finzon'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].via, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)])], () => {
     const out = [];
     if (!sys) out.push(h('p', {class: 'notice'}, 'Identidad del servicio: ' + NO + (state.system.error ? ' (' + state.system.error + ')' : '')));
-    else out.push(h('dl', {class: 'tiles'},
+    else out.push(!state.system.ok ? h('p', {class: 'notice warn'}, 'El servicio no responde ahora. Lo que sigue es la última lectura (a las ' + new Date(state.system.lastOkAt).toLocaleTimeString('es-ES') + '), no el estado actual.') : null,
+      h('dl', {class: 'tiles'},
       tile('Versión', txt(sys.version), {sub: DEMO ? 'Demo' : 'Servicio local'}),
       tile('Modo', txt(sys.mode)),
       tile('Órdenes reales', sys.live_orders_enabled === false ? 'Desactivadas' : sys.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: sys.live_orders_enabled === true}),
@@ -259,7 +269,7 @@ function renderSources() {
 }
 function renderFinzon() {
   const f = show('finzon'), s = state.finzon;
-  once('finzon', [f, s.ok, s.error, s.missing, DEMO, s.lastOkAt && Math.floor(s.lastOkAt / 5000)], () => {
+  once('finzon', [f, s.ok, s.error, s.missing, s.via, DEMO, s.lastOkAt && Math.floor(s.lastOkAt / 5000)], () => {
     if (!f) return h('p', {class: 'notice'}, s.missing ? 'Este servidor aún no publica /api/finzon (extensión de la rama de Codex). Esta sección se llenará cuando esté disponible.' : 'Contexto de Finzon: ' + NO + (s.error ? ' (' + s.error + ')' : ''));
     const errors = Array.isArray(f.errors) ? f.errors : [];
     const records = f.records && typeof f.records === 'object' ? Object.entries(f.records) : [];
@@ -270,7 +280,7 @@ function renderFinzon() {
         tile('Modo', f.mode === 'EXTERNAL_CONTEXT_ONLY' ? 'Solo contexto externo' : txt(f.mode)),
         tile('Órdenes reales', f.live_orders_enabled === false ? 'Desactivadas' : f.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: f.live_orders_enabled === true})),
       f.status === 'PLAN_REQUIRED' ? h('p', {class: 'notice warn'}, 'El proveedor pide un plan. Esto no significa que debas depositar ni pagar; el bloqueo real sigue igual.') : null,
-      !s.ok && s.lastData ? h('p', {class: 'notice warn'}, 'Mostrando la última lectura correcta. Error actual: ' + txt(s.error)) : null,
+      !s.ok && s.lastData ? h('p', {class: 'notice warn'}, s.via === 'research' ? 'No hay una lectura actual de Finzon. Se muestra la última copia recibida dentro de /api/research.' : 'Mostrando la última lectura correcta. Error actual: ' + txt(s.error)) : null,
       errors.length ? h('ul', {class: 'votes', 'aria-label': 'Errores del proveedor'}, errors.map(e => h('li', null, 'Error: ' + txt(e)))) : null,
       records.length ? h('div', {class: 'list'}, records.map(([key, o]) => {
         o = o && typeof o === 'object' ? o : {};
@@ -329,6 +339,7 @@ function detailNodes(p, matches, res) {
     h('h2', {id: 'detail-title', tabindex: '-1'}, txt(p.title)),
     h('p', {class: 'd-state ' + cls}, tag('local'), label),
     h('p', {class: 'd-warn'}, 'Esta ficha dice en qué punto está la propuesta. No indica rentabilidad, no es una recomendación y no autoriza a operar.'),
+    !state.research.ok ? h('p', {class: 'notice warn'}, 'El servicio no responde ahora: esta ficha es de la última lectura correcta.') : null,
     matches > 1 ? h('p', {class: 'notice warn'}, 'Atención: el servicio envió ' + matches + ' propuestas con este mismo identificador. Se muestra la primera.') : null,
     h('section', {class: 'd-block', 'aria-labelledby': 'd-mean'}, h('h3', {id: 'd-mean'}, 'Qué significa este estado'),
       meaning ? h('div', {class: 'mean'}, h('div', null, h('strong', null, 'Significa'), meaning[0]), h('div', null, h('strong', null, 'No significa'), meaning[1]))
