@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 23,
-  "updated_at": "2026-10-03T22:22:45.6969489+02:00",
+  "revision": 24,
+  "updated_at": "2026-10-03T22:29:32.8053724+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Completar pérdidas/equity persistentes y bloqueo al suelo; diseñar transiciones ejecución/cierre y conciliación antes de conectar las reservas al dimensionamiento PAPER.",
+  "next_action": "Preparar valoración de posiciones abiertas y conciliación/transiciones del ejecutor PAPER; verificar costes/FX. Dimensionamiento y reservas con pérdidas ya integrados entre módulos técnicos, servicio aún no conectado.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -350,6 +350,14 @@
       "evidence": [
         "desarrollo-codex/contratos/PAPER_RESERVAS_V040.md"
       ]
+    },
+    {
+      "date": "2026-10-03T22:29:32.8053724+02:00",
+      "work": "Pérdidas persistentes y bloqueo al suelo integrados con dimensionamiento y reserva atómica.",
+      "tests_passed": 289,
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/RIESGO_PERSISTENTE_20261003.json"
+      ]
     }
   ],
   "session_20261002": {
@@ -364,10 +372,10 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-03T22:22:45.6969489+02:00",
+    "checked_at": "2026-10-03T22:29:32.8053724+02:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": false,
-    "action": "Sin recarga: módulo aislado, servicio no modificado.",
+    "action": "Sin recarga: integración entre módulos técnicos, no servicio.",
     "required_for_current_changes": false
   },
   "finzon": {

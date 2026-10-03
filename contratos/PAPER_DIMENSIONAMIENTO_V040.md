@@ -29,4 +29,6 @@ El stop modelado no garantiza pérdidas máximas ante gaps o fallos. No se deduc
 
 12 pruebas focalizadas: conciliación de efectivo/pérdida, costes faltantes, FX inválido, caducidad/futuro/epoch negativo, límite acumulado, reservas, mínimos y máximos, números inválidos, estrés de costes, no mutación, menor equity y ganancias sin elevar el cap.
 
-Pendiente: fuentes verificadas de comisiones/FX/reglas aplicables; estado de riesgo persistente con reservas atómicas, autorización de estrategia y conexión al ejecutor PAPER. Los bloqueos COST_MODEL, EUR_QUOTE_CONVERSION, OPERATING_RULES y PAPER_RISK_GATE del diagnóstico siguen activos. Claude no debe mostrar este escenario como permiso de operación ni crear un consumidor antes de acordar endpoint.
+Integración técnica disponible: `paper_reservations.size_and_reserve` reemplaza el presupuesto suministrado por el libro persistente y calcula/reserva atómicamente; conserva pérdidas realizadas y bloqueo al suelo. Véase PAPER_RESERVAS_V040.md. `size` por sí sola sigue siendo una función de escenarios sin persistencia.
+
+Pendiente: fuentes verificadas de comisiones/FX/reglas aplicables, valoración de posiciones abiertas, conciliación, autorización de estrategia y conexión al ejecutor PAPER del servicio. Los bloqueos COST_MODEL, EUR_QUOTE_CONVERSION, OPERATING_RULES y PAPER_RISK_GATE del diagnóstico siguen activos. Claude no debe mostrar este escenario como permiso de operación ni crear un consumidor antes de acordar endpoint.
