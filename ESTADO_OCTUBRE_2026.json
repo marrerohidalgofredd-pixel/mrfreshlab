@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 22,
-  "updated_at": "2026-10-03T22:18:01.2109852+02:00",
+  "revision": 23,
+  "updated_at": "2026-10-03T22:22:45.6969489+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Preparar libro persistente de riesgo PAPER y reservas atómicas; verificar fuentes de tarifas/FX y reglas antes de integración del dimensionamiento. Revisión UI de Claude pendiente.",
+  "next_action": "Completar pérdidas/equity persistentes y bloqueo al suelo; diseñar transiciones ejecución/cierre y conciliación antes de conectar las reservas al dimensionamiento PAPER.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -342,6 +342,14 @@
         "desarrollo-codex/contratos/PAPER_DIMENSIONAMIENTO_V040.md",
         "desarrollo-codex/estudios/captura-btc/DIMENSIONAMIENTO_20261003.json"
       ]
+    },
+    {
+      "date": "2026-10-03T22:22:45.6969489+02:00",
+      "work": "Reservas técnicas persistentes e idempotentes; no libro de pérdidas ni ejecución.",
+      "tests_passed": 7,
+      "evidence": [
+        "desarrollo-codex/contratos/PAPER_RESERVAS_V040.md"
+      ]
     }
   ],
   "session_20261002": {
@@ -356,10 +364,10 @@
     "new_release": false
   },
   "reload_status": {
-    "checked_at": "2026-10-03T22:18:01.2109852+02:00",
+    "checked_at": "2026-10-03T22:22:45.6969489+02:00",
     "product_restart_required": false,
     "conversation_catalog_reload_recommended": false,
-    "action": "Sin necesidad de reiniciar: módulo puro aún no conectado al servicio.",
+    "action": "Sin recarga: módulo aislado, servicio no modificado.",
     "required_for_current_changes": false
   },
   "finzon": {
