@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 13,
-  "updated_at": "2026-10-03T00:18:30.3309076+02:00",
+  "revision": 15,
+  "updated_at": "2026-10-03T00:54:57.4403517+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Revisar correcciones UI de Claude (estado system caducado y fallback FinZon) y validar integración visual; continuar OCT-02 costes/veto PAPER.",
+  "next_action": "OCT-02: evaluación explícita de preparación PAPER (instrumento, costes y datos). Revisar nuevo commit UI cuando Claude corrija los dos hallazgos.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -265,6 +265,22 @@
       "evidence": [
         "desarrollo-codex/estudios/revision-ui/VERIFICACION_20261003.json",
         "desarrollo-codex/estudios/revision-ui/REVISION_20261003.md"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T00:33:28.343006+02:00",
+      "work": "FinZon directo autenticado con permisos de lectura; búsqueda BTC bloqueada PLAN_REQUIRED (6/6 gratuitas). Sin cambios de permisos ni producto. Recarga no necesaria.",
+      "evidence": [
+        "Respuesta de conector: contexto correcto y búsqueda BTC PLAN_REQUIRED"
+      ],
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T00:54:57.4403517+02:00",
+      "work": "Validación de ficha BTC reforzada y archivo original verificado; sin habilitar ejecución. Claude aún fb6616b.",
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/FICHA_VALIDACION_20261003.json"
       ],
       "tokens_actual": null
     }

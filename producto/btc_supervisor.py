@@ -1,7 +1,7 @@
 """Bounded public-data sessions with raw evidence; never an execution worker."""
 import hashlib,json,time,threading
 from pathlib import Path
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from btc_capture import Capture,BASE,INSTRUMENT
@@ -30,22 +30,45 @@ class ArchiveTransport:
         return json.loads(raw)
 
 def instrument(payload,received):
+    if not isinstance(payload,dict):raise ValueError('Invalid instrument response')
+    if type(received) is not int or received<0:raise ValueError('Invalid reception time')
     symbols=payload.get('symbols',[])
-    if len(symbols)!=1:raise ValueError('Expected exactly one instrument')
+    if not isinstance(symbols,list) or len(symbols)!=1 or not isinstance(symbols[0],dict):raise ValueError('Expected exactly one instrument')
     symbol=symbols[0]
     if (symbol.get('symbol'),symbol.get('baseAsset'),symbol.get('quoteAsset'))!=('BTCUSDT','BTC','USDT'):raise ValueError('Wrong instrument')
     if symbol.get('status')!='TRADING' or symbol.get('isSpotTradingAllowed') is not True:raise ValueError('Spot instrument unavailable')
-    filters={f['filterType']:f for f in symbol.get('filters',[])}
+    source_filters=symbol.get('filters')
+    if not isinstance(source_filters,list):raise ValueError('Invalid filters')
+    filters={}
+    for item in source_filters:
+        if not isinstance(item,dict) or not isinstance(item.get('filterType'),str) or not item['filterType']:
+            raise ValueError('Invalid filter type')
+        name=item['filterType']
+        if name in filters:raise ValueError('Duplicate filter type')
+        filters[name]=item
+    def numeric(name,key):
+        raw=filters.get(name,{}).get(key)
+        if isinstance(raw,bool) or not isinstance(raw,(str,int,float)) or len(str(raw))>100:
+            raise ValueError('Missing or invalid filter')
+        try:value=Decimal(str(raw))
+        except InvalidOperation:raise ValueError('Missing or invalid filter') from None
+        if not value.is_finite() or value<0:raise ValueError('Missing or invalid filter')
+        return value
     required={'PRICE_FILTER':('minPrice','maxPrice','tickSize'),'LOT_SIZE':('minQty','maxQty','stepSize')}
     for name,keys in required.items():
         for key in keys:
-            value=Decimal(str(filters.get(name,{}).get(key,'NaN')))
-            if not value.is_finite() or value<0:raise ValueError('Missing or invalid filter')
+            numeric(name,key)
+        minimum,maximum=keys[:2]
+        # Zero maxima can describe disabled rules; retain them, never infer eligibility.
+        if numeric(name,maximum)!=0 and numeric(name,minimum)>numeric(name,maximum):
+            raise ValueError('Contradictory filter bounds')
     if not ('MIN_NOTIONAL' in filters or 'NOTIONAL' in filters):raise ValueError('Missing notional filter')
     for name in ('MIN_NOTIONAL','NOTIONAL'):
         if name in filters:
-            value=Decimal(str(filters[name].get('minNotional','NaN')))
-            if not value.is_finite() or value<0:raise ValueError('Invalid notional filter')
+            minimum=numeric(name,'minNotional')
+            if 'maxNotional' in filters[name]:
+                maximum=numeric(name,'maxNotional')
+                if maximum!=0 and minimum>maximum:raise ValueError('Contradictory notional bounds')
     return {'instrument':INSTRUMENT,'provider':'Binance public spot','symbol':'BTCUSDT','base':'BTC','quote':'USDT','price_unit':'USDT/BTC','volume_unit':'BTC','bar_interval_ms':60000,'timezone':'UTC','received_at':received,'filters':filters,'fees':None,'account_eligibility':None,'execution_eligible':False,'scope':'Research metadata; not an account or order validation. Dynamic price filters and account fees remain unimplemented.'}
 
 def run_session(capture,fetch,*,cycles=120,interval=60,wait=None,clock=lambda:int(time.time()*1000),on_update=lambda s:None):

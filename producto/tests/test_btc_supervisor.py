@@ -9,6 +9,35 @@ def metadata():
     return {'symbols':[{'symbol':'BTCUSDT','baseAsset':'BTC','quoteAsset':'USDT','status':'TRADING','isSpotTradingAllowed':True,'filters':[{'filterType':'PRICE_FILTER','minPrice':'0','maxPrice':'1000000','tickSize':'0.01'},{'filterType':'LOT_SIZE','minQty':'0.00001','maxQty':'100','stepSize':'0.00001'},{'filterType':'NOTIONAL','minNotional':'5'}]}]}
 
 class SupervisorTests(unittest.TestCase):
+    def test_malformed_shapes_and_timestamp_rejected(self):
+        for source in (None, [], {'symbols':None}, {'symbols':{}}, {'symbols':[None]}):
+            with self.subTest(source=source), self.assertRaises(ValueError):instrument(source,123)
+        for received in (None,True,-1,'123',float('nan')):
+            with self.subTest(received=received), self.assertRaises(ValueError):instrument(metadata(),received)
+        for filters in (None,{},[None],[{}],[{'filterType':[]}],[{'filterType':''}]):
+            source=metadata();source['symbols'][0]['filters']=filters
+            with self.subTest(filters=filters), self.assertRaises(ValueError):instrument(source,123)
+    def test_duplicate_filter_cannot_silently_replace_original(self):
+        source=metadata();items=source['symbols'][0]['filters']
+        items.append({**items[1],'minQty':'0'})
+        with self.assertRaisesRegex(ValueError,'Duplicate'):instrument(source,123)
+    def test_non_numeric_or_non_finite_limits_rejected(self):
+        for value in (True,None,{},'oops','NaN','Infinity','-1','1'*101):
+            for index,key in ((0,'tickSize'),(1,'stepSize'),(2,'minNotional')):
+                source=metadata();source['symbols'][0]['filters'][index][key]=value
+                with self.subTest(value=value,key=key), self.assertRaises(ValueError):instrument(source,123)
+    def test_inverted_bounds_rejected(self):
+        for index,minimum,maximum in ((0,'minPrice','maxPrice'),(1,'minQty','maxQty'),(2,'minNotional','maxNotional')):
+            source=metadata();source['symbols'][0]['filters'][index].update({minimum:'10',maximum:'5'})
+            with self.subTest(index=index), self.assertRaisesRegex(ValueError,'Contradictory'):instrument(source,123)
+    def test_disabled_rules_and_unknown_filters_do_not_authorize_execution(self):
+        source=metadata();items=source['symbols'][0]['filters']
+        items[0].update(minPrice='0',maxPrice='0',tickSize='0')
+        items.append({'filterType':'FUTURE_RULE','value':'preserved'})
+        result=instrument(source,123)
+        self.assertEqual(result['filters']['FUTURE_RULE']['value'],'preserved')
+        self.assertEqual(result['filters']['PRICE_FILTER']['tickSize'],'0')
+        self.assertFalse(result['execution_eligible']);self.assertIsNone(result['account_eligibility'])
     def test_instrument_preserves_filters_unknown_fees(self):
         result=instrument(metadata(),123)
         self.assertEqual(result['filters']['PRICE_FILTER']['tickSize'],'0.01')

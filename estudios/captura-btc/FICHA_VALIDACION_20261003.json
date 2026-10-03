@@ -1,0 +1,12 @@
+{
+  "source": "Previously archived public exchangeInfo; not a new market observation",
+  "sha256": "d3e7782c7ac4979dc00a0c1ee15ad2cc7a5007d6d63fc0cf04be71adcc72ec5f",
+  "received_at": 1790978657642,
+  "symbol": "BTCUSDT",
+  "filter_count": 11,
+  "execution_eligible": false,
+  "fees": null,
+  "account_eligibility": null,
+  "validation": "PASS",
+  "backend_tests_passed": 250
+}
