@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "policy_version": "btc-readiness-1",
+  "observed_at": 1791012343497,
+  "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+  "mode": "DIAGNOSTIC_ONLY",
+  "data_ready": false,
+  "paper_ready": false,
+  "execution_eligible": false,
+  "live_orders_enabled": false,
+  "metadata_sha256": "484ea7368678c94f736324aaafc7a2407f06e6bc96ed198db82e4517a73916dd",
+  "checks": [
+    {
+      "code": "CURRENT_DATA",
+      "status": "BLOCKED",
+      "detail": "STALE"
+    },
+    {
+      "code": "INSTRUMENT_METADATA",
+      "status": "PASS",
+      "detail": "Estructura válida; no confirma condiciones de cuenta"
+    },
+    {
+      "code": "METADATA_FRESHNESS",
+      "status": "PASS",
+      "detail": "Vigente según política local de 24 h"
+    },
+    {
+      "code": "COST_MODEL",
+      "status": "BLOCKED",
+      "detail": "Falta modelo versionado de comisiones, spread y deslizamiento"
+    },
+    {
+      "code": "EUR_QUOTE_CONVERSION",
+      "status": "BLOCKED",
+      "detail": "Presupuesto EUR y cotización USDT: conversión verificable pendiente"
+    },
+    {
+      "code": "OPERATING_RULES",
+      "status": "BLOCKED",
+      "detail": "Falta validar mínimos, redondeo y reglas aplicables al simulador"
+    },
+    {
+      "code": "STRATEGY_APPROVAL",
+      "status": "BLOCKED",
+      "detail": "Falta conectar expediente de estrategia y revisión previa"
+    },
+    {
+      "code": "PAPER_RISK_GATE",
+      "status": "BLOCKED",
+      "detail": "Falta conectar límites persistentes y veto con PAPER actual"
+    }
+  ],
+  "blockers": [
+    "CURRENT_DATA",
+    "COST_MODEL",
+    "EUR_QUOTE_CONVERSION",
+    "OPERATING_RULES",
+    "STRATEGY_APPROVAL",
+    "PAPER_RISK_GATE"
+  ],
+  "fingerprint": "cecdf53f57a382d7962c84e032ddafc71ea0f43317138c984a17e8c1a2f4ea67"
+}
