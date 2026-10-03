@@ -44,3 +44,6 @@ outputs/
 producto/CONTINUIDAD/versiones_originales/*.zip
 producto/CONTINUIDAD/conciliacion/
 producto/data/reconciliation.db
+
+# Vinculo local de despliegue Vercel
+.vercel/

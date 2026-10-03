@@ -16,3 +16,6 @@ El usuario confirma que v0.11 contiene lo anterior: v0.5–v0.8 y v0.10 no se de
 
 ## Acuerdo vigente Codex / Claude — 2026-10-02
 La confirmación del usuario sustituye la conservación indiscriminada: mantener v0.11, v0.20 y v0.30; próxima entrega conjunta v0.40. Leer COORDINACION_V040.md, contratos/LECTURAS_V040.md y el relevo propio antes de editar. Codex usa codex/datos-v040; Claude usa claude/interfaz-v040, en directorios diferentes. No generar v0.32–v0.39 ni ZIP por turno. No tocar archivos asignados al otro ni publicar producto directamente en main. Preservar el trabajo v0.31/v0.32 como desarrollo, no como nuevas entregas. No borrar datos únicos ni carpetas de servicios activos antes de migrarlos.
+
+## Despliegues — preferencia del usuario 2026-10-03
+Usar Vercel como plataforma preferida para los proyectos cuando el usuario solicite desplegar. Leer DESPLIEGUE_VERCEL.md antes de preparar la publicación. Esta preferencia no indica que la cuenta esté autenticada ni autoriza publicar ahora, contratar planes o habilitar órdenes reales. Verificar arquitectura, persistencia, acceso y destino por proyecto; conservar la coordinación Codex/Claude.
