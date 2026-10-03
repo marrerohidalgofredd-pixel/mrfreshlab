@@ -1,0 +1,64 @@
+{
+  "revision": "9f6e8d503c6c5fb0ca93ff992d3c7a4ae1ebaa39",
+  "ui_files_modified": false,
+  "network_workers": false,
+  "claude_tests": {
+    "returncode": 0,
+    "output": "test_axe_wcag22_aa_audit (test_ui_v040.BrowserTests.test_axe_wcag22_aa_audit) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_back_returns_to_list_and_restores_focus_to_opener (test_ui_v040.BrowserTests.test_back_returns_to_list_and_restores_focus_to_opener) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_card_without_id_has_no_detail_link (test_ui_v040.BrowserTests.test_card_without_id_has_no_detail_link) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_deep_link_and_unknown_id (test_ui_v040.BrowserTests.test_deep_link_and_unknown_id) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_demo_mode_is_clearly_labeled_and_clean (test_ui_v040.BrowserTests.test_demo_mode_is_clearly_labeled_and_clean) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_extra_fields_shown_as_text (test_ui_v040.BrowserTests.test_detail_extra_fields_shown_as_text) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_flow_marks_current_step_and_terminal_states (test_ui_v040.BrowserTests.test_detail_flow_marks_current_step_and_terminal_states) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_has_no_horizontal_scroll_on_phone (test_ui_v040.BrowserTests.test_detail_has_no_horizontal_scroll_on_phone) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_hostile_id_and_title_are_text (test_ui_v040.BrowserTests.test_detail_hostile_id_and_title_are_text) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_missing_fields_are_not_available (test_ui_v040.BrowserTests.test_detail_missing_fields_are_not_available) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_opens_from_card_with_focus_title_and_meaning (test_ui_v040.BrowserTests.test_detail_opens_from_card_with_focus_title_and_meaning) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_says_when_it_shows_an_older_reading (test_ui_v040.BrowserTests.test_detail_says_when_it_shows_an_older_reading) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_updates_on_refresh_and_survives_service_drop (test_ui_v040.BrowserTests.test_detail_updates_on_refresh_and_survives_service_drop) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_detail_view_is_reachable_by_keyboard_only (test_ui_v040.BrowserTests.test_detail_view_is_reachable_by_keyboard_only) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_every_table_has_a_caption_and_header_cells (test_ui_v040.BrowserTests.test_every_table_has_a_caption_and_header_cells) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_filter_announces_result_count (test_ui_v040.BrowserTests.test_filter_announces_result_count) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_filter_buttons_work_by_keyboard_and_keep_focus (test_ui_v040.BrowserTests.test_filter_buttons_work_by_keyboard_and_keep_focus) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_finzon_inside_research_is_accepted (test_ui_v040.BrowserTests.test_finzon_inside_research_is_accepted) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_forced_colors_keeps_content_and_focus_visible (test_ui_v040.BrowserTests.test_forced_colors_keeps_content_and_focus_visible) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_heading_levels_never_skip (test_ui_v040.BrowserTests.test_heading_levels_never_skip) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_hostile_content_is_text_not_code (test_ui_v040.BrowserTests.test_hostile_content_is_text_not_code) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_keeps_last_data_when_service_drops (test_ui_v040.BrowserTests.test_keeps_last_data_when_service_drops) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_keyboard_reaches_skip_link_first (test_ui_v040.BrowserTests.test_keyboard_reaches_skip_link_first) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_live_mode_without_finzon_endpoint (test_ui_v040.BrowserTests.test_live_mode_without_finzon_endpoint) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_live_orders_enabled_is_loud (test_ui_v040.BrowserTests.test_live_orders_enabled_is_loud) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_missing_fields_show_not_available_never_zero (test_ui_v040.BrowserTests.test_missing_fields_show_not_available_never_zero) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_no_element_is_dimmed_with_opacity (test_ui_v040.BrowserTests.test_no_element_is_dimmed_with_opacity) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_no_horizontal_scroll_on_phone_and_tap_targets (test_ui_v040.BrowserTests.test_no_horizontal_scroll_on_phone_and_tap_targets) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p1_last_known_enabled_stays_an_alert_when_service_drops (test_ui_v040.BrowserTests.test_p1_last_known_enabled_stays_an_alert_when_service_drops) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p1_last_reading_is_not_a_current_confirmation (test_ui_v040.BrowserTests.test_p1_last_reading_is_not_a_current_confirmation) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p1_total_disconnect_after_a_good_reading (test_ui_v040.BrowserTests.test_p1_total_disconnect_after_a_good_reading) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p2_direct_finzon_endpoint_wins_when_it_appears (test_ui_v040.BrowserTests.test_p2_direct_finzon_endpoint_wins_when_it_appears) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p2_finzon_fallback_follows_every_research_refresh (test_ui_v040.BrowserTests.test_p2_finzon_fallback_follows_every_research_refresh) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_p2_stale_research_copy_is_never_shown_as_a_current_reading (test_ui_v040.BrowserTests.test_p2_stale_research_copy_is_never_shown_as_a_current_reading) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_pointer_targets_are_at_least_24px (test_ui_v040.BrowserTests.test_pointer_targets_are_at_least_24px) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_real_orders_enabled_triggers_alert_region_once (test_ui_v040.BrowserTests.test_real_orders_enabled_triggers_alert_region_once) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_reflow_at_200_and_400_percent_zoom (test_ui_v040.BrowserTests.test_reflow_at_200_and_400_percent_zoom) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_service_down_shows_error_and_demo_link (test_ui_v040.BrowserTests.test_service_down_shows_error_and_demo_link) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_skip_link_moves_focus_to_main (test_ui_v040.BrowserTests.test_skip_link_moves_focus_to_main) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_text_spacing_override_does_not_break_layout (test_ui_v040.BrowserTests.test_text_spacing_override_does_not_break_layout) ... skipped 'Playwright no instalado: se omiten las pruebas de navegador'\ntest_a11y_static_hooks (test_ui_v040.StaticTests.test_a11y_static_hooks) ... ok\ntest_fixtures_are_valid_and_labeled_demo (test_ui_v040.StaticTests.test_fixtures_are_valid_and_labeled_demo) ... ok\ntest_no_unsafe_dom_or_remote_resources (test_ui_v040.StaticTests.test_no_unsafe_dom_or_remote_resources) ... ok\ntest_page_structure_and_accessibility_basics (test_ui_v040.StaticTests.test_page_structure_and_accessibility_basics) ... ok\ntest_text_contrast_meets_wcag_aa (test_ui_v040.StaticTests.test_text_contrast_meets_wcag_aa) ... ok\ntest_ui_is_read_only (test_ui_v040.StaticTests.test_ui_is_read_only) ... ok\n\n----------------------------------------------------------------------\nRan 46 tests in 0.037s\n\nOK (skipped=40)\n"
+  },
+  "exact_assets_served": {
+    "/estado": "e41303c4934d5b3145527e9e1ba1fcada21f1cf4097e3923088da095425ddd14",
+    "/estado.html": "e41303c4934d5b3145527e9e1ba1fcada21f1cf4097e3923088da095425ddd14",
+    "/estado.css": "e553c2bb016cdb71d58f87ee42409382c790ab3482d3c1c1ae687f111a91c340",
+    "/estado.js": "4ac37f937c83660aa67d92ae5a8eb1e199f417d67a56520bf1665e6f2d5b9ec0",
+    "/fixtures/system.demo.json": "409dd9663fdaf3dc4bd8c60bf87b08fa6a6e49a9638344b5d0e93f86a7eb0ed1",
+    "/fixtures/research.demo.json": "8676690ebe092778b6615127e33f868a3ff6e495bd259e7dd016103f46b94712",
+    "/fixtures/finzon.demo.json": "c316448a0de158f80065ca7c9f06bb9ae40f3ab7912c28a25cf2abfe4a94bd71"
+  },
+  "api_shapes": {
+    "system": [
+      "btc_capture",
+      "data_origin",
+      "data_root",
+      "databases",
+      "development",
+      "finzon_context",
+      "instance_id",
+      "legacy_merge",
+      "live_orders_enabled",
+      "market_connected",
+      "memory_db",
+      "mode",
+      "pid",
+      "port",
+      "research_network_enabled",
+      "root",
+      "service",
+      "source",
+      "target_version",
+      "version",
+      "workers_enabled"
+    ],
+    "research": [
+      "auto_paper",
+      "committee",
+      "external_context",
+      "live_enabled",
+      "markets",
+      "news",
+      "proposals",
+      "real_gate",
+      "social_access"
+    ],
+    "finzon": [
+      "errors",
+      "live_orders_enabled",
+      "mode",
+      "note",
+      "records",
+      "refresh",
+      "running",
+      "status"
+    ]
+  }
+}

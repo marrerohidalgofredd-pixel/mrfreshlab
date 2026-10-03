@@ -1,0 +1,31 @@
+{
+  "mode": "OBSERVATION_ONLY",
+  "execution_eligible": false,
+  "live_orders_enabled": false,
+  "source_url": "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbols=%5B%22BTCUSDT%22%2C%22EURUSDT%22%5D",
+  "started_at": 1791060266838,
+  "received_at": 1791060268225,
+  "provider_quote_time": null,
+  "quotes": {
+    "BTCUSDT": {
+      "bidPrice": "84858.46000000",
+      "askPrice": "84858.47000000",
+      "bidQty": "3.36366000",
+      "askQty": "3.82398000"
+    },
+    "EURUSDT": {
+      "bidPrice": "1.12400000",
+      "askPrice": "1.12410000",
+      "bidQty": "49239.40000000",
+      "askQty": "21897.90000000"
+    }
+  },
+  "fx_indicative": {
+    "unit": "EUR_PER_USDT",
+    "debit": "0.8896797153024911032028469750889679715302",
+    "credit": "0.8896005693443643803932034516502090561338"
+  },
+  "note": "Hora de recepción, no timestamp de cotización. Comisiones y elegibilidad no verificadas.",
+  "raw_sha256": "25fa3a179e6ac585579cccf5f5621c04cc1e3468688642ea4ca617e67b38f6db",
+  "raw_response": "[{\"symbol\":\"BTCUSDT\",\"bidPrice\":\"84858.46000000\",\"bidQty\":\"3.36366000\",\"askPrice\":\"84858.47000000\",\"askQty\":\"3.82398000\"},{\"symbol\":\"EURUSDT\",\"bidPrice\":\"1.12400000\",\"bidQty\":\"49239.40000000\",\"askPrice\":\"1.12410000\",\"askQty\":\"21897.90000000\"}]"
+}
