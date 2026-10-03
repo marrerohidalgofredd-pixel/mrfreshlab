@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 16,
-  "updated_at": "2026-10-03T09:27:48.9334998+02:00",
+  "revision": 17,
+  "updated_at": "2026-10-03T09:44:10.9333268+02:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
@@ -9,7 +9,7 @@
   "latest_research": "oro-piloto-5",
   "live_orders_enabled": false,
   "active_task": "OCT-02",
-  "next_action": "Conectar diagnóstico determinista al supervisor con avisos solo ante cambios/fallos; mantener bloqueo de costes/estrategia/riesgo y revisar correcciones Claude cuando lleguen.",
+  "next_action": "Exponer diagnóstico actual para lectores con caducidad recalculada. Mantener pendientes costes/reglas/estrategia y veto en ejecutor PAPER. Revisar correcciones Claude cuando lleguen.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -291,6 +291,15 @@
         "desarrollo-codex/estudios/captura-btc/DIAGNOSTICO_20261003.json"
       ],
       "tests_passed": 256,
+      "tokens_actual": null
+    },
+    {
+      "date": "2026-10-03T09:44:10.9333268+02:00",
+      "work": "Diagnóstico conectado al supervisor; 260 pruebas; sesión pública 1 ciclo terminada, 1678 velas. Sin proceso persistente ni órdenes.",
+      "evidence": [
+        "desarrollo-codex/estudios/captura-btc/SUPERVISOR_DIAGNOSTICO_20261003.json"
+      ],
+      "tests_passed": 260,
       "tokens_actual": null
     }
   ],

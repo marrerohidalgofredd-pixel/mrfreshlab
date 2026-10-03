@@ -71,6 +71,33 @@ def instrument(payload,received):
                 if maximum!=0 and minimum>maximum:raise ValueError('Contradictory notional bounds')
     return {'instrument':INSTRUMENT,'provider':'Binance public spot','symbol':'BTCUSDT','base':'BTC','quote':'USDT','price_unit':'USDT/BTC','volume_unit':'BTC','bar_interval_ms':60000,'timezone':'UTC','received_at':received,'filters':filters,'fees':None,'account_eligibility':None,'execution_eligible':False,'scope':'Research metadata; not an account or order validation. Dynamic price filters and account fees remain unimplemented.'}
 
+class DiagnosticError(RuntimeError):
+    pass
+
+
+class SessionDiagnostics:
+    """Local session hook; failures stop supervision rather than silently skipping checks."""
+    def __init__(self,directory,clock=lambda:int(time.time()*1000)):
+        self.directory=Path(directory)
+        self.output=self.directory.parent/'diagnostics/paper_readiness.json'
+        self.clock=clock
+
+    def __call__(self,report):
+        from paper_readiness import assess,persist
+        try:
+            diagnosis=assess(self.directory,self.clock())
+            result=persist(diagnosis,self.output)
+            report['diagnostic']={k:result[k] for k in ('changed','paper_ready','blockers')}
+            if result['changed']:
+                write_json(self.output.parent/'last_change.json',diagnosis)
+        except Exception as exc:
+            report.update(state='STOPPED',reason='DIAGNOSTIC_ERROR',
+                          diagnostic={'paper_ready':False,'error':'Local diagnostic failed'})
+            write_json(self.directory/'session.json',report)
+            raise DiagnosticError('Diagnostic failed; session stopped') from exc
+        write_json(self.directory/'session.json',report)
+
+
 def run_session(capture,fetch,*,cycles=120,interval=60,wait=None,clock=lambda:int(time.time()*1000),on_update=lambda s:None):
     if type(cycles)is not int or not 1<=cycles<=1440 or not 30<=interval<=300:raise ValueError('Bounded session requires 1..1440 cycles and 30..300 seconds')
     wait=wait or threading.Event().wait
@@ -99,16 +126,20 @@ def main():
     directory=Path(__file__).resolve().parent/'data/current_btc';directory.mkdir(parents=True,exist_ok=True)
     with InstanceLock(directory):
         capture=Capture(directory/'observations.db');fetch=ArchiveTransport(directory/'raw')
+        diagnose=SessionDiagnostics(directory)
         try:
+            diagnose({'state':'STARTING','mode':'OBSERVATION_ONLY','live_orders_enabled':False})
             metadata=instrument(fetch('exchangeInfo',{'symbol':'BTCUSDT'}),int(time.time()*1000))
             write_json(directory/'instrument.json',metadata)
-            report=run_session(capture,fetch,cycles=args.cycles,interval=args.interval,on_update=lambda r:write_json(directory/'session.json',r))
+            report=run_session(capture,fetch,cycles=args.cycles,interval=args.interval,on_update=diagnose)
             print(json.dumps(report,ensure_ascii=False,indent=2))
         except KeyboardInterrupt:
-            write_json(directory/'session.json',{'reason':'STOP_REQUESTED','live_orders_enabled':False})
+            diagnose({'state':'STOPPED','reason':'STOP_REQUESTED','live_orders_enabled':False})
         except Exception as exc:
             capture._status({'status':'BLOCKED','received_at':int(time.time()*1000),'error':str(exc)[:250],'retryable':False})
-            write_json(directory/'session.json',{'reason':'SETUP_OR_STORAGE_ERROR','error':str(exc)[:250],'live_orders_enabled':False})
+            failure={'state':'STOPPED','reason':'DIAGNOSTIC_ERROR' if isinstance(exc,DiagnosticError) else 'SETUP_OR_STORAGE_ERROR','error':str(exc)[:250],'live_orders_enabled':False}
+            if isinstance(exc,DiagnosticError):write_json(directory/'session.json',failure)
+            else:diagnose(failure)
             raise
 
 if __name__=='__main__':main()

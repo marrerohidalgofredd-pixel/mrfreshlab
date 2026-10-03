@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-03T09:44:10.8528984+02:00",
+  "version": "0.40 desarrollo",
+  "tests_passed": 260,
+  "session": {
+    "attempts": 1,
+    "state": "STOPPED",
+    "started_at": 1791013375366,
+    "reason": "SESSION_COMPLETE",
+    "mode": "OBSERVATION_ONLY",
+    "live_orders_enabled": false,
+    "last": {
+      "status": "FRESH",
+      "received_at": 1791013377994,
+      "server_time": 1791013376269,
+      "inserted": 578,
+      "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+      "mode": "OBSERVATION_ONLY",
+      "live_orders_enabled": false,
+      "execution_eligible": false,
+      "bars": 1678,
+      "last_open_time": 1791013260000,
+      "observed_at": 1791013377994,
+      "age_ms": 0
+    },
+    "diagnostic": {
+      "changed": false,
+      "paper_ready": false,
+      "blockers": [
+        "COST_MODEL",
+        "EUR_QUOTE_CONVERSION",
+        "OPERATING_RULES",
+        "STRATEGY_APPROVAL",
+        "PAPER_RISK_GATE"
+      ]
+    },
+    "finished_at": 1791013378018
+  },
+  "diagnostic": {
+    "schema_version": 1,
+    "policy_version": "btc-readiness-1",
+    "observed_at": 1791013378018,
+    "instrument": "BINANCE:SPOT:BTCUSDT:1m:UTC",
+    "mode": "DIAGNOSTIC_ONLY",
+    "data_ready": true,
+    "paper_ready": false,
+    "execution_eligible": false,
+    "live_orders_enabled": false,
+    "metadata_sha256": "a30b1df6b81f4f6360bba2ccba9493f071be2c427ea020c13f43dd3f21e3ac06",
+    "checks": [
+      {
+        "code": "CURRENT_DATA",
+        "status": "PASS",
+        "detail": "FRESH"
+      },
+      {
+        "code": "INSTRUMENT_METADATA",
+        "status": "PASS",
+        "detail": "Estructura válida; no confirma condiciones de cuenta"
+      },
+      {
+        "code": "METADATA_FRESHNESS",
+        "status": "PASS",
+        "detail": "Vigente según política local de 24 h"
+      },
+      {
+        "code": "COST_MODEL",
+        "status": "BLOCKED",
+        "detail": "Falta modelo versionado de comisiones, spread y deslizamiento"
+      },
+      {
+        "code": "EUR_QUOTE_CONVERSION",
+        "status": "BLOCKED",
+        "detail": "Presupuesto EUR y cotización USDT: conversión verificable pendiente"
+      },
+      {
+        "code": "OPERATING_RULES",
+        "status": "BLOCKED",
+        "detail": "Falta validar mínimos, redondeo y reglas aplicables al simulador"
+      },
+      {
+        "code": "STRATEGY_APPROVAL",
+        "status": "BLOCKED",
+        "detail": "Falta conectar expediente de estrategia y revisión previa"
+      },
+      {
+        "code": "PAPER_RISK_GATE",
+        "status": "BLOCKED",
+        "detail": "Falta conectar límites persistentes y veto con PAPER actual"
+      }
+    ],
+    "blockers": [
+      "COST_MODEL",
+      "EUR_QUOTE_CONVERSION",
+      "OPERATING_RULES",
+      "STRATEGY_APPROVAL",
+      "PAPER_RISK_GATE"
+    ],
+    "fingerprint": "52597a04d2f4b319793f34bc008a6af1a6342d6d6fa817d8cc4e4369748d8849"
+  },
+  "bounded_run": true,
+  "left_running": false
+}
