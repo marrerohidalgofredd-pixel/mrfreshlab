@@ -3,8 +3,9 @@
 const NO = 'No disponible';
 const params = new URLSearchParams(location.search);
 const DEMO = params.get('fuente') === 'demo';
-const API = {system: '/api/system', research: '/api/research', finzon: '/api/finzon'};
-const FIX = {system: 'fixtures/system.demo.json', research: 'fixtures/research.demo.json', finzon: 'fixtures/finzon.demo.json'};
+const API = {system: '/api/system', research: '/api/research', finzon: '/api/finzon', btc: '/api/btc-capture', readiness: '/api/paper-readiness'};
+const OPTIONAL = new Set(['finzon', 'btc', 'readiness']);   // extensiones: un 404 significa «no publicado en este servidor»
+const FIX = {system: 'fixtures/system.demo.json', research: 'fixtures/research.demo.json', finzon: 'fixtures/finzon.demo.json', btc: 'fixtures/btc-capture.demo.json', readiness: 'fixtures/paper-readiness.demo.json'};
 const REFRESH_MS = 5000, TIMEOUT_MS = 6000;
 
 // Estados tal como los publica el servicio (research_desk.js). Un estado desconocido se muestra tal cual.
@@ -23,7 +24,7 @@ const STATES = {
 const TONES = {positive_words: 'Palabras de subida', negative_words: 'Palabras de caída', mixed: 'Palabras mixtas', unclassified: 'Tono no clasificado'};
 
 const $ = id => document.getElementById(id);
-const state = {system: blank(), research: blank(), finzon: blank()};
+const state = {system: blank(), research: blank(), finzon: blank(), btc: blank(), readiness: blank()};
 const lastKey = {};
 let filter = 'ALL', busy = false, openerId = null, routed = false, wasDetail = false;
 
@@ -72,16 +73,25 @@ function boolText(v, yes, no) { return v === true ? yes : v === false ? no : NO;
 function show(key) { const s = state[key]; return s.ok ? s.data : s.lastData; }
 
 // --- lectura -----------------------------------------------------------------------------------
+const DEMO_TIME_FIELDS = ['last_open_time', 'received_at', 'server_time', 'observed_at'];
+function rebaseDemo(key, data) {   // solo en demo: las horas de ejemplo se desplazan al instante actual para que las edades sean coherentes
+  if (!DEMO || (key !== 'btc' && key !== 'readiness')) return data;
+  const anchor = typeof data.server_time === 'number' ? data.server_time : data.observed_at;
+  if (typeof anchor !== 'number') return data;
+  const delta = Date.now() - anchor, out = Object.assign({}, data);
+  for (const f of DEMO_TIME_FIELDS) if (typeof out[f] === 'number') out[f] += delta;
+  return out;
+}
 async function read(key) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
     const r = await fetch(DEMO ? FIX[key] : API[key], {headers: {Accept: 'application/json'}, cache: 'no-store', signal: ctl.signal});
-    if (r.status === 404 && key === 'finzon') return {ok: false, missing: true, error: 'No publicado en este servidor'};
+    if (r.status === 404 && OPTIONAL.has(key)) return {ok: false, missing: true, error: 'No publicado en este servidor'};
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Respuesta inesperada');
-    return {ok: true, data};
+    return {ok: true, data: rebaseDemo(key, data)};
   } catch (e) {
     return {ok: false, error: e.name === 'AbortError' ? 'Sin respuesta en ' + TIMEOUT_MS / 1000 + ' s' : e.message};
   } finally { clearTimeout(timer); }
@@ -90,17 +100,23 @@ async function load() {
   if (busy) return;
   busy = true;
   try {
-    const keys = ['system', 'research', 'finzon'];
+    const keys = ['system', 'research', 'finzon', 'btc', 'readiness'];
     const results = await Promise.all(keys.map(read));
     keys.forEach((k, i) => {
       const s = state[k], r = results[i];
       s.ok = r.ok; s.error = r.error || null; s.missing = !!r.missing;
-      if (r.ok) { s.data = r.data; s.lastData = r.data; s.lastOkAt = Date.now(); if (k === 'finzon') s.via = 'direct'; }
+      if (r.ok) { s.data = r.data; s.lastData = r.data; s.lastOkAt = Date.now(); if (OPTIONAL.has(k)) s.via = 'direct'; }
     });
     if (!state.finzon.ok) {   // el contrato admite finzon dentro de /api/research; se recalcula en cada ciclo
       const fresh = state.research.ok ? state.research.data.external_context && state.research.data.external_context.finzon : null;
       if (fresh && typeof fresh === 'object' && !Array.isArray(fresh)) {   // solo cuenta si research respondio en ESTE ciclo
         Object.assign(state.finzon, {ok: true, data: fresh, lastData: fresh, lastOkAt: Date.now(), error: null, missing: false, via: 'research'});
+      }
+    }
+    if (!state.btc.ok) {   // el contrato incluye btc_capture dentro de /api/system; solo vale si system respondio en ESTE ciclo
+      const fresh = state.system.ok ? state.system.data.btc_capture : null;
+      if (fresh && typeof fresh === 'object' && !Array.isArray(fresh)) {
+        Object.assign(state.btc, {ok: true, data: fresh, lastData: fresh, lastOkAt: Date.now(), error: null, missing: false, via: 'system'});
       }
     }
     renderAll();
@@ -115,9 +131,9 @@ function once(id, value, build) {          // solo reconstruye si el contenido c
   $(id).replaceChildren(...[].concat(build()).flat().filter(n => n != null && n !== false));
 }
 function renderAll() {
-  renderBanner(); renderOrigins(); renderGate(); renderService(); renderResearch(); renderSources();
+  renderBanner(); renderOrigins(); renderGate(); renderService(); renderBtc(); renderResearch(); renderSources();
   renderRoute(!routed); routed = true;
-  for (const id of ['service-section', 'research-section', 'sources-section']) $(id).setAttribute('aria-busy', 'false');
+  for (const id of ['service-section', 'btc-section', 'research-section', 'sources-section']) $(id).setAttribute('aria-busy', 'false');
   const ok = ['system', 'research'].filter(k => state[k].ok).length;
   $('updated').textContent = ok === 2 ? 'Última lectura correcta: ' + new Date().toLocaleTimeString('es-ES')
     : ok === 1 ? 'Lectura parcial: una de las dos lecturas principales falló.' : 'Sin lectura correcta del servicio.';
@@ -172,17 +188,17 @@ function tile(name, value, opts = {}) {
   return h('div', {class: 'tile' + (opts.bad ? ' bad' : '')}, h('dt', null, name), h('dd', null, value, opts.sub ? h('span', {class: 'sub'}, opts.sub) : null));
 }
 function connectionRows() {
-  return [['system', '/api/system'], ['research', '/api/research'], ['finzon', '/api/finzon']].map(([k, path]) => {
+  return [['system', '/api/system'], ['research', '/api/research'], ['finzon', '/api/finzon'], ['btc', '/api/btc-capture'], ['readiness', '/api/paper-readiness']].map(([k, path]) => {
     const s = state[k];
-    let status = s.ok ? (s.via === 'research' ? 'Correcta (publicada dentro de /api/research)' : 'Correcta') : s.missing ? 'No publicado en este servidor' : 'Error: ' + txt(s.error);
+    let status = s.ok ? (s.via && s.via !== 'direct' ? 'Correcta (publicada dentro de /api/' + s.via + ')' : 'Correcta') : s.missing ? 'No publicado en este servidor' : 'Error: ' + txt(s.error);
     if (!s.ok && s.lastOkAt && !s.missing) status += ' · se muestra el dato anterior';
-    if (!s.ok && s.missing && s.lastData) status += ' · se muestra la última copia recibida dentro de /api/research';
+    if (!s.ok && s.missing && s.lastData) status += ' · se muestra la última copia recibida dentro de /api/' + (s.via || 'research');
     return h('tr', null, h('td', null, DEMO ? 'Ejemplo ' + path.replace('/api/', '') : path), h('td', null, status), h('td', null, s.lastOkAt ? when(new Date(s.lastOkAt).toISOString()) : NO));
   });
 }
 function renderService() {
   const sys = show('system'), res = show('research');
-  once('service', [sys, res && res.auto_paper, DEMO, ['system', 'research', 'finzon'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].via, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)])], () => {
+  once('service', [sys, res && res.auto_paper, DEMO, ['system', 'research', 'finzon', 'btc', 'readiness'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].via, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)])], () => {
     const out = [];
     if (!sys) out.push(h('p', {class: 'notice'}, 'Identidad del servicio: ' + NO + (state.system.error ? ' (' + state.system.error + ')' : '')));
     else out.push(!state.system.ok ? h('p', {class: 'notice warn'}, 'El servicio no responde ahora. Lo que sigue es la última lectura (a las ' + new Date(state.system.lastOkAt).toLocaleTimeString('es-ES') + '), no el estado actual.') : null,
@@ -296,6 +312,107 @@ function renderFinzon() {
       })) : h('p', {class: 'notice'}, 'Observaciones recibidas: ' + NO)
     ];
   });
+}
+
+// --- captura de BTC y diagnóstico PAPER (contratos/BTC_CAPTURA_V040.md y PAPER_DIAGNOSTICO_V040.md) --------
+const CAPTURE = {
+  FRESH: ['Reciente', 's-ok', 'Hay observaciones recientes. Solo investigación.'],
+  STALE: ['Caducado', 's-wait', 'Pasaron más de 90 s desde la última recepción o cierre, o el reloj es incoherente.'],
+  BLOCKED: ['Bloqueado', 's-bad', 'Falló la captura o el almacenamiento. Puede conservar velas anteriores.'],
+  CATCHING_UP: ['Recuperando', 's-wait', 'Faltan observaciones recientes mientras se recupera el cursor.'],
+  EMPTY: ['Sin captura', 's-neutral', 'Todavía no hay ninguna captura disponible.']
+};
+function whenAny(v) {   // milisegundos UTC (número o texto numérico), segundos, o texto de fecha
+  let ms = NaN;
+  if (typeof v === 'number') ms = v;
+  else if (typeof v === 'string' && v.trim() !== '') ms = /^\d+$/.test(v.trim()) ? Number(v) : Date.parse(v);
+  if (!Number.isFinite(ms)) return h('span', null, NO);
+  if (ms < 1e11) ms *= 1000;
+  if (Math.abs(ms) > 8.64e15) return h('span', null, NO);
+  return h('time', {datetime: new Date(ms).toISOString()}, new Date(ms).toLocaleString('es-ES') + ' (' + ageText(ms) + ')');
+}
+function durText(ms) {
+  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return NO;
+  if (ms < 1000) return Math.round(ms) + ' ms';
+  if (ms < 60000) return Math.round(ms / 1000) + ' s';
+  if (ms < 3600000) return Math.round(ms / 60000) + ' min';
+  return (ms / 3600000).toFixed(1).replace('.', ',') + ' h';
+}
+function staleNotice(key, label) {
+  const s = state[key];
+  if (s.ok || !s.lastData) return null;
+  const at = s.lastOkAt ? new Date(s.lastOkAt).toLocaleTimeString('es-ES') : NO;
+  return h('p', {class: 'notice warn'}, 'Sin conexión actual con ' + label + '. Se muestra la lectura de las ' + at + '; no representa el estado actual.' + (s.error && !s.missing ? ' (' + txt(s.error) + ')' : ''));
+}
+function liveWarn(o) {
+  return o.live_orders_enabled === true || o.execution_eligible === true
+    ? h('p', {class: 'notice warn'}, 'Atención: este lector informa ' + (o.live_orders_enabled === true ? 'órdenes reales ACTIVADAS' : 'aptitud para ejecutar') + '. Debería estar siempre desactivado: revísalo de inmediato.') : null;
+}
+function captureNodes() {
+  const c = show('btc'), s = state.btc;
+  const head = h('h3', null, 'Captura de velas BTC (solo observación)');
+  if (!c) return [head, h('p', {class: 'notice'}, s.missing ? 'Este servidor aún no publica /api/btc-capture (extensión de la rama de Codex). Esta parte se llenará cuando esté disponible.' : 'Captura de BTC: ' + NO + (s.error ? ' (' + s.error + ')' : ''))];
+  const [label, cls, note] = CAPTURE[c.status] || [txt(c.status), 's-neutral', 'Estado no reconocido por esta pantalla: se muestra tal como lo informa el servicio. No implica que sea seguro.'];
+  const bars = 'bars' in c ? (c.bars === null ? 'Almacenamiento ilegible' : txt(c.bars)) : NO;
+  const retry = c.retryable === true ? ' Es reintentable' + (has(c.retry_after) ? ' (retry_after: ' + txt(c.retry_after) + ').' : '.') : c.retryable === false ? ' No es reintentable.' : '';
+  return [head,
+    h('p', {class: 'd-state ' + cls}, tag('local'), label),
+    h('p', null, note),
+    staleNotice('btc', s.via === 'system' ? '/api/system' : '/api/btc-capture'),
+    liveWarn(c),
+    h('dl', {class: 'tiles'},
+      tile('Instrumento', txt(c.instrument)),
+      tile('Velas guardadas', bars, {sub: 'Velas de 1 minuto'}),
+      tile('Última vela cerrada guardada', whenAny(c.last_open_time), {sub: 'Hora de apertura de esa vela'}),
+      tile('Edad del estado', durText(c.age_ms), {sub: 'Edad del estado, no del último precio'}),
+      tile('Última tentativa de captura', whenAny(c.received_at), {sub: 'Puede haber fallado; no es la hora de la cotización'}),
+      tile('Velas nuevas en la última consulta', txt(c.inserted)),
+      tile('Hora del servidor', whenAny(c.server_time)),
+      tile('Modo', c.mode === 'OBSERVATION_ONLY' ? 'Solo observación' : txt(c.mode)),
+      tile('Órdenes reales', c.live_orders_enabled === false ? 'Desactivadas' : c.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: c.live_orders_enabled === true}),
+      tile('Apta para ejecutar', c.execution_eligible === false ? 'No' : c.execution_eligible === true ? 'SÍ' : NO, {bad: c.execution_eligible === true})),
+    has(c.error) ? h('p', {class: 'notice warn'}, 'Error de captura: ' + txt(c.error) + retry) : null,
+    h('p', {class: 'muted'}, 'Que el estado sea reciente no demuestra que el proceso de captura siga en marcha. Ningún estado autoriza entradas.')];
+}
+function checkRow(ck) {
+  ck = ck && typeof ck === 'object' ? ck : {};
+  const res = ck.status === 'PASS' ? h('span', {class: 'ok-text'}, 'Cumple') : ck.status === 'BLOCKED' ? h('span', {class: 'bad-text'}, 'Bloquea')
+    : h('span', {class: 'bad-text'}, 'Desconocido (' + txt(ck.status) + '): se trata como bloqueo');
+  return h('tr', null, h('td', null, txt(ck.code)), h('td', null, res), h('td', null, has(ck.detail) ? txt(ck.detail) : NO));
+}
+function readinessNodes() {
+  const r = show('readiness'), s = state.readiness;
+  const head = h('h3', null, 'Preparación para PAPER (diagnóstico)');
+  if (!r) return [head, h('p', {class: 'notice'}, s.missing ? 'Este servidor aún no publica /api/paper-readiness (extensión de la rama de Codex). Esta parte se llenará cuando esté disponible.' : 'Preparación PAPER: ' + NO + (s.error ? ' (' + s.error + ')' : ''))];
+  const checks = Array.isArray(r.checks) ? r.checks : null;
+  const blockers = Array.isArray(r.blockers) ? r.blockers : null;
+  const paper = r.paper_ready === true ? 'Lista para PAPER según el servicio. Esto no aprueba ninguna estrategia ni autoriza dinero real.'
+    : r.paper_ready === false ? 'No lista para PAPER según el servicio.' : 'Preparación para PAPER: ' + NO + '.';
+  return [head,
+    h('p', {class: 'd-state ' + (r.data_ready === true ? 's-ok' : r.data_ready === false ? 's-wait' : 's-neutral')}, tag('local'), r.data_ready === true ? 'Datos básicos listos' : r.data_ready === false ? 'Datos básicos no listos' : 'Datos básicos: ' + NO),
+    h('p', null, paper),
+    staleNotice('readiness', '/api/paper-readiness'),
+    liveWarn(r),
+    h('dl', {class: 'tiles'},
+      tile('Datos básicos listos', boolText(r.data_ready, 'Sí', 'No'), {sub: 'Solo calidad y actualidad básicas, más la estructura de la ficha'}),
+      tile('Lista para PAPER', boolText(r.paper_ready, 'Sí', 'No')),
+      tile('Apta para ejecutar', r.execution_eligible === false ? 'No' : r.execution_eligible === true ? 'SÍ' : NO, {bad: r.execution_eligible === true}),
+      tile('Órdenes reales', r.live_orders_enabled === false ? 'Desactivadas' : r.live_orders_enabled === true ? 'ACTIVADAS' : NO, {bad: r.live_orders_enabled === true}),
+      tile('Evaluado', whenAny(r.observed_at), {sub: 'Instante de la evaluación, no la hora del precio'}),
+      tile('Política', txt(r.policy_version), {sub: 'Esquema ' + txt(r.schema_version)}),
+      tile('Huella de la ficha', 'metadata_sha256' in r ? (r.metadata_sha256 === null ? 'Sin ficha leída' : clip(r.metadata_sha256, 12)) : NO, {sub: 'Huella del archivo; no es una firma del proveedor'}),
+      tile('Modo', r.mode === 'DIAGNOSTIC_ONLY' ? 'Solo diagnóstico' : txt(r.mode))),
+    h('h4', null, 'Controles'),
+    checks && checks.length ? h('div', {class: 'scroll'}, h('table', {class: 'checks'}, h('caption', {class: 'sr'}, 'Controles del diagnóstico PAPER'),
+      h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Código'), h('th', {scope: 'col'}, 'Resultado'), h('th', {scope: 'col'}, 'Detalle'))), h('tbody', null, checks.map(checkRow))))
+      : h('p', {class: 'notice'}, 'Controles: ' + NO),
+    h('h4', null, 'Códigos que bloquean'),
+    blockers ? (blockers.length ? h('ul', null, blockers.map(b => h('li', null, txt(b)))) : h('p', {class: 'notice'}, 'El servicio no informa códigos de bloqueo. Eso no se interpreta como aprobación.')) : h('p', {class: 'notice'}, 'Códigos de bloqueo: ' + NO),
+    h('p', {class: 'muted'}, 'Es un diagnóstico de datos: no aprueba estrategias, no muestra beneficios y no autoriza dinero real.')];
+}
+function renderBtc() {
+  const c = show('btc'), r = show('readiness');
+  once('btc', [c, r, ['btc', 'readiness'].map(k => [state[k].ok, state[k].error, state[k].missing, state[k].via, state[k].lastOkAt && Math.floor(state[k].lastOkAt / 5000)]), DEMO], () => [captureNodes(), readinessNodes()]);
 }
 
 // --- detalle de propuesta (solo con los campos que publica /api/research) ---------------------------
