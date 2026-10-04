@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 27,
-  "updated_at": "2026-10-04T06:48:36.510782+00:00",
+  "revision": 28,
+  "updated_at": "2026-10-04T14:35:40.068805+00:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
   "product_baseline": "0.31",
   "latest_research": "indices-piloto-1 / BTC60meses",
   "live_orders_enabled": false,
-  "active_task": "INC-04",
-  "next_action": "Verificar calendarios Dukascopy y ampliar oro/índices a60 meses; conectar entrada incubadora con campañas. Binance/FinZon preferencias recibidas, producto/cuenta no verificados.",
+  "active_task": "INC-05",
+  "next_action": "Prioridad principal incubadora: resolver política causal de huecos BTC/calendarios Dukascopy, ampliar datos y lanzar campañas solo con evidencia validada.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
@@ -439,6 +439,11 @@
     "gold_rows_per_side": 1487,
     "indices_rows_per_side": 500,
     "evidence": "estudios/MANIFIESTO_INCUBADORA_20261004.json",
-    "backend_reload_pending": true
+    "backend_reload_pending": true,
+    "priority": "PRIMARY_USER_CONFIRMED",
+    "registry": "PERSISTENT_IN_CAMPAIGNS_LEDGER",
+    "registered_studies": 4,
+    "evidence_registry": "estudios/INCUBADORA_REGISTRO_20261004.md",
+    "evaluation_runner": "PENDING"
   }
 }

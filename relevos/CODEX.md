@@ -137,3 +137,12 @@ Nueva prioridad del usuario: estudios BTC/oro/Nasdaq/S&P y cinco años por estra
 - [ ] INC-06 — Evaluar estrategias, revisión, PAPER actual y expediente real por instrumento. Sin estrategia aprobada ni activación.
 
 Siguiente acción: PLAN_INCUBADORA_5_ANOS.md, resolver calendarios de Dukascopy y ampliar datos antes de adaptar simulación. Tres huecos BTC y final reutilizado siguen bloqueando calificación. Originales preservados, sin rellenar ni confundir CFD con futuros. Servicio8809 aún con proceso anterior; no ZIP ni cambios de Claude. Recarga necesaria de Codex: no.
+
+
+## 2026-10-04 — Prioridad principal: incubadora y registro persistente
+
+El usuario confirma que la incubadora es lo más importante ahora; priorizar INC-04/INC-05 sobre nuevas integraciones o decoración.
+- [x] INC-05-REGISTRO — Registro de entrada persistente conectado al libro Campaigns con revisiones inmutables, hashes, reintentos idempotentes y protección contra actualizaciones concurrentes. Completado2026-10-04 · v0.40 desarrollo · desarrollo-codex/estudios/INCUBADORA_REGISTRO_20261004.md.311 pruebas correctas en50.430s; carga real local repetida conserva4estudios/4revisiones, tablas anteriores sin cambios e integridad SQLite correcta.
+- [ ] INC-05 sigue PARCIAL: la entrada no crea una campaña ejecutable ni certifica evidencia declarada. Faltan adaptación multiactivo, filtros completos y lanzamiento controlado; no marcar incubadora terminada.
+
+Evidencia: desarrollo-codex/estudios/INCUBADORA_ESTADO_20261004.json. BTC bloqueado por huecos/calendario/costes/modelo y final usado; oro/índices además sin60meses. Snapshot consistente previo guardado localmente. Próximo: resolver política causal de huecos BTC y calendario histórico de Dukascopy, ampliar datos y conectar evaluación con evidencia validada. Claude avanzó a6f18bc5, aún no revisado ni integrado. Servicio8809 sin reiniciar; sin endpoint/UI nueva, sin ZIP ni órdenes. Recarga necesaria de Codex: no.

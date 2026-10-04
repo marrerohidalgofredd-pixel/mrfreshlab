@@ -1,0 +1,271 @@
+{
+  "studies": [
+    {
+      "study": "inventory-btc",
+      "revision": 1,
+      "created": "2026-10-04T14:34:20.955671+00:00",
+      "payload_sha256": "4ad2b578810a35c187a356cfcc3e5185a9ae5f9642c6ca79733ff4560d297da7",
+      "artifacts": [
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto\\data\\history\\BTCUSDT_1h_2021-09_2026-08\\candles.json",
+          "sha256": "8ca6f6eec78fb01fe0315530f7b9533c0d9133f83d565b82d51c57251c531bce"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\producto\\data\\history\\BTCUSDT_1h_2021-09_2026-08\\manifest.json",
+          "sha256": "5474c0fb54a8ffb14e9c53b3e85be6659daec46d8dcd951a70cd6694a13f1fe5"
+        }
+      ],
+      "assessment": {
+        "blockers": [
+          "DATA_INTEGRITY",
+          "CALENDAR",
+          "COSTS",
+          "PRODUCT_MODEL"
+        ],
+        "execution_eligible": false,
+        "final_blockers": [
+          "FINAL_ALREADY_USED_OR_UNKNOWN"
+        ],
+        "instrument": "BINANCE:SPOT:BTCUSDT:1h:UTC",
+        "live_orders_enabled": false,
+        "market": "btc",
+        "max_finalists": 1,
+        "note": "Entrada a revisión de investigación; evidencia declarada, no aprobación de estrategia.",
+        "paper_review_eligible": false,
+        "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+        "status": "DATA_OR_MODEL_REQUIRED",
+        "trial_budget": 12,
+        "windows": [
+          {
+            "end_exclusive": "2024-09-01T00:00:00+00:00",
+            "phase": "development",
+            "start": "2021-09-01T00:00:00+00:00"
+          },
+          {
+            "end_exclusive": "2025-09-01T00:00:00+00:00",
+            "phase": "validation",
+            "start": "2024-09-01T00:00:00+00:00"
+          },
+          {
+            "end_exclusive": "2026-09-01T00:00:00+00:00",
+            "phase": "final",
+            "start": "2025-09-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "campaign_id": null,
+      "evidence": {
+        "calendar_verified": false,
+        "costs_verified": false,
+        "dataset_sha256": "8ca6f6eec78fb01fe0315530f7b9533c0d9133f83d565b82d51c57251c531bce",
+        "end_exclusive": "2026-09-01T00:00:00Z",
+        "final_independent": false,
+        "instrument": "BINANCE:SPOT:BTCUSDT:1h:UTC",
+        "integrity_verified": false,
+        "missing_hours": 3,
+        "note": "60 months acquired; unresolved gaps and reused final. No verified cost/model.",
+        "observed_rows": 43821,
+        "product_model_verified": false,
+        "start": "2021-09-01T00:00:00Z"
+      },
+      "market": "btc",
+      "next_action": "RESOLVE_DATA_OR_MODEL",
+      "note": "Hashes checked at registration; declarations are not independent verification. No trial or order created.",
+      "previous_sha256": null,
+      "runnable": false
+    },
+    {
+      "study": "inventory-gold",
+      "revision": 1,
+      "created": "2026-10-04T14:34:20.966873+00:00",
+      "payload_sha256": "43b830f6578cc2b4af823baf9d75474bf1dfc00832ddf33c7bf942e5e453cb71",
+      "artifacts": [
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-3\\raw\\XAU-USD_1Hour_ASK_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "ce9c024d842a429bd1a3e9a7366c1710fa26dffbdb41f7a979f337ac1e6cf64a"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-3\\raw\\XAU-USD_1Hour_BID_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "4137ba71e31663f6bc272b59057a998bfb5cbc7a4ee59510c645dbf735ac885c"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-4\\raw\\XAU-USD_1Hour_ASK_2022-10-01_to_2022-10-31_Etc_UTC.csv",
+          "sha256": "5a58c73343b36e30b5ba22b6a4dbd420470ce56ebf07c9ced424d925cb7bbda2"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-4\\raw\\XAU-USD_1Hour_BID_2022-10-01_to_2022-10-31_Etc_UTC.csv",
+          "sha256": "6c929a411a8bf5b0c4df791ff3765a395eefd74f081da885fb086c531da4863c"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-5\\raw\\XAU-USD_1Hour_ASK_2022-11-01_to_2022-11-30_Etc_UTC.csv",
+          "sha256": "128457e523b1c293c3eb4b3d8ee7b85a0462edbde4b833fe6893c697c7bc8604"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\oro-piloto-5\\raw\\XAU-USD_1Hour_BID_2022-11-01_to_2022-11-30_Etc_UTC.csv",
+          "sha256": "0dd340b13542ef4f24398581353fe34d5e42b54a34e07d294958aa7abef0baeb"
+        }
+      ],
+      "assessment": {
+        "blockers": [
+          "LESS_THAN_60_MONTHS",
+          "DATA_INTEGRITY",
+          "CALENDAR",
+          "COSTS",
+          "PRODUCT_MODEL"
+        ],
+        "execution_eligible": false,
+        "final_blockers": [
+          "FINAL_ALREADY_USED_OR_UNKNOWN"
+        ],
+        "instrument": "DUKASCOPY:XAUUSD:1h:UTC",
+        "live_orders_enabled": false,
+        "market": "gold",
+        "max_finalists": 1,
+        "note": "Entrada a revisión de investigación; evidencia declarada, no aprobación de estrategia.",
+        "paper_review_eligible": false,
+        "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+        "status": "DATA_OR_MODEL_REQUIRED",
+        "trial_budget": 12,
+        "windows": []
+      },
+      "campaign_id": null,
+      "evidence": {
+        "calendar_verified": false,
+        "costs_verified": false,
+        "dataset_sha256": "ea2f76916b3eaf2bb8475069cdeff5e23d59cbd2fe8af286b385b59398401971",
+        "end_exclusive": "2022-12-01T00:00:00Z",
+        "final_independent": false,
+        "hash_kind": "source_bundle_descriptor",
+        "instrument": "DUKASCOPY:XAUUSD:1h:UTC",
+        "integrity_verified": false,
+        "note": "Inspected research sample; calendar, costs and executable model not verified.",
+        "product_model_verified": false,
+        "start": "2022-09-01T00:00:00Z"
+      },
+      "market": "gold",
+      "next_action": "RESOLVE_DATA_OR_MODEL",
+      "note": "Hashes checked at registration; declarations are not independent verification. No trial or order created.",
+      "previous_sha256": null,
+      "runnable": false
+    },
+    {
+      "study": "inventory-nasdaq",
+      "revision": 1,
+      "created": "2026-10-04T14:34:20.976130+00:00",
+      "payload_sha256": "cd07d31802fe0a4a873502867a10161f834355344f21d929d0be2179eac727d8",
+      "artifacts": [
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\indices-piloto-1\\raw\\USATECH.IDX-USD_1Hour_ASK_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "823534294c024de713b22c6cf14a6dc54ac9edfe31c9e8402b78c53fea39195a"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\indices-piloto-1\\raw\\USATECH.IDX-USD_1Hour_BID_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "0e7d0dda63af572b5f2499e02b0aa7c43ec5bec5cef14169cfe948e14e9912e6"
+        }
+      ],
+      "assessment": {
+        "blockers": [
+          "LESS_THAN_60_MONTHS",
+          "DATA_INTEGRITY",
+          "CALENDAR",
+          "COSTS",
+          "PRODUCT_MODEL"
+        ],
+        "execution_eligible": false,
+        "final_blockers": [
+          "FINAL_ALREADY_USED_OR_UNKNOWN"
+        ],
+        "instrument": "DUKASCOPY:USATECHIDXUSD:1h:UTC",
+        "live_orders_enabled": false,
+        "market": "nasdaq",
+        "max_finalists": 1,
+        "note": "Entrada a revisión de investigación; evidencia declarada, no aprobación de estrategia.",
+        "paper_review_eligible": false,
+        "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+        "status": "DATA_OR_MODEL_REQUIRED",
+        "trial_budget": 12,
+        "windows": []
+      },
+      "campaign_id": null,
+      "evidence": {
+        "calendar_verified": false,
+        "costs_verified": false,
+        "dataset_sha256": "7a281021423947553949f1896ec274918227061bb768e89f8d0bdeb12d4588d0",
+        "end_exclusive": "2022-10-01T00:00:00Z",
+        "final_independent": false,
+        "hash_kind": "source_bundle_descriptor",
+        "instrument": "DUKASCOPY:USATECHIDXUSD:1h:UTC",
+        "integrity_verified": false,
+        "note": "Inspected research sample; calendar, costs and executable model not verified.",
+        "product_model_verified": false,
+        "start": "2022-09-01T00:00:00Z"
+      },
+      "market": "nasdaq",
+      "next_action": "RESOLVE_DATA_OR_MODEL",
+      "note": "Hashes checked at registration; declarations are not independent verification. No trial or order created.",
+      "previous_sha256": null,
+      "runnable": false
+    },
+    {
+      "study": "inventory-sp500",
+      "revision": 1,
+      "created": "2026-10-04T14:34:20.985447+00:00",
+      "payload_sha256": "efc5ae035c5e3307433ae656ce1d5efbe48502ada8377150511ea84700bb60e0",
+      "artifacts": [
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\indices-piloto-1\\raw\\USA500.IDX-USD_1Hour_ASK_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "4e586e0e5f921cb4dfd55d7ef01e75680a8373c4985a625d68f5a98a513bdb6e"
+        },
+        {
+          "path": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a\\desarrollo-codex\\estudios\\indices-piloto-1\\raw\\USA500.IDX-USD_1Hour_BID_2022-09-01_to_2022-09-30_Etc_UTC.csv",
+          "sha256": "7124b10a973877eed36982e269a65789a728b0d7d9704ac953f51c79d2aac996"
+        }
+      ],
+      "assessment": {
+        "blockers": [
+          "LESS_THAN_60_MONTHS",
+          "DATA_INTEGRITY",
+          "CALENDAR",
+          "COSTS",
+          "PRODUCT_MODEL"
+        ],
+        "execution_eligible": false,
+        "final_blockers": [
+          "FINAL_ALREADY_USED_OR_UNKNOWN"
+        ],
+        "instrument": "DUKASCOPY:USA500IDXUSD:1h:UTC",
+        "live_orders_enabled": false,
+        "market": "sp500",
+        "max_finalists": 1,
+        "note": "Entrada a revisión de investigación; evidencia declarada, no aprobación de estrategia.",
+        "paper_review_eligible": false,
+        "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+        "status": "DATA_OR_MODEL_REQUIRED",
+        "trial_budget": 12,
+        "windows": []
+      },
+      "campaign_id": null,
+      "evidence": {
+        "calendar_verified": false,
+        "costs_verified": false,
+        "dataset_sha256": "f657a09dcefad4ddab827875b8c58338dc0f9121d9b5605500bb01869fdfa14e",
+        "end_exclusive": "2022-10-01T00:00:00Z",
+        "final_independent": false,
+        "hash_kind": "source_bundle_descriptor",
+        "instrument": "DUKASCOPY:USA500IDXUSD:1h:UTC",
+        "integrity_verified": false,
+        "note": "Inspected research sample; calendar, costs and executable model not verified.",
+        "product_model_verified": false,
+        "start": "2022-09-01T00:00:00Z"
+      },
+      "market": "sp500",
+      "next_action": "RESOLVE_DATA_OR_MODEL",
+      "note": "Hashes checked at registration; declarations are not independent verification. No trial or order created.",
+      "previous_sha256": null,
+      "runnable": false
+    }
+  ],
+  "scope": "RESEARCH_INTAKE_ONLY",
+  "live_orders_enabled": false,
+  "execution_eligible": false
+}
