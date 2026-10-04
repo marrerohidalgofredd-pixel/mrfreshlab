@@ -22,18 +22,19 @@ class TemporalTests(unittest.TestCase):
         self.assertEqual(p['status'], 'EVIDENCIA_INSUFICIENTE')
         self.assertEqual(p['folds'], [])
 
-    def test_calendar_48_months_and_nonoverlapping_windows(self):
-        p = plan(bars(1461*24))  # 2021-01-01 to 2025-01-01, including leap day.
+    def test_calendar_60_months_and_nonoverlapping_windows(self):
+        p = plan(bars(1826*24))  # 2021-01-01 to 2026-01-01, including leap day.
         self.assertEqual(p['status'], 'PLAN_TEMPORAL_DISPONIBLE')
         a,b,c = p['windows']
         self.assertEqual(a['end'], b['start'])
         self.assertEqual(b['end'], c['start'])
-        self.assertEqual(len(p['folds']), 4)
+        self.assertEqual(len(p['folds']), 8)
         for f in p['folds']:
             self.assertEqual(f['train_end'], f['test_start'])
             self.assertLessEqual(f['test_end'], a['end'])
         self.assertEqual(p['folds'][-1]['test_end'], a['end'])
-        self.assertEqual(plan(bars(1461*24-1))['status'], 'EVIDENCIA_INSUFICIENTE')
+        self.assertEqual(plan(bars(1826*24-1))['status'], 'EVIDENCIA_INSUFICIENTE')
+        self.assertEqual(plan(bars(1461*24))['status'], 'EVIDENCIA_INSUFICIENTE')
 
     def test_calendar_month_end(self):
         dt=datetime(2024,1,31,tzinfo=timezone.utc)
@@ -102,10 +103,10 @@ class TemporalTests(unittest.TestCase):
 
     def test_orchestration_never_evaluates_reserved_windows(self):
         with tempfile.TemporaryDirectory() as temp:
-            f=Path(temp)/'source.json';f.write_text(json.dumps(bars(1461*24)))
+            f=Path(temp)/'source.json';f.write_text(json.dumps(bars(1826*24)))
             with patch('temporal_validation.run_fold',return_value={'test':'stub'}) as run:
                 r=assess(f,run_development=True)
-            self.assertEqual(run.call_count,4)
+            self.assertEqual(run.call_count,8)
             for call in run.call_args_list:
                 self.assertLessEqual(call.args[2]['test_end'],r['plan']['windows'][0]['end'])
             self.assertFalse(r['final_evaluated'])

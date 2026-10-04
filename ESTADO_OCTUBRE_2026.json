@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "revision": 26,
-  "updated_at": "2026-10-03T22:46:43.2933763+02:00",
+  "revision": 27,
+  "updated_at": "2026-10-04T06:48:36.510782+00:00",
   "canonical_root": "C:\\Users\\marre\\Documents\\Codex\\2026-09-29\\vale-ahora-que-tenemos-acceso-a",
   "target_date": "2026-10-31",
   "target": "Versión integrada y verificable de investigación/PAPER; no promesa de ingresos ni activación real",
   "product_baseline": "0.31",
-  "latest_research": "oro-piloto-5",
+  "latest_research": "indices-piloto-1 / BTC60meses",
   "live_orders_enabled": false,
-  "active_task": "OCT-02",
-  "next_action": "Integrar valoración de posiciones/marcas con riesgo y conciliación; verificar tarifas cuando se defina proveedor. Usuario consultado sobre plataforma, sin respuesta todavía. UI9f6e8d5 P1/P2 corregidos, navegador pendiente.",
+  "active_task": "INC-04",
+  "next_action": "Verificar calendarios Dukascopy y ampliar oro/índices a60 meses; conectar entrada incubadora con campañas. Binance/FinZon preferencias recibidas, producto/cuenta no verificados.",
   "pause": [
     "Configuración de proveedores OmniRoute",
     "Nuevas animaciones decorativas",
-    "Expansión a índices/diez acciones",
+    "Comparación de diez acciones individuales",
     "LLC y cuentas de fondeo",
     "Tradesyncer multi-cuenta"
   ],
@@ -430,5 +430,15 @@
     "status": "PREPARATION_DOCUMENTED_NOT_DEPLOYED",
     "account_verified": false,
     "guide": "DESPLIEGUE_VERCEL.md"
+  },
+  "incubator": {
+    "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+    "status": "PARTIAL",
+    "btc_months": 60,
+    "btc_missing_hours": 3,
+    "gold_rows_per_side": 1487,
+    "indices_rows_per_side": 500,
+    "evidence": "estudios/MANIFIESTO_INCUBADORA_20261004.json",
+    "backend_reload_pending": true
   }
 }

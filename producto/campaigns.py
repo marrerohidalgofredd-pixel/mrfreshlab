@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 import uuid
 from research_lab import Config, SOURCE, simulate
-from temporal_validation import candidates, digest, plan, validate_candidates
+from temporal_validation import PROTOCOL, candidates, digest, plan, validate_candidates
 
 ROOT = Path(__file__).resolve().parent
 
@@ -82,7 +82,7 @@ class Campaigns:
             from campaign_gap import gap_plan, validate_policy
             validate_policy(data,gap_policy)
             schedule=gap_plan(data)
-        manifest={'protocol':'MRFRESH-RESEARCH-GATE-1', 'instrument':instrument,
+        manifest={'protocol':PROTOCOL if gap_policy is None else 'LEGACY-GAP-DIAGNOSTIC-48M', 'instrument':instrument,
                   'provenance':provenance, 'source_sha256':hashlib.sha256(raw).hexdigest(),
                   'data_hash':digest(data), 'code_hash':code_hash(), 'plan':schedule,
                   'candidates':items, 'budget':len(items), 'final_usage':final_usage,
@@ -138,7 +138,7 @@ class Campaigns:
                     return self._attempt(old)
                 item=next((i for i in m['candidates'] if i['id']==candidate),None)
                 if item is None: raise ValueError('Candidata no registrada; no se amplía el presupuesto')
-                if row['status']=='INSUFFICIENT': raise ValueError('Histórico insuficiente: faltan 48 meses')
+                if row['status']=='INSUFFICIENT': raise ValueError('Histórico insuficiente para el protocolo registrado')
                 if m.get('gap_policy') is not None and phase=='final':raise ValueError('Evaluación final bloqueada por protocolo diagnóstico')
                 if phase=='final':
                     if row['status']!='FROZEN' or row['finalist']!=candidate:

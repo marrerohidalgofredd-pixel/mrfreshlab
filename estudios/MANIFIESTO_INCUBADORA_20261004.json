@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-04",
+  "version": "v0.40 desarrollo",
+  "protocol": "MRFRESH-RESEARCH-GATE-2-60M",
+  "protocol_sha256": "7fd76adb73d740af95187c970a02c7598b245f9694a21b531c4f40b584793012",
+  "btc_manifest_path": "producto\\data\\history\\BTCUSDT_1h_2021-09_2026-08\\manifest.json",
+  "btc_manifest_sha256": "5474c0fb54a8ffb14e9c53b3e85be6659daec46d8dcd951a70cd6694a13f1fe5",
+  "btc_normalized_sha256": "8ca6f6eec78fb01fe0315530f7b9533c0d9133f83d565b82d51c57251c531bce",
+  "btc_months": 60,
+  "btc_candles": 43821,
+  "integrity": {
+    "gaps": [
+      {
+        "start": 1632898800000,
+        "end_exclusive": 1632906000000,
+        "missing_bars": 2
+      },
+      {
+        "start": 1679662800000,
+        "end_exclusive": 1679666400000,
+        "missing_bars": 1
+      }
+    ],
+    "missing_bars": 3,
+    "duplicates": 0,
+    "invalid_ohlcv": 0,
+    "monthly_checksums_verified": 60
+  },
+  "prior_use": {
+    "old_candles": 8712,
+    "overlapping_candles": 8712,
+    "changed_candles": 0,
+    "changed_times": [],
+    "final_usage": "reused",
+    "note": "Re-descargar datos no borra su uso previo en selección."
+  },
+  "archives_reused": 48,
+  "tests": {
+    "count": 304,
+    "seconds": 48.863,
+    "result": "OK",
+    "log": "producto/pruebas_incubadora.log"
+  },
+  "live_orders_enabled": false,
+  "remaining": [
+    "BTC gaps policy integration and independent final",
+    "Gold and indices 60 months/calendar/model/costs",
+    "Persistent multi-market campaign intake and complete evaluation gates",
+    "Qualified PAPER and explicit real review"
+  ]
+}

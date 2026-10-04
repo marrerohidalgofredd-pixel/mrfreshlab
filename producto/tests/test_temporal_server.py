@@ -23,7 +23,7 @@ class TemporalServerTests(unittest.TestCase):
                 with urllib.request.urlopen(url+'/validacion') as response:
                     page=response.read().decode()
                 self.assertIn('Evidencia insuficiente',page)
-                self.assertIn('48 meses',page)
+                self.assertIn('60 meses',page)
                 request=urllib.request.Request(url+'/api/temporal-validation',headers={'Host':'untrusted.example'})
                 with self.assertRaises(urllib.error.HTTPError) as caught: urllib.request.urlopen(request)
                 self.assertEqual(caught.exception.code,403)

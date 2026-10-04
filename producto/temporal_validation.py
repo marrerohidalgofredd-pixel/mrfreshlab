@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from research_lab import Config, HOUR, SOURCE, STRATEGIES, opinions, simulate, validate
 
-PROTOCOL = 'MRFRESH-RESEARCH-GATE-1'
+PROTOCOL = 'MRFRESH-RESEARCH-GATE-2-60M'
 
 
 def digest(value):
@@ -33,15 +33,15 @@ def plan(candles):
     validate(candles)
     first, end = candles[0]['time'], candles[-1]['time'] + HOUR
     result = {'protocol': PROTOCOL, 'available_start': iso(first), 'available_end': iso(end),
-              'available_days': len(candles) / 24, 'required_months': 48,
+              'available_days': len(candles) / 24, 'required_months': 60,
               'status': 'EVIDENCIA_INSUFICIENTE', 'windows': [], 'folds': [],
-              'reason': 'Se requieren 48 meses consecutivos; no se acorta el protocolo.'}
-    if end < month_shift(first, 48):
+              'reason': 'Se requieren 60 meses consecutivos; no se acorta el protocolo.'}
+    if end < month_shift(first, 60):
         return result
     validation_start, final_start = month_shift(end, -24), month_shift(end, -12)
     # End-of-month clamping must not silently shorten the development allocation.
-    if validation_start < month_shift(first, 24):
-        result['reason'] = 'Las fechas de calendario no dejan 24 meses completos de desarrollo.'
+    if validation_start < month_shift(first, 36):
+        result['reason'] = 'Las fechas de calendario no dejan 36 meses completos de desarrollo.'
         return result
     def index(t):
         return int((t - first) // HOUR)
@@ -50,9 +50,9 @@ def plan(candles):
                        ('final_reservado', final_start, end)]:
         result['windows'].append({'name': name, 'start': index(a), 'end': index(b),
                                   'start_time': iso(a), 'end_exclusive': iso(b)})
-    for n in range(4):
-        a = month_shift(validation_start, -12 + n * 3)
-        b = month_shift(validation_start, -9 + n * 3)
+    for n in range(8):
+        a = month_shift(validation_start, -24 + n * 3)
+        b = month_shift(validation_start, -21 + n * 3)
         result['folds'].append({'train_start': 101, 'train_end': index(a),
                                 'test_start': index(a), 'test_end': index(b)})
     result.update(status='PLAN_TEMPORAL_DISPONIBLE', reason='Calendario suficiente; no acredita independencia ni calidad del proveedor.')
@@ -158,8 +158,8 @@ def render(report):
     return f'''<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MRFRESHlab · Validación temporal</title><style>body{{background:#111827;color:#edf2f7;font:17px/1.6 system-ui;margin:0}}main{{max-width:950px;margin:auto;padding:28px}}a{{color:#8ddcff}}section{{background:#1e293b;padding:24px;border-radius:16px;margin:20px 0}}h1{{line-height:1.2}}.state{{color:#fbbf24}}table{{width:100%;font-size:14px}}td{{padding:8px;overflow-wrap:anywhere}}.table{{overflow:auto}}code{{overflow-wrap:anywhere}}</style>
 <main><a href="/">Volver a la oficina</a> · <a href="/campanas">Campañas</a><h1>Validación temporal</h1><p>MRFRESHlab v0.26 · Investigación histórica · Dinero real deshabilitado</p>
-<section><h2 class="state">Evidencia insuficiente</h2><p>{html.escape(p['reason'])}</p><p>Disponible: <strong>{p['available_days']:.1f} días</strong>. Requerido: <strong>48 meses</strong>.</p><p>Periodo: {html.escape(p['available_start'])} → {html.escape(p['available_end'])}.</p></section>
-<section><h2>Cómo se separan las pruebas</h2><p>Desarrollo: al menos 24 meses. Validación: 12 meses. Evaluación final: otros 12 meses.</p><p>Durante desarrollo, cada selección utiliza solo el pasado y se comprueba en el trimestre siguiente. Las posiciones se cierran al terminar cada ventana, con costes.</p><p>Etapas de desarrollo ejecutadas en este informe: {len(report['fold_results'])}. Evaluación final: no ejecutada.</p><div class="table"><table>{rows}</table></div></section>
+<section><h2 class="state">Evidencia insuficiente</h2><p>{html.escape(p['reason'])}</p><p>Disponible: <strong>{p['available_days']:.1f} días</strong>. Requerido: <strong>60 meses</strong>.</p><p>Periodo: {html.escape(p['available_start'])} → {html.escape(p['available_end'])}.</p></section>
+<section><h2>Cómo se separan las pruebas</h2><p>Desarrollo: al menos 36 meses. Validación: 12 meses. Evaluación final: otros 12 meses.</p><p>Durante desarrollo, cada selección utiliza solo el pasado y se comprueba en el trimestre siguiente. Las posiciones se cierran al terminar cada ventana, con costes.</p><p>Etapas de desarrollo ejecutadas en este informe: {len(report['fold_results'])}. Evaluación final: no ejecutada.</p><div class="table"><table>{rows}</table></div></section>
 <section><h2>Qué falta y qué no demuestra</h2><ul>{notes}</ul><p>Este informe no cambia las aprobaciones del catálogo ni autoriza una estrategia.</p></section>
 <p>Fuente: {html.escape(report['source_file'])}<br>Huella del archivo: <code>{report['source_sha256']}</code></p></main></html>'''
 

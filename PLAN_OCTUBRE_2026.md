@@ -1,5 +1,7 @@
 # MRFRESHlab — plan de octubre de 2026
 
+> Cambio de alcance2026-10-04: prioridad vigente en PLAN_INCUBADORA_5_ANOS.md; índices vuelven al trabajo activo junto a oro/BTC. Protocolo nuevo60 meses (36/12/12). Calendario y estimaciones anteriores son históricos y requieren reestimación, no compromisos vigentes.
+
 Revisión 2 · 2026-10-01T18:00:30+02:00 · Meta: 31/10/2026. Fechas objetivo condicionadas a sesiones disponibles, cuotas, datos y decisiones; no ejecución autónoma programada ni garantía de entrega.
 
 ## Resultado de octubre

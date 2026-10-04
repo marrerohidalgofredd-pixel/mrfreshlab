@@ -81,12 +81,27 @@ def compare_overlap(candles,old):
             'final_usage':'reused','note':'Re-descargar datos no borra su uso previo en selección.'}
 
 
-def build(dest=DEST):
+def build(dest=DEST, *, start_month='2022-09', end_month='2026-09', reuse=None):
+    # End is exclusive; explicit ranges allow extending research without editing old releases.
+    def ordinal(value):
+        dt=datetime.strptime(value,'%Y-%m')
+        if dt.strftime('%Y-%m')!=value:raise ValueError('Mes inválido')
+        return dt.year*12+dt.month-1
+    first,last=ordinal(start_month),ordinal(end_month)
+    if not 1<=last-first<=120:raise ValueError('Rango requerido: 1–120 meses')
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
     if (dest/'manifest.json').exists():raise ValueError('Entrega ya publicada; usar otra carpeta para una revisión')
-    months=[f'{n//12:04d}-{n%12+1:02d}' for n in range(2022*12+8,2026*12+8)]
+    months=[f'{n//12:04d}-{n%12+1:02d}' for n in range(first,last)]
+    def obtain(month):
+        name=f'BTCUSDT-1h-{month}.zip'
+        cached=Path(reuse) if reuse else None
+        chosen=cached if cached and all((cached/'raw'/(name+suffix)).is_file() for suffix in ('','.CHECKSUM')) else dest
+        bars,entry=fetch_month(month,chosen)
+        entry['archive_directory']=str((chosen/'raw').resolve())
+        entry['reused_archive']=chosen!=dest
+        return bars,entry
     with ThreadPoolExecutor(max_workers=4) as pool:
-        chunks=list(pool.map(lambda month:fetch_month(month,dest),months))
+        chunks=list(pool.map(obtain,months))
     candles=[bar for chunk,_ in chunks for bar in chunk];quality=audit(candles)
     try:schedule=plan(candles)
     except ValueError as exc:schedule={'status':'DATA_GAPS_BLOCKED','reason':str(exc),'windows':[],'folds':[]}
@@ -101,7 +116,7 @@ def build(dest=DEST):
             'integrity':{**quality,'monthly_checksums_verified':len(chunks)},
             'plan':schedule,'prior_use':overlap,'archives':[entry for _,entry in chunks],
             'approval':'NOT_APPROVED','final_usage':'reused',
-            'limitations':['48 meses completos no hacen independiente el último año ya utilizado.',
+            'limitations':['Ampliar historia no hace independiente el último año ya utilizado.',
                            'Sin backtest nuevo ni evaluación final; solo importación e integridad.',
                            'Volumen y precios son del mercado spot BTCUSDT; no datos de futuros, oro o índices.',
                            'Sin spreads bid/ask, comisiones personales, libro de órdenes o garantía de fills.']}

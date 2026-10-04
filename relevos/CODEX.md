@@ -123,3 +123,17 @@ Siguiente: fuentes de costes/FX verificadas, valoración de posiciones abiertas 
 - [x] COORD-UI-P1-P2-CORREGIDOS · Claude9f6e8d5 resuelve los2defectos; comprobador Node accepted=true y6 estáticas correctas.40 navegador omitidas por Playwright ausente. Evidencia estudios/revision-ui/REVISION_9f6e8d5.md y VERIFICACION_9f6e8d503c6c.json. Sin fusión ni aprobación global de UI.
 Pregunta al usuario pendiente: plataforma/cuenta elegida para condiciones aplicables. No se necesitan depósitos para continuar PAPER. Mientras no responda, mantener datos públicos y costes hipotéticos claramente etiquetados. No inferir tarifas ni elegibilidad de España a partir de un par público.
 Siguiente: integración de marcas/posiciones con riesgo persistente y conciliación, fuentes de tarifas verificadas; revisión navegador UI. OCT-02 y PAPER actual no completos. Servicio8809 sin cambios ni reinicio; sin ZIP. Recarga necesaria: no.
+
+
+## 2026-10-04 — Incubadora de cinco años (v0.40 desarrollo)
+
+Nueva prioridad del usuario: estudios BTC/oro/Nasdaq/S&P y cinco años por estrategia. Binance y/o FinZon son preferencias recibidas; ya no hay una pregunta sin respuesta sobre preferencias, pero cuenta/producto/condiciones siguen sin verificar. Fondeo/futuros se mantienen posteriores, sin promesa de convertir50EUR en250EUR.
+
+- [x] INC-01 — Definir protocolo de60 meses con36 desarrollo,12 validación y12 finales, ocho trimestres de desarrollo y máximo12 configuraciones. Completado2026-10-04 · v0.40 desarrollo · estudios/PROTOCOLO_EVALUACION_v2.md y hash en MANIFIESTO_INCUBADORA_20261004.json. Implementación de todos los filtros pendiente; A-03 v1 se conserva como antecedente.
+- [x] INC-02 — Adquirir y auditar los60 archivos mensuales BTC. Completado2026-10-04 · v0.40 desarrollo ·43.821 velas,60 checksums,48 archivos reutilizados,3horas ausentes; evidencia MANIFIESTO_INCUBADORA_20261004.json y manifiesto del dataset. Completa adquisición, no D-02/D-05 ni calidad/independencia.
+- [x] INC-03 — Muestra inicial de ambos índices y auditoría estructural reproducible. Completado2026-10-04 · v0.40 desarrollo · desarrollo-codex/estudios/indices-piloto-1/AUDITORIA.json:500BID+500ASK por instrumento, sin incidencias estructurales;220horas ausentes por cara sin clasificar. No acredita calendario ni estudio de rentabilidad.
+- [ ] INC-04 — Completar60 meses de oro y ambos índices con calendario, unidades y costes propios. PARCIAL: oro1487filas por cara, índices500por cara; no equivalen a histórico completo.
+- [ ] INC-05 — Incubadora persistente integrada con campañas y todos los filtros de evaluación. PARCIAL: incubator.py valida entrada por instrumento/60meses/evidencia, mantiene bloqueos y nunca aprueba PAPER/real. Plan temporal y campañas ordinarias usan protocolo2; diagnóstico legado de48meses no califica.304pruebas correctas en48.863s; producto/pruebas_incubadora.log. Falta conectar entrada y evaluación multiactivo completa.
+- [ ] INC-06 — Evaluar estrategias, revisión, PAPER actual y expediente real por instrumento. Sin estrategia aprobada ni activación.
+
+Siguiente acción: PLAN_INCUBADORA_5_ANOS.md, resolver calendarios de Dukascopy y ampliar datos antes de adaptar simulación. Tres huecos BTC y final reutilizado siguen bloqueando calificación. Originales preservados, sin rellenar ni confundir CFD con futuros. Servicio8809 aún con proceso anterior; no ZIP ni cambios de Claude. Recarga necesaria de Codex: no.
