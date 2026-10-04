@@ -453,3 +453,11 @@ El usuario confirma que la incubadora es lo más importante ahora; priorizar INC
 - [ ] INC-05 sigue PARCIAL: la entrada no crea una campaña ejecutable ni certifica evidencia declarada. Faltan adaptación multiactivo, filtros completos y lanzamiento controlado; no marcar incubadora terminada.
 
 Evidencia: desarrollo-codex/estudios/INCUBADORA_ESTADO_20261004.json. BTC bloqueado por huecos/calendario/costes/modelo y final usado; oro/índices además sin60meses. Snapshot consistente previo guardado localmente. Próximo: resolver política causal de huecos BTC y calendario histórico de Dukascopy, ampliar datos y conectar evaluación con evidencia validada. Claude avanzó a6f18bc5, aún no revisado ni integrado. Servicio8809 sin reiniciar; sin endpoint/UI nueva, sin ZIP ni órdenes. Recarga necesaria de Codex: no.
+
+
+## 2026-10-04 — Diagnóstico BTC de60 meses integrado
+
+- [x] INC-05-HUECOS-DIAGNOSTICO — Política de cobertura60meses (36/12/12) integrada en campañas, lectura de cierres anticipados desde60ZIP verificados y corrección de vela parcial al final/entrada. Completado2026-10-04 · v0.40 desarrollo · desarrollo-codex/estudios/INCUBADORA_HUECOS_20261004.md;321pruebas correctas en51.219s.
+- [x] INC-05-PRIMER-DIAGNOSTICO — Cuatro plantillas predefinidas ejecutadas solo en desarrollo: tendencia/ruptura/combinación INCOMPLETE por exposición incierta; reversión termina con -10,1033% bajo costes hipotéticos. Evidencia INCUBADORA_BTC_DIAGNOSTICO_20261004.json y cuatro intentos persistentes; inventario BTC revisión2 conserva bloqueo. Completado2026-10-04 · v0.40 desarrollo. No equivale a aceptación ni estudio completo de rentabilidad.
+
+Datos:43.821velas,3horas ausentes y2velas con cierre anticipado. No se rellenan ni se declara calidad resuelta. INC-04/INC-05/INC-06 continúan abiertos; no se abrió validación/final ni se aprobó estrategia. Siguiente: investigar anomalías BTC y calendarios históricos de oro/índices; ampliar datos y filtros multiactivo. Servicio8809 no reiniciado, original conservado; sin UI/ZIP/órdenes. Recarga necesaria de Codex: no.

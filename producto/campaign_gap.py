@@ -6,10 +6,11 @@ from research_gap import validate
 from temporal_validation import month_shift,iso,candidates
 
 POLICY='GAP_DIAGNOSTIC_V1'
+POLICY_60='GAP_DIAGNOSTIC_V2_60M'
 
 def validate_policy(data,policy):
     validate(data)
-    if not isinstance(policy,dict) or set(policy)!={'id','partial_times','source_manifest_sha256'} or policy['id']!=POLICY:
+    if not isinstance(policy,dict) or set(policy)!={'id','partial_times','source_manifest_sha256'} or policy['id'] not in (POLICY,POLICY_60):
         raise ValueError('Política de interrupciones inválida')
     times={b['time'] for b in data}
     partial=policy['partial_times']
@@ -18,14 +19,16 @@ def validate_policy(data,policy):
     h=policy['source_manifest_sha256']
     if not isinstance(h,str) or len(h)!=64 or any(c not in '0123456789abcdef' for c in h):raise ValueError('Huella de manifiesto requerida')
 
-def gap_plan(data):
+def gap_plan(data, policy_id=POLICY):
+    if policy_id not in (POLICY,POLICY_60):raise ValueError('Política desconocida')
     validate(data)
     first,end=data[0]['time'],data[-1]['time']+3600000
-    out={'status':'DIAGNOSTIC_ONLY','protocol':POLICY,'windows':[],'folds':[],
+    out={'status':'DIAGNOSTIC_ONLY','protocol':policy_id,'windows':[],'folds':[],
          'reason':'Cobertura de calendario con interrupciones: no satisface continuidad A-03'}
-    if end<month_shift(first,48):return out
+    minimum=60 if policy_id==POLICY_60 else 48
+    if end<month_shift(first,minimum):return out
     cuts=[first,month_shift(end,-24),month_shift(end,-12),end]
-    if cuts[1]<month_shift(first,24):return out
+    if cuts[1]<month_shift(first,minimum-24):return out
     times=[b['time'] for b in data]
     for i,name in enumerate(('development','validation','final_blocked')):
         out['windows'].append({'name':name,'start':bisect_left(times,cuts[i]),'end':bisect_left(times,cuts[i+1]),

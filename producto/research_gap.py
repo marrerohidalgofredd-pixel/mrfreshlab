@@ -103,8 +103,21 @@ def simulate(candles, strategy, start, end, *, config=Config(), signals=None, li
                 interrupted = True
                 break
         previous = ({'trend':0,'breakout':0,'reversion':0,'ensemble':0,'atr':0} if discontinuity else opinions(candles, i-1, partial_times))
-        last_processed = i
         signal = previous[strategy]
+        if bar['time'] in partial_times:
+            # Do not use an incomplete bar to manufacture an exit or skip a
+            # would-be entry profitably. Even the final window bar must block.
+            uncertain = bool(qty) or (not blocked and signal == 1)
+            incidents.append({'kind':'PARTIAL_BAR','detected_time':bar['time']+HOUR,
+                              'action':'STOP_UNRESOLVED_POSITION' if uncertain else 'RESET_WARMUP',
+                              'open_quantity':qty})
+            if uncertain:
+                interrupted = True
+                break
+            last_processed = i
+            equity.append({'time':bar['time']+HOUR,'equity':cash})
+            continue
+        last_processed = i
         exited = False
         if qty:
             if bar['open'] <= stop:
@@ -128,9 +141,6 @@ def simulate(candles, strategy, start, end, *, config=Config(), signals=None, li
             sell(stop, i, 'stop', 'intrabar')
         if liquidate and i == end-1 and qty:
             sell(bar['close'], i, 'end_of_window', 'close')
-        if bar['time'] in partial_times:
-            incidents.append({'kind':'PARTIAL_BAR','detected_time':bar['time']+HOUR,
-                              'action':'RESET_WARMUP','open_quantity':qty})
         value = cash+qty*bar['close']
         peak = max(peak,value)
         dd = max(dd,1-value/peak)

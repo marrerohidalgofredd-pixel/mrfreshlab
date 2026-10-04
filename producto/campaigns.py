@@ -79,10 +79,10 @@ class Campaigns:
         if gap_policy is None:
             schedule=plan(data)
         else:
-            from campaign_gap import gap_plan, validate_policy
+            from campaign_gap import POLICY_60, gap_plan, validate_policy
             validate_policy(data,gap_policy)
-            schedule=gap_plan(data)
-        manifest={'protocol':PROTOCOL if gap_policy is None else 'LEGACY-GAP-DIAGNOSTIC-48M', 'instrument':instrument,
+            schedule=gap_plan(data, POLICY_60) if gap_policy['id']==POLICY_60 else gap_plan(data)
+        manifest={'protocol':PROTOCOL if gap_policy is None else ('GAP_DIAGNOSTIC_V2_60M' if gap_policy['id']=='GAP_DIAGNOSTIC_V2_60M' else 'LEGACY-GAP-DIAGNOSTIC-48M'), 'instrument':instrument,
                   'provenance':provenance, 'source_sha256':hashlib.sha256(raw).hexdigest(),
                   'data_hash':digest(data), 'code_hash':code_hash(), 'plan':schedule,
                   'candidates':items, 'budget':len(items), 'final_usage':final_usage,

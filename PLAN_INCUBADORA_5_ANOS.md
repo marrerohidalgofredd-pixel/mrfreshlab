@@ -27,3 +27,5 @@ Siguiente acción: contrastar sesiones/festivos históricos de las tres series D
 Servicio8809 mantiene el proceso anterior; este bloque todavía no está cargado allí. No hace falta reiniciar Codex. No nueva entrega ZIP, fusión de Claude ni despliegue.
 
 Prioridad principal confirmada por el usuario2026-10-04. Evidencia del registro: desarrollo-codex/estudios/INCUBADORA_REGISTRO_20261004.md.
+
+Avance2026-10-04: diagnóstico BTC60meses integrado, cuatro pruebas de desarrollo guardadas (3incompletas,1negativa). Ver desarrollo-codex/estudios/INCUBADORA_HUECOS_20261004.md. Huecos y calidad aún no resueltos; validación/final cerrados.

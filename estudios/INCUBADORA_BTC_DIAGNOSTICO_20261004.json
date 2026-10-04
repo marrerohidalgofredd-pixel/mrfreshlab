@@ -1,0 +1,167 @@
+{
+  "campaign_id": "e81ab61d404b4821b1e04dfe52e57beb",
+  "audit": {
+    "months": 60,
+    "candles": 43821,
+    "quality": {
+      "gaps": [
+        {
+          "start": 1632898800000,
+          "end_exclusive": 1632906000000,
+          "missing_bars": 2
+        },
+        {
+          "start": 1679662800000,
+          "end_exclusive": 1679666400000,
+          "missing_bars": 1
+        }
+      ],
+      "missing_bars": 3,
+      "duplicates": 0,
+      "invalid_ohlcv": 0
+    },
+    "partial_times": [
+      1640318400000,
+      1679659200000
+    ],
+    "source_sha256": "8ca6f6eec78fb01fe0315530f7b9533c0d9133f83d565b82d51c57251c531bce",
+    "live_orders_enabled": false,
+    "approval_eligible": false
+  },
+  "attempts": [
+    {
+      "id": "a8c111327e3e4ba0bfcd2e6b8f62ca01",
+      "candidate": "trend-2",
+      "status": "INCOMPLETE",
+      "error": null,
+      "result": {
+        "status": "INCOMPLETE_OPEN_POSITION",
+        "return_pct": null,
+        "closed_trades": 54,
+        "incidents": [
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1632898800000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1632906000000
+          },
+          {
+            "action": "STOP_UNRESOLVED_POSITION",
+            "detected_time": 1640322000000,
+            "kind": "PARTIAL_BAR",
+            "open_quantity": 0.04717708641195788
+          }
+        ],
+        "open_quantity": 0.04717708641195788,
+        "eligible_for_approval": false
+      }
+    },
+    {
+      "id": "eb9fd96def9848eebd10acb1408b91ea",
+      "candidate": "breakout-2",
+      "status": "INCOMPLETE",
+      "error": null,
+      "result": {
+        "status": "INCOMPLETE_OPEN_POSITION",
+        "return_pct": null,
+        "closed_trades": 39,
+        "incidents": [
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1632898800000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1632906000000
+          },
+          {
+            "action": "STOP_UNRESOLVED_POSITION",
+            "detected_time": 1640322000000,
+            "kind": "PARTIAL_BAR",
+            "open_quantity": 0.047085288638071536
+          }
+        ],
+        "open_quantity": 0.047085288638071536,
+        "eligible_for_approval": false
+      }
+    },
+    {
+      "id": "caa76da82bd64864a170413755a9cefc",
+      "candidate": "reversion-2",
+      "status": "COMPLETED",
+      "error": null,
+      "result": {
+        "status": "DIAGNOSTIC_ONLY",
+        "return_pct": -10.103330642785801,
+        "closed_trades": 145,
+        "incidents": [
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1632898800000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1632906000000
+          },
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1640322000000,
+            "kind": "PARTIAL_BAR",
+            "open_quantity": 0.0
+          },
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1640322000000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1640322000000
+          },
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1679662800000,
+            "kind": "PARTIAL_BAR",
+            "open_quantity": 0.0
+          },
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1679662800000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1679666400000
+          }
+        ],
+        "open_quantity": 0.0,
+        "eligible_for_approval": false
+      }
+    },
+    {
+      "id": "f8c7bc0d72d94b1798935294aeb14cf7",
+      "candidate": "ensemble-2",
+      "status": "INCOMPLETE",
+      "error": null,
+      "result": {
+        "status": "INCOMPLETE_OPEN_POSITION",
+        "return_pct": null,
+        "closed_trades": 32,
+        "incidents": [
+          {
+            "action": "RESET_WARMUP",
+            "detected_time": 1632898800000,
+            "kind": "MISSING_OR_PARTIAL_INTERVAL",
+            "open_quantity": 0.0,
+            "resume_time": 1632906000000
+          },
+          {
+            "action": "STOP_UNRESOLVED_POSITION",
+            "detected_time": 1640322000000,
+            "kind": "PARTIAL_BAR",
+            "open_quantity": 0.050077751403637835
+          }
+        ],
+        "open_quantity": 0.050077751403637835,
+        "eligible_for_approval": false
+      }
+    }
+  ],
+  "live_orders_enabled": false,
+  "scope": "Development diagnostic only; hypothetical costs; no final or validation opened"
+}
