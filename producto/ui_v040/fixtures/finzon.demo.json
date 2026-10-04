@@ -1,0 +1,12 @@
+{
+  "_fixture": {"label": "DEMO", "note": "Observaciones inventadas con la forma del contrato LECTURAS_V040. No son cotizaciones."},
+  "status": "PLAN_REQUIRED",
+  "running": false,
+  "mode": "EXTERNAL_CONTEXT_ONLY",
+  "live_orders_enabled": false,
+  "errors": ["Proveedor de ejemplo: requiere un plan de pago (demo)."],
+  "records": {
+    "quote:btc": {"provider": "proveedor-demo", "tool": "get_quote", "arguments": {"symbol": "BTC"}, "received_at": "2026-10-01T22:15:00+00:00", "source_time": null, "source_hash": "9f2c1d7a3b8e44106c5ad2e9f0b7c3d1a6e5f4b3c2d1e0f9a8b7c6d5e4f3a2b1", "payload": "Cotización de ejemplo: texto recibido tal cual.\n<script>alert('payload hostil')</script>", "cache_state": "STALE_AFTER_ERROR"},
+    "calendar:macro": {"provider": "proveedor-demo", "tool": "get_calendar", "arguments": {"region": "US", "days": 3}, "received_at": "2026-10-02T08:30:00+00:00", "source_time": "2026-10-02T08:00:00+00:00", "source_hash": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809", "payload": "Eventos macro de ejemplo (3).", "cache_state": "FRESH"}
+  }
+}

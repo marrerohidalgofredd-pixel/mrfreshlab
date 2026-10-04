@@ -1,0 +1,11 @@
+{
+  "_fixture": {"label": "DEMO", "note": "Valores de ejemplo para diseñar la interfaz. No proceden del servicio ni del mercado."},
+  "version": "0.30-demo",
+  "mode": "PAPER_ONLY",
+  "live_orders_enabled": false,
+  "root": "(ruta de demostración)",
+  "data_root": "(ruta de demostración)",
+  "port": 8805,
+  "workers_enabled": true,
+  "research_network_enabled": true
+}
